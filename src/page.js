@@ -68,17 +68,19 @@ function mesurer() {
   const s0 = scrollY, pos = e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top + s0, l: r.width, h: r.height, bas: r.bottom + s0 }; }, M = {};
   for (const n of ['jeu', 'doute', 'phenix', 'offrande', 'data', 'jeux', 'autres', 'parcours', 'contact']) M[n] = pos($('#' + n));
   const e = $('h1 .e'); M.accent = pos(e); M.fs = parseFloat(getComputedStyle(e).fontSize);
-  for (const [n, s] of Object.entries({ temps: '.temps', photo: '.portrait', phrase1: '.ouverture .phrase', phrase7: '.contact .phrase', plus: '.parcours .plus', zone: '.scenedata', colle: '#offrande .colle' })) M[n] = pos($(s));
-  M.barres = $$('.barres .fut').map(b => ({ ...pos(b), v: +b.dataset.v }));
+  for (const [n, s] of Object.entries({ temps: '.temps', photo: '.portrait', phrase1: '.ouverture .phrase', phrase7: '.contact .phrase', plus: '.parcours .plus', dit: '#phenix .dit', zone: '.scenedata', legende: '.legende', colle: '#offrande .colle' })) M[n] = pos($(s));
+  M.barres = $$('.piste').map(b => { const r = pos(b), k = +b.dataset.h; return innerWidth < 900 ? { ...r, y: r.y + 3, h: r.h - 6, l: (r.l - 78) * k, v: k } : { x: r.x + r.l * .12, l: r.l * .76, h: (r.h - 34) * k, y: r.bas - 2 - (r.h - 34) * k, v: k }; });
   M.vh = $('#jeu .colle').offsetHeight; M.haut = racine.scrollHeight;
   return M;
 }
 
 // Le texte s'efface avant la lumière, puis laisse passer les plumes
-const dits = [['#phenix .dit', 1.45, 1.8, 1], ['#jeu .dit', -.20, 0, 0, 1], ['#doute .dit', -.22, -.06, 0, 1], ['#phenix .dit', -.34, -.10, 0, 1], ['#offrande .dit', -.42, -.12, 0], ['#offrande .scenedata', -.30, -.02, 0]];
+const dits = [['#phenix .dit', .98, 1.22, 1], ['#jeu .dit', -.20, 0, 0, 1], ['#doute .dit', -.22, -.06, 0, 1], ['#phenix .dit', -.34, -.10, 0, 1], ['#offrande .dit', -.40, -.14, 0], ['#offrande .scenedata', -.28, -.04, 0], ['#offrande .scenedata', .84, .97, 1]];
 function effacer() {
   const m = innerWidth < 900;
-  for (const [s, a, b, sens, mob] of dits) { if (mob && !m) continue; const e = $(s), p = e.closest('.scene'), u = doux(((scrollY - p.offsetTop) / innerHeight - a) / (b - a)); if (s === '#phenix .dit' && m && sens === (scrollY < p.offsetTop + innerHeight ? 1 : 0)) continue; e.style.opacity = sens ? 1 - u : u; }
+  for (const [s, a, b, sens, mob] of dits) { if (mob && !m) continue; const e = $(s), p = e.closest('.scene'), u = doux(((scrollY - p.offsetTop) / innerHeight - a) / (b - a)); if (dits.some(d => d[0] === s && d[3] !== sens && (!d[4] || m)) && sens === (scrollY < p.offsetTop + innerHeight * .4 ? 1 : 0)) continue; e.style.opacity = sens ? 1 - u : u; }
+  // Les barres montent quand les données arrivent
+  const o = $('#offrande'); $('.barres').style.setProperty('--p', doux(((scrollY - o.offsetTop) / innerHeight + .12) / .34).toFixed(3));
 }
 
 // Allume la flamme après l'affichage du texte, dans un fil séparé quand le navigateur le permet

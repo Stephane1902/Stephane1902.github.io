@@ -73,8 +73,7 @@ void main(){
   vec3 sombre = mix(NOIR, vec3(.118,.098,.094), smoothstep(.42,.72,fum));
   vec4 halo = textureLod(champ, uv, 5.5);
   sombre += (SANG*.55+vec3(.12,.03,0.))*min(halo.r,1.2)*.34;
-  vec3 clair = mix(CREME, vec3(.996,.929,.851), bande(vol,.53));
-  clair = mix(clair, vec3(.988,.898,.80), bande(vol,.62));
+  vec3 clair = mix(CREME, vec3(.998,.945,.885), bande(vol,.57));
   vec3 c = mix(sombre, clair, jour);
   // Le front brûle entre la nuit et le jour
   float feu = 1.-jour;
@@ -91,7 +90,7 @@ void main(){
   float f = f4.r;
   float ch = f4.g/max(f,.001);
   float ar = f4.b/max(f,.001);
-  float k = f*mix(.62,1.3,ch);
+  float k = f*mix(.62,1.3,ch)*mix(1.,.68,jour);
   vec3 a4 = mix(OR, vec3(.973,.72,.40), jour), a5 = mix(BLANC, OR, jour);
   vec3 a1 = mix(SANG, CARMIN, jour), a2 = mix(VIF, CORAIL, jour), a3 = mix(COEUR, ABRICOT, jour);
   a1 = mix(a1, vec3(.24,.16,.216), ar*.9); a2 = mix(a2, LAVANDE, ar); a3 = mix(a3, mix(LAVANDE,BLANC,.45), ar);
@@ -141,13 +140,13 @@ function dessinPhenix() {
     }
     T.push({ P: os, l: .046, ch: [1, .9], aile: s, n: .5, droit: 1 });
   }
-  T.push({ P: [[0, .27], [.045, .02], [.0, -.2]], l: .098, ch: [.95, 1], n: .5, droit: 1 });
-  T.push({ P: [[.0, -.12], [.085, -.27], [-.005, -.40]], l: .05, ch: [1, 1], n: .3, droit: 1 });
-  T.push({ P: [[.0, -.405], [-.05, -.425]], l: .052, ch: [1, 1], n: .12, droit: 1 });
-  T.push({ P: [[-.07, -.42], [-.12, -.42], [-.155, -.385]], l: .02, ch: [.2, .1], n: .1 });
-  for (let j = 0; j < 4; j++) T.push({ P: [[.01, -.44], [.05 + j * .03, -.56 + j * .035], [.13 + j * .045, -.60 + j * .065]], l: .017, ch: [.8, .1], n: .15 });
-  // Traîne en longues boucles
-  for (const [ex, ey, l] of [[-.36, .74, .040], [-.20, .98, .050], [.02, 1.18, .056], [.22, 1.02, .050], [.40, .78, .040]]) T.push({ P: [[ex * .10, .17], [ex * .35 - .15, .20 + ey * .26], [ex * .95 + .20, .16 + ey * .60], [ex, ey]], l, ch: [1, .15], n: .95 * ey, traine: 1 });
+  T.push({ P: [[.01, .30], [.05, .06], [.0, -.20]], l: .118, fus: 1, ch: [.95, 1], n: .6, droit: 1 });
+  T.push({ P: [[.0, -.12], [.085, -.27], [-.005, -.40]], l: .062, l2: .040, ch: [1, 1], n: .3, droit: 1 });
+  T.push({ P: [[.004, -.408], [-.045, -.424]], l: .050, l2: .040, ch: [1, 1], n: .12, droit: 1 });
+  T.push({ P: [[-.075, -.42], [-.12, -.42], [-.155, -.388]], l: .02, ch: [.2, .1], n: .1 });
+  for (const [cx, cy, ex, ey] of [[.10, -.50, .24, -.46], [.09, -.56, .22, -.57], [.05, -.60, .15, -.67]]) T.push({ P: [[-.01, -.43], [cx, cy], [ex, ey]], l: .020, ch: [.9, .1], n: .22 });
+  // Traîne : des plumes qui s'élargissent puis s'effilent vers l'extérieur
+  for (const [ex, ey, l] of [[-.60, .66, .052], [-.42, .92, .062], [-.21, 1.08, .070], [.02, 1.20, .074], [.25, 1.10, .070], [.46, .94, .062], [.63, .68, .052]]) T.push({ P: [[ex * .10, .16], [ex * .22, .20 + ey * .22], [ex * .42, ey * .74], [ex, ey]], l, ch: [.85, .05], n: .80 * Math.hypot(ex, ey), traine: 1, plume: .42 });
   return T;
 }
 
@@ -160,9 +159,9 @@ function echantillonPhenix(N) {
     for (let k = 1; k <= 12; k++) { const b = bez(x.P, k / 12); long += Math.hypot(b[0] - av[0], b[1] - av[1]); av = b; }
     for (let k = 0; k < n; k++) {
       const u = (k + .5) / n, p = bez(x.P, u), p2 = bez(x.P, Math.min(1, u + .02)), p1 = bez(x.P, Math.max(0, u - .02));
-      const prof = x.droit ? 1 : Math.pow(Math.sin(Math.PI * Math.min(1, .16 + u * .86)), .7);
-      const r = Math.max(.007, x.l * prof), et = 1.9;
-      R.push({ x: p[0], y: p[1], an: Math.atan2(p2[1] - p1[1], p2[0] - p1[0]), r, et, ch: mel(x.ch[0], x.ch[1], u), po: borne(1.45 * (long / n) / (r * et), .25, 1.6), aile: x.aile || 0, tr: x.traine === 2 ? 1 : x.traine ? u : 0 });
+      const prof = x.fus ? Math.pow(Math.sin(Math.PI * (.10 + u * .74)), .8) : x.droit ? mel(1, (x.l2 ?? x.l) / x.l, u) : x.plume ? (u < .62 ? mel(x.plume, 1, doux(u / .62)) : Math.pow(1.02 - (u - .62) / .38, .75)) : Math.pow(Math.sin(Math.PI * Math.min(1, .16 + u * .86)), .7);
+      const r = Math.max(.007, x.l * prof), et = 1.9, oeil = x.traine ? Math.max(0, 1 - Math.abs(u - .66) / .10) * .9 : 0;
+      R.push({ x: p[0], y: p[1], an: Math.atan2(p2[1] - p1[1], p2[0] - p1[0]), r, et, ch: mel(x.ch[0], x.ch[1], u) + oeil, po: borne(1.45 * (long / n) / (r * et), .25, 1.6) * (1 + oeil * .5), aile: x.aile || 0, tr: x.traine === 2 ? 1 : x.traine ? u : 0 });
     }
   }
   while (R.length < N) R.push({ ...R[(R.length * 7) % R.length], po: 0 });
@@ -212,26 +211,26 @@ const formes = {
     if (p.a < .5) {
       let c = p.a / .5 * g.somme, k = 0;
       while (k < B.length - 1 && c > B[k].v) { c -= B[k].v; k++; }
-      const b = B[k], u = c / b.v, h = b.h;
-      o.x = b.x + (p.i % 3 - 1) * b.l * .25;
-      o.y = b.y - b.l * .22 - u * Math.max(0, h - b.l * .42) - (u > .9 ? Math.max(0, Math.sin(t * 3 + p.i * 1.7)) * 5 : 0);
-      o.r = b.l * .29; o.et = 1.2; o.an = Math.PI / 2; o.ch = .35 + u * .75; o.ar = 0;
-      o.po = 1.7 * 3 * (b.l * h) / (p.N * .5 * b.v / g.somme * Math.PI * o.r * o.r * 1.15);
+      const b = B[k], u = c / b.v, ep = g.vert ? b.h : b.l, lg = g.vert ? b.l : b.h, tr = (p.i % 3 - 1) * ep * .22;
+      const av = ep * .34 + u * Math.max(0, lg * g.p - ep * .7) + (1 - g.p) * u * (6 + Math.sin(t * 5 + p.i) * 6);
+      o.x = g.vert ? b.x + av : b.x + b.l / 2 + tr; o.y = g.vert ? b.y + b.h / 2 + tr : b.y + b.h - av;
+      o.r = ep * .26; o.et = 1.2; o.an = g.vert ? 0 : Math.PI / 2; o.ch = .35 + u * .75; o.ar = 0;
+      o.po = 1.7 * 3 * ep * Math.max(ep, lg * g.p) / (p.N * .5 * b.v / g.somme * Math.PI * o.r * o.r * 1.15);
       return;
     }
     const v = (p.b + t * .045) % 1, m = g.vert;
-    const rang = Math.floor(p.c * g.rangs), b = B[p.i % (g.vert ? 5 : B.length)];
+    const rang = Math.floor(p.c * g.rangs), b = B[p.i % 2];
     // Position le long du trajet, puis en travers
     const vq = Math.round(v * 34) / 34;
     const ordre = doux((v - .28) / .14), fin = doux((v - .74) / .22);
     let lo = mel(v, mel(v, vq, .75), ordre) / .8;
     let tr = mel((p.c - .5) * 1.02 + Math.sin(v * 17 + p.d * 30 + t * .7) * .1, (rang + .5) / g.rangs - .5, ordre);
     let x = m ? g.x + tr * g.larg : g.x + lo * g.long, y = m ? g.y + lo * g.long : g.y + tr * g.larg;
-    x = mel(x, b.x, fin); y = mel(y, b.y - b.h - 4, fin);
+    if (!m) { x = mel(x, b.x + b.l / 2, fin); y = mel(y, b.y + b.h * (.25 + p.e * .6), fin); }
     o.r = mel(mel(3, 13, p.d * p.d), 8, ordre) * g.pt; o.et = mel(1 + p.b * .8, 1, ordre); o.an = p.d * 6;
-    o.ch = mel(.12 + p.c * .4, .9, fin); o.ar = ordre * (1 - doux((v - .66) / .12)); o.po = 1.25 * Math.min(1, v * 18);
+    o.ch = mel(.12 + p.c * .4, .9, fin); o.ar = ordre * (1 - doux((v - .66) / .12)); o.po = 1.25 * Math.min(1, v * 18) * (m ? 1 - doux((v - .70) / .08) : 1 - doux((v - .93) / .06));
     // Donnée suspecte : bloquée avant la couche Gold
-    if (p.d > .93 && v > .62) { const w = (v - .62) / .38; x = m ? g.x + tr * g.larg + w * g.larg * .1 : g.x + .775 * g.long; y = m ? g.y + .775 * g.long : y + w * g.larg * .8; o.ar = 0; o.ch = 0; o.po *= 1 - w; o.r *= 1 - w * .5; }
+    if (p.d > .93 && v > .62) { const w = (v - .62) / .38; x = m ? g.x + tr * g.larg + w * g.larg * .1 : g.x + .775 * g.long; y = m ? g.y + .775 * g.long : mel(y, g.sol, w); o.ar = 0; o.ch = 0; o.po *= 1 - w; o.r *= 1 - w * .5; }
     o.x = x; o.y = y;
   },
   // Ruban de feu qui suit un chemin
@@ -255,11 +254,11 @@ function etapes({ W, H, mesures: M }) {
   const m = W < 900, { accent: pe, fs, jeu, doute, phenix: phe, offrande: off, data, jeux, autres, parcours: par, temps: tps, contact: con, photo, colle, zone, vh } = M, libre = pe.y - M.phrase1.bas;
 
   // Graphique : les barres de la page servent de moule à la flamme
-  const barres = M.barres.map(r => ({ x: r.x + r.l / 2, y: r.bas - colle.y, l: r.l, h: Math.max(8, r.h), v: r.v }));
+  const barres = M.barres.map(r => ({ ...r, y: r.y - colle.y }));
   const somme = barres.reduce((s, b) => s + b.v, 0), haut = zone.y - colle.y;
   const g = m
-    ? { vert: true, x: W * .53, y: haut + 6, long: Math.min(...barres.map(b => b.y - b.h)) - haut - 6, larg: W * .42, rangs: 6, pt: .82, barres, somme }
-    : { vert: false, x: zone.x, y: haut + zone.h * .58, long: barres[0].x - zone.x - 50, larg: zone.h * .62, rangs: 8, pt: 1, barres, somme };
+    ? { vert: true, x: W * .62, y: haut + 6, long: M.legende.y - colle.y - haut - 10, larg: W * .56, rangs: 7, pt: .82, barres, somme }
+    : { vert: false, x: zone.x, y: haut + zone.h * .50, long: barres[0].x - zone.x - 40, larg: zone.h * .56, rangs: 8, pt: 1, barres, somme, sol: 0 };
   const colleY = s => s < off.y ? off.y - s : s > off.bas - vh ? off.bas - vh - s : 0;
 
   // Chemin du ruban : marge, partage ombre et lumière, ligne du temps
@@ -273,17 +272,17 @@ function etapes({ W, H, mesures: M }) {
   const vague = y => m ? 0 : Math.sin(y / 230) * W * .011 * doux((y - jeux.y) / 300) * (1 - doux((y - autres.y + H * .3) / 200));
   const chemin = y => suivre(y, 1) + vague(y);
 
-  const xp = m ? W * .5 : W * .71, yp = m ? H * .80 : H * .52, sp = m ? Math.min(W * .37, H * .158) : Math.min(H * .41, W * .27);
+  const xp = m ? W * .5 : W * .71, bas = M.dit.bas - phe.y + 14, sp = m ? Math.min(W * .38, Math.max(70, (H - bas) / 2.08)) : Math.min(H * .415, W * .27), yp = m ? bas + sp * .98 : H * .46;
   const E = [
     { de: 0, a: H * .04, forme: 'flamme', vif: .8, lum: 0, args: s => ({ x: pe.x + pe.l * .60, y: pe.y - s + pe.h * .262, h: m ? Math.min(fs * .95, libre * .86) : fs * .60, l: fs * (m ? .135 : .10), etin: m ? .32 : 1, vit: .55, tors: 0, pen: .16, ch: 1, ech: fs * (m ? .07 : .055) }) },
     { de: jeu.y - H * .1, a: jeu.bas - vh * .95, forme: 'flamme', vif: 1, lum: 0, args: () => m ? { x: W * .56, y: H * .97, h: H * .28, l: H * .062, etin: .55, vit: .36, tors: 0, pen: .04, ch: 1, ech: H * .032 } : { x: W * .75, y: H * .92, h: H * .74, l: H * .135, vit: .34, tors: 0, pen: .05, ch: 1, ech: H * .05 } },
-    { de: doute.y + H * .05, a: doute.y + H * .3, forme: 'flamme', vif: .8, lum: 0, args: () => ({ x: xp, y: m ? H * .95 : H * .9, h: m ? H * .36 : H * .72, l: m ? 17 : H * .045, vit: .36, tors: 1, pen: .05, ch: .85, ech: m ? 7 : 13 }) },
-    { de: doute.bas - vh * .95, a: phe.y + H * .12, forme: 'flamme', vif: .7, lum: 0, args: () => ({ x: xp, y: yp + (m ? 20 : 40), h: m ? 34 : 54, l: m ? 9 : 14, vit: .4, tors: 0, pen: .05, ch: .7, ech: 6 }) },
-    { de: phe.y + vh * .95, a: phe.y + vh * 1.45, forme: 'phenix', vif: .5, lum: .0, eparp: .07, args: () => ({ x: xp, y: yp, s: sp, ouv: 1, bat: .15, ech: m ? 5 : 9 }) },
-    { de: phe.y + vh * 1.9, a: phe.y + vh * 1.92, forme: 'phenix', vif: .6, lum: .42, eparp: 0, args: () => ({ x: m ? xp : W * .6, y: H * .5, cy: H * .55, s: sp * (m ? 1.9 : 1.55), ouv: 1, bat: .26, ech: m ? 8 : 13 }) },
-    { de: phe.y + vh * 2.2, a: phe.y + vh * 2.5, forme: 'phenix', vif: .6, lum: 1.12, eparp: 0, args: () => ({ x: W * .5, y: H * (m ? .46 : .50), cy: H * .45, s: m ? W * .60 : Math.min(H * .62, W * .44), ouv: 1, bat: .42, ech: m ? 7 : 13 }) },
-    { de: off.y - H * .12, a: off.bas - vh * .7, forme: 'donnees', vif: .12, lum: 1.12, eparp: .10, args: s => { const y = colleY(s); return { g: y ? { ...g, y: g.y + y, barres: barres.map(b => ({ ...b, y: b.y + y })) } : g, cx: W / 2, cy: H * .4, ech: 5 }; } },
-    { de: data.y - H * .16, a: photo.y - H * 1.0, forme: 'ruban', vif: .5, lum: 1.12, eparp: .03, mince: true, args: s => ({ H, vit: 1, chemin: y => chemin(y + s), larg: y => suivre(y + s, 2), cx: W / 2, cy: H * .4, ech: m ? 4 : 6 }) },
+    { de: doute.y + H * .05, a: doute.y + H * .16, forme: 'flamme', vif: .8, lum: 0, args: () => ({ x: xp, y: m ? H * .95 : H * .9, h: m ? H * .36 : H * .72, l: m ? 17 : H * .045, vit: .36, tors: 1, pen: .05, ch: .85, ech: m ? 7 : 13 }) },
+    { de: doute.bas - vh * .70, a: phe.y + H * .06, forme: 'flamme', vif: .7, lum: 0, args: () => ({ x: xp, y: yp + (m ? 20 : 40), h: m ? 34 : 54, l: m ? 9 : 14, vit: .4, tors: 0, pen: .05, ch: .7, ech: 6 }) },
+    { de: phe.y + vh * .52, a: phe.y + vh * .95, forme: 'phenix', vif: .5, lum: .0, eparp: .07, args: () => ({ x: xp, y: yp, s: sp, ouv: m ? .82 : 1, bat: m ? .10 : .15, ech: m ? 5 : 9 }) },
+    { de: phe.y + vh * 1.30, a: phe.y + vh * 1.31, forme: 'phenix', vif: .6, lum: .42, eparp: 0, args: () => ({ x: m ? xp : W * .6, y: H * .47, cy: H * .52, s: m ? W * .46 : H * .50, ouv: 1, bat: .3, ech: m ? 8 : 13 }) },
+    { de: phe.y + vh * 1.62, a: phe.y + vh * 1.86, forme: 'phenix', vif: .6, lum: 1.12, eparp: 0, args: () => ({ x: W * .5, y: H * .46, cy: H * .45, s: m ? W * .46 : Math.min(H * .54, W * .44), ouv: 1, bat: .42, ech: m ? 7 : 13 }) },
+    { de: off.y - vh * .10, a: off.bas - vh * .68, forme: 'donnees', vif: .12, lum: 1.12, eparp: .10, serre: .55, args: s => { const y = colleY(s), p = doux(((s - off.y) / vh + .12) / .34); return { g: { ...g, p, y: g.y + y, sol: Math.min(g.y + g.larg * .64, haut + zone.h - 96) + y, barres: y ? barres.map(b => ({ ...b, y: b.y + y })) : barres }, cx: W / 2, cy: H * .4, ech: 5 }; } },
+    { de: data.y - H * .16, a: photo.y - H * 1.0, forme: 'ruban', vif: .5, lum: 1.12, eparp: 0, mince: m, cote: !m, serre: .3, args: s => ({ H, vit: 1, chemin: y => chemin(y + s), larg: y => suivre(y + s, 2), cx: W / 2, cy: H * .4, ech: m ? 4 : 6 }) },
     { de: Math.min(photo.y - H * .62, M.haut - H * 1.05), a: 1e9, forme: 'flamme', vif: .55, lum: 1.12, eparp: .02, mince: true, args: s => m ? { x: xf, y: photo.bas - s - 4, h: photo.h * .72, l: W * .062, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 11, cx: W / 2, cy: H * .4 } : { x: xf, y: photo.bas - s - 6, h: photo.h * .86, l: W * .033, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 17, cx: W / 2, cy: H * .4 } },
   ];
   return { etapes: E, nuit: autres.y - 20, moitie: [jeux.y + 10, autres.y + 400], bord: y => m ? W * 1.2 : chemin(y) };
@@ -392,19 +391,20 @@ export async function creerFlamme(o0) {
     const mix = n => mel(E[n] ?? 0, (S || E)[n] ?? 0, wd);
     const vif = mix('vif'), ech = Math.max(2, mel(va.ech, vb.ech, wd));
 
+    const vol = S && E.forme === 'phenix' && S.forme === 'phenix', pose = vol ? Object.fromEntries(Object.keys(va).map(n => [n, mel(va[n], vb[n] ?? va[n], wd)])) : va;
     let j = 0;
     const agit = Math.sin(Math.PI * w);
     for (const p of parts) {
-      formes[E.forme](p, t, va, A);
+      formes[E.forme](p, t, pose, A);
       let o = A;
-      if (w > 0 && S) {
+      if (w > 0 && S && !vol) {
         formes[S.forme](p, t, vb, B);
         const u = doux(w * 1.55 - p.e * .55), v = 1 - u, tb = Math.sin(Math.PI * u) * agit;
         // Chaque particule prend son propre chemin, en volute
         const an = p.b * TAU + u * 3.2, ra = tb * (S.eparp ?? .12) * H * (.35 + p.c);
-        const x0 = A.x;
-        A.x = A.x * v + B.x * u + Math.cos(an) * ra; A.y = A.y * v + B.y * u + Math.sin(an) * ra * .7 - tb * H * .05;
-        A.r = (A.r * v + B.r * u) * (S.mince ? 1 - tb * borne(Math.abs(B.x - x0) / 70) : 1); A.et = A.et * v + B.et * u; A.ch = A.ch * v + B.ch * u; A.ar = A.ar * v + B.ar * u; A.po = A.po * v + B.po * u;
+        const x0 = A.x, ux = S.cote ? doux(u * 2.2) : u, uy = S.cote ? doux((u - .38) / .62) : u, tenue = S.mince ? 1 - borne(Math.abs(B.x - x0) / 60) * borne(3.2 * Math.sin(Math.PI * u)) : 1 - tb * (S.serre || 0);
+        A.x = A.x * (1 - ux) + B.x * ux + Math.cos(an) * ra; A.y = A.y * (1 - uy) + B.y * uy + Math.sin(an) * ra * .7 - tb * H * .05;
+        A.r = (A.r * v + B.r * u) * tenue; A.et = A.et * v + B.et * u; A.ch = A.ch * v + B.ch * u; A.ar = A.ar * v + B.ar * u; A.po = (A.po * v + B.po * u) * (S.mince ? tenue : 1);
         let da = B.an - A.an; da -= Math.round(da / Math.PI) * Math.PI; A.an += da * u;
       }
       // Réaction au curseur

@@ -23,6 +23,15 @@ Une page en HTML, CSS et JavaScript, sans framework. Une seule flamme, dessinée
 
 Pour mettre un mot en gras : `**mot**`.
 
+## Ajouter un projet data
+
+Copie un projet de `contenu/projets-data.json` et change ses textes. Son schéma se décrit dans `schema` :
+- `etapes` : une suite de dessins (`dessin`, `nom`, `detail`) et de passages entre eux (`passe`, `detail`) ;
+- `socle` : les outils communs, affichés en bas du schéma ;
+- dessins disponibles : `source`, `bronze`, `silver`, `gold`, `requete`, `fichiers`, `conteneur`, `volume`, `console`, `fenetre`, `tableau`.
+
+`sorties` (tables produites) et `preuves` (règles du code) sont facultatifs.
+
 ## Structure
 
 | Dossier | Rôle |
@@ -37,7 +46,7 @@ Il faut seulement Node 20 ou plus récent. Aucune installation.
 
 ## La flamme
 
-`src/page.js` contient la liste des étapes : à quelle hauteur de page la flamme change, et quelle forme elle prend. `src/flamme.js` dessine les formes. La flamme s'arrête si le visiteur a demandé moins de mouvement, si l'onglet est caché, ou avec le bouton pause.
+Tout est dans `src/flamme.js` : la fonction `etapes` dit à quelle hauteur de page la flamme change et quelle forme elle prend, `formes` dessine chaque forme. `src/page.js` envoie seulement la position des éléments et le défilement. La flamme s'arrête si le visiteur a demandé moins de mouvement, si l'onglet est caché, ou avec le bouton pause.
 
 ## Droits
 

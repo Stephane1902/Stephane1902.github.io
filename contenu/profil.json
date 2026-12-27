@@ -121,5 +121,15 @@
       }
     ],
     "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt, bénévolat"
+  },
+  "situation": {
+    "fr": "En alternance chez ChapsVision (QA) depuis octobre 2026, pendant ma formation Data Engineer",
+    "en": "Work-study at ChapsVision (QA) since October 2026, during my Data Engineer training",
+    "source": "linkedin.txt, publication de rentrée"
+  },
+  "disponibilite": {
+    "fr": "Ma date d'arrivée et mon rythme se voient ensemble : appelez-moi ou écrivez-moi, je réponds.",
+    "en": "We can agree on my start date and my schedule together: call me or write to me, I will answer.",
+    "source": "Invitation à prendre contact, sans date : elle manque dans les sources (BLOCAGES.md)"
   }
 }

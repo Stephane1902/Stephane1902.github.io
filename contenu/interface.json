@@ -122,7 +122,7 @@
       "en": "What I can do"
     },
     "competences_aide": {
-      "fr": "Clique sur une compétence pour voir où je l'ai utilisée.",
+      "fr": "Cliquez sur une compétence pour voir où elle m'a servi.",
       "en": "Click on a skill to see where I used it."
     },
     "utilise": {
@@ -182,8 +182,8 @@
       "en": "ready to analyse"
     },
     "graphique": {
-      "fr": "Chiffre d'affaires par ville, sur 30 jours",
-      "en": "Revenue by city, over 30 days"
+      "fr": "Chiffre d'affaires par ville",
+      "en": "Revenue by city"
     },
     "t_magasin": {
       "fr": "magasin",
@@ -229,46 +229,6 @@
       "fr": "Relancer le pipeline",
       "en": "Run the pipeline again"
     },
-    "s_api": {
-      "fr": "API YouTube",
-      "en": "YouTube API"
-    },
-    "s_pays": {
-      "fr": "10 pays",
-      "en": "10 countries"
-    },
-    "s_controle": {
-      "fr": "Contrôle qualité",
-      "en": "Quality check"
-    },
-    "s_alerte": {
-      "fr": "Alerte SNS",
-      "en": "SNS alert"
-    },
-    "s_requetes": {
-      "fr": "Requêtes SQL",
-      "en": "SQL queries"
-    },
-    "s_console": {
-      "fr": "Console",
-      "en": "Console"
-    },
-    "s_web": {
-      "fr": "Interface web",
-      "en": "Web interface"
-    },
-    "s_histo": {
-      "fr": "Historique",
-      "en": "History"
-    },
-    "s_volume": {
-      "fr": "Volume partagé",
-      "en": "Shared volume"
-    },
-    "s_verif": {
-      "fr": "Vérification",
-      "en": "Checks"
-    },
     "introuvable": {
       "fr": "Cette page s'est éteinte",
       "en": "This page has gone out"
@@ -288,6 +248,22 @@
     "credits": {
       "fr": "Flamme dessinée en WebGL, sans bibliothèque. Aucun cookie, aucun traceur.",
       "en": "Flame drawn in WebGL, with no library. No cookies, no trackers."
+    },
+    "et_autres": {
+      "fr": "et {n} autres",
+      "en": "and {n} more"
+    },
+    "porte": {
+      "fr": "Contrôle qualité",
+      "en": "Quality check"
+    },
+    "porte_t": {
+      "fr": "la donnée suspecte s'arrête ici",
+      "en": "suspicious data stops here"
+    },
+    "graphique_t": {
+      "fr": "analyse des ventes, 30 jours",
+      "en": "sales analysis, 30 days"
     }
   }
 }

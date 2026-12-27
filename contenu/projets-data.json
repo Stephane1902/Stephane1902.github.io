@@ -7,19 +7,95 @@
         "en": "YouTube Trending, AWS pipeline"
       },
       "annee": "2026",
-      "schema": "youtube",
+      "schema": {
+        "etapes": [
+          {
+            "dessin": "source",
+            "nom": {
+              "fr": "API YouTube",
+              "en": "YouTube API"
+            },
+            "detail": {
+              "fr": "50 vidéos par pays",
+              "en": "50 videos per country"
+            }
+          },
+          {
+            "passe": "Lambda"
+          },
+          {
+            "dessin": "bronze",
+            "nom": "Bronze",
+            "detail": {
+              "fr": "JSON brut, dans S3",
+              "en": "raw JSON, in S3"
+            }
+          },
+          {
+            "passe": "Glue",
+            "detail": "PySpark"
+          },
+          {
+            "dessin": "silver",
+            "nom": "Silver",
+            "detail": {
+              "fr": "typé, sans doublon",
+              "en": "typed, no duplicate"
+            }
+          },
+          {
+            "passe": "Lambda",
+            "detail": {
+              "fr": "contrôle qualité",
+              "en": "quality check"
+            }
+          },
+          {
+            "dessin": "gold",
+            "nom": "Gold",
+            "detail": {
+              "fr": "3 tables prêtes",
+              "en": "3 tables ready"
+            }
+          },
+          {
+            "passe": "Athena"
+          },
+          {
+            "dessin": "requete",
+            "nom": {
+              "fr": "Requêtes SQL",
+              "en": "SQL queries"
+            },
+            "detail": {
+              "fr": "sur les tables Gold",
+              "en": "on the Gold tables"
+            }
+          }
+        ],
+        "socle": [
+          "Step Functions",
+          {
+            "fr": "Alerte SNS",
+            "en": "SNS alert"
+          },
+          "IAM",
+          "CloudWatch"
+        ]
+      },
       "resume": {
-        "fr": "Les 50 vidéos les plus populaires dans 10 pays : récupérées, nettoyées, contrôlées, puis transformées en statistiques.",
-        "en": "The 50 most popular videos in 10 countries: collected, cleaned, checked, then turned into statistics."
+        "fr": "Quelles vidéos, quelles chaînes, quelles catégories plaisent dans 10 pays ? Un pipeline récupère les 50 vidéos les plus populaires, les nettoie, les contrôle, puis prépare la réponse.",
+        "en": "Which videos, channels and categories do people like in 10 countries? A pipeline collects the 50 most popular videos, cleans them, checks them, then prepares the answer."
       },
       "honnete": {
-        "fr": "Réalisé en suivant le tutoriel de **Darshil Parmar**, pour apprendre. L'architecture est la sienne ; le travail pour la reproduire et la comprendre est le mien.",
-        "en": "Built by following the tutorial by **Darshil Parmar**, in order to learn. The architecture is his; the work to rebuild and understand it is mine.",
+        "fr": "Réalisé en suivant le tutoriel de **Darshil Parmar**, pour apprendre. L'architecture et le code de départ sont les siens. De mon côté : tout reconstruire sur AWS, dans la région de Paris, comprendre chaque service, et commenter chaque script en français.",
+        "en": "Built by following the tutorial by **Darshil Parmar**, in order to learn. The architecture and the starting code are his. My part: rebuild it all on AWS, in the Paris region, understand each service, and comment each script in French.",
         "lien": "https://www.youtube.com/watch?v=yvAWbbQa8eE",
         "lien_nom": {
           "fr": "Voir le tutoriel",
           "en": "See the tutorial"
-        }
+        },
+        "source": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws, README « Source » et code (eu-west-3, commentaires)"
       },
       "recit": [
         {
@@ -28,8 +104,8 @@
             "en": "The starting point"
           },
           "x": {
-            "fr": "Je voulais comprendre le métier de Data Engineer en le pratiquant. Il me fallait un projet complet, de la donnée brute jusqu'au tableau d'analyse.",
-            "en": "I wanted to understand the Data Engineer job by doing it. I needed a complete project, from raw data to the analysis table."
+            "fr": "Je voulais comprendre le métier en le pratiquant. Il me fallait un projet complet, de la donnée brute jusqu'à la table d'analyse, pas un exercice isolé.",
+            "en": "I wanted to understand the job by doing it. I needed a complete project, from raw data to the analysis table, not a single exercise."
           }
         },
         {
@@ -38,8 +114,8 @@
             "en": "What was hard"
           },
           "x": {
-            "fr": "En théorie, le chemin se comprend vite. Le plus dur, c'est l'exécution : chaque étape peut se faire de plusieurs façons, et il faut maîtriser les fondamentaux pour choisir.",
-            "en": "In theory, the path is quick to understand. The hardest part is doing it: each step can be done in several ways, and you need the fundamentals to choose."
+            "fr": "La vidéo rend le chemin facile à suivre. Seul devant la console AWS, c'est autre chose : chaque étape peut se faire de plusieurs façons, et il faut comprendre les fondamentaux pour s'en sortir.",
+            "en": "The video makes the path easy to follow. Alone in front of the AWS console, it is another story: each step can be done in several ways, and you need to understand the fundamentals to get through."
           }
         },
         {
@@ -48,8 +124,8 @@
             "en": "What I did"
           },
           "x": {
-            "fr": "Une Lambda appelle l'API YouTube et range le JSON brut dans S3. Glue nettoie avec PySpark, une autre Lambda contrôle la qualité, puis Glue calcule les statistiques par région, chaîne et catégorie. Step Functions enchaîne le tout.",
-            "en": "A Lambda calls the YouTube API and stores the raw JSON in S3. Glue cleans it with PySpark, another Lambda checks the quality, then Glue computes statistics by region, channel and category. Step Functions runs it all in order."
+            "fr": "Une Lambda appelle l'API YouTube et range le JSON brut. Un job Glue corrige les types et garde une seule ligne par vidéo, pays et jour. Une autre Lambda contrôle la qualité, un second job Glue calcule les statistiques. Step Functions enchaîne le tout.",
+            "en": "A Lambda calls the YouTube API and stores the raw JSON. A Glue job fixes the types and keeps one row per video, country and day. Another Lambda checks the quality, and a second Glue job computes the statistics. Step Functions runs it all in order."
           }
         },
         {
@@ -58,39 +134,53 @@
             "en": "What I learned"
           },
           "x": {
-            "fr": "Une donnée douteuse ne doit jamais atteindre la dernière couche. Ici, le contrôle bloque le pipeline et envoie une alerte SNS.",
-            "en": "Doubtful data must never reach the last layer. Here, the check stops the pipeline and sends an SNS alert."
+            "fr": "Vérifier avant de livrer, je le faisais déjà en jeu vidéo. Ici, le code s'en charge : au moindre doute, il arrête tout et il prévient.",
+            "en": "Check before you ship: I already did that in video games. Here, the code does it. If there is any doubt, it stops everything and sends a warning."
           }
         }
       ],
       "preuves": {
         "titre": {
-          "fr": "Le contrôle qualité, tel qu'il est dans le code",
-          "en": "The quality check, as it is in the code"
+          "fr": "Le contrôle avant la couche Gold",
+          "en": "The check before the Gold layer"
+        },
+        "aide": {
+          "fr": "Cinq règles. Une seule échoue : le pipeline s'arrête et une alerte part par SNS.",
+          "en": "Five rules. If one fails, the pipeline stops and an SNS alert is sent."
         },
         "liste": [
           {
+            "code": "MIN_ROW_COUNT = 10",
             "fr": "au moins 10 lignes par table",
             "en": "at least 10 rows per table"
           },
           {
+            "code": "MAX_NULL_PCT = 5.0",
             "fr": "5 % de valeurs vides au maximum",
             "en": "at most 5% of empty values"
           },
           {
+            "code": "check_schema()",
             "fr": "toutes les colonnes attendues",
             "en": "all expected columns"
           },
           {
+            "code": "check_value_ranges()",
             "fr": "aucun nombre de vues négatif",
             "en": "no negative view count"
           },
           {
+            "code": "FRESHNESS_HOURS = 48",
             "fr": "données de moins de 48 heures",
             "en": "data less than 48 hours old"
           }
         ],
-        "source": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws/blob/main/data_quality/dq_lambda.py"
+        "lien": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws/blob/main/data_quality/dq_lambda.py",
+        "lien_nom": {
+          "fr": "Lire dq_lambda.py",
+          "en": "Read dq_lambda.py"
+        },
+        "source": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws/blob/main/data_quality/dq_lambda.py et step_functions/pipeline_orchestation.json"
       },
       "outils": [
         "Lambda",
@@ -107,7 +197,50 @@
         "fr": "Schéma du pipeline : API YouTube, couche Bronze brute, couche Silver nettoyée, contrôle qualité, couche Gold prête à analyser, requêtes Athena",
         "en": "Pipeline diagram: YouTube API, raw Bronze layer, clean Silver layer, quality check, Gold layer ready for analysis, Athena queries"
       },
-      "source": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws, README et code"
+      "source": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws, README et code",
+      "sorties": {
+        "titre": {
+          "fr": "Les trois tables que le pipeline prépare",
+          "en": "The three tables the pipeline prepares"
+        },
+        "liste": [
+          {
+            "table": "channel_analytics",
+            "question": {
+              "fr": "Quelles chaînes dominent dans chaque pays ?",
+              "en": "Which channels lead in each country?"
+            },
+            "colonnes": [
+              "rank_in_region",
+              "total_views",
+              "times_trending"
+            ]
+          },
+          {
+            "table": "category_analytics",
+            "question": {
+              "fr": "Quelle part des vues prend chaque catégorie, jour après jour ?",
+              "en": "What share of the views does each category take, day after day?"
+            },
+            "colonnes": [
+              "view_share_pct",
+              "video_count"
+            ]
+          },
+          {
+            "table": "trending_analytics",
+            "question": {
+              "fr": "Combien de vues et de réactions par jour et par pays ?",
+              "en": "How many views and reactions per day and per country?"
+            },
+            "colonnes": [
+              "total_views",
+              "avg_engagement_rate"
+            ]
+          }
+        ],
+        "source": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws/blob/main/glue_jobs/silver_to_gold_analytics.py"
+      }
     },
     {
       "id": "pme",
@@ -116,14 +249,60 @@
         "en": "Sales analysis for a small business"
       },
       "annee": "2026",
-      "schema": "pme",
+      "schema": {
+        "etapes": [
+          {
+            "dessin": "fichiers",
+            "nom": "3 CSV",
+            "detail": {
+              "fr": "magasins, produits, ventes",
+              "en": "shops, products, sales"
+            }
+          },
+          {
+            "passe": "HTTPS",
+            "detail": "GET"
+          },
+          {
+            "dessin": "conteneur",
+            "nom": "script-service",
+            "detail": "Python, pandas"
+          },
+          {
+            "passe": "INSERT",
+            "detail": "OR IGNORE"
+          },
+          {
+            "dessin": "volume",
+            "nom": {
+              "fr": "Volume partagé",
+              "en": "Shared volume"
+            },
+            "detail": "/data/ventes.db"
+          },
+          {
+            "passe": "sqlite3"
+          },
+          {
+            "dessin": "conteneur",
+            "nom": "db-service",
+            "detail": {
+              "fr": "vérification",
+              "en": "checks"
+            }
+          }
+        ],
+        "socle": [
+          "Docker Compose"
+        ]
+      },
       "resume": {
-        "fr": "Trois fichiers CSV, une base SQLite, trois réponses claires. Le tout dans deux conteneurs Docker, relançable sans aucun doublon.",
-        "en": "Three CSV files, one SQLite database, three clear answers. All in two Docker containers, and it can run again without any duplicate."
+        "fr": "Quelle ville vend le plus ? Trois fichiers CSV, une base SQLite et trois requêtes pour répondre. Le tout dans deux conteneurs Docker, relançable sans doublon.",
+        "en": "Which city sells the most? Three CSV files, one SQLite database and three queries to answer. All in two Docker containers, and it can run again with no duplicate."
       },
       "honnete": {
-        "fr": "Test technique d'entrée en formation. Données fournies par l'exercice.",
-        "en": "Technical test to enter my training. The data came with the exercise."
+        "fr": "Test technique pour entrer en formation. Les données et l'idée des deux conteneurs viennent de l'exercice. La mise en place et l'analyse sont de moi.",
+        "en": "Technical test to enter my training. The data and the idea of two containers came with the exercise. I set it all up and did the analysis."
       },
       "recit": [
         {
@@ -132,8 +311,8 @@
             "en": "The starting point"
           },
           "x": {
-            "fr": "Une PME garde ses magasins, ses produits et ses ventes dans trois fichiers séparés. Pris un par un, ils ne disent pas quelle ville vend le plus.",
-            "en": "A small business keeps its shops, products and sales in three separate files. One by one, they do not say which city sells the most."
+            "fr": "Les magasins, les produits et les ventes sont dans trois fichiers séparés. Pris un par un, ils ne disent pas quelle ville vend le plus.",
+            "en": "The shops, the products and the sales are in three separate files. One by one, they do not say which city sells the most."
           }
         },
         {
@@ -142,8 +321,8 @@
             "en": "What was hard"
           },
           "x": {
-            "fr": "Les ventes n'avaient pas d'identifiant : relancer l'import pouvait tout compter deux fois. J'ai aussi appris Docker seul, et résolu un conflit entre Windows Defender et WSL2.",
-            "en": "The sales had no identifier: running the import again could count everything twice. I also taught myself Docker, and solved a conflict between Windows Defender and WSL2."
+            "fr": "Les ventes n'ont pas de numéro : relancer l'import pouvait tout compter deux fois. J'apprenais aussi Docker seul, et le build plantait à cause d'un conflit entre Windows Defender et WSL2.",
+            "en": "The sales have no number: running the import again could count everything twice. I was also learning Docker alone, and the build crashed because of a conflict between Windows Defender and WSL2."
           }
         },
         {
@@ -162,8 +341,8 @@
             "en": "What I learned"
           },
           "x": {
-            "fr": "Un bon pipeline se relance sans crainte : mêmes données, même résultat.",
-            "en": "You can run a good pipeline again without fear: same data, same result."
+            "fr": "Un pipeline se juge quand on le relance : mêmes données, même résultat. Et pour une base SQLite, un seul conteneur suffisait. J'en ai fait deux parce que l'exercice le demandait, et j'y ai appris à partager un volume.",
+            "en": "You judge a pipeline when you run it again: same data, same result. And for a SQLite database, one container was enough. I made two because the exercise asked for it, and I learned how to share a volume."
           }
         }
       ],
@@ -218,12 +397,12 @@
   "demo": {
     "projet": "pme",
     "titre": {
-      "fr": "Suis la donnée, étape par étape",
+      "fr": "Suivez la donnée, étape par étape",
       "en": "Follow the data, step by step"
     },
     "intro": {
-      "fr": "Le vrai projet PME, avec ses vraies lignes. Clique sur une étape.",
-      "en": "The real small business project, with its real rows. Click on a step."
+      "fr": "Les lignes de l'exercice, telles qu'elles sont dans la base. Cliquez sur une étape.",
+      "en": "The rows of the exercise, as they are in the database. Click on a step."
     },
     "etapes": [
       {
@@ -270,8 +449,8 @@
           "en": "Run again, no duplicate"
         },
         "texte": {
-          "fr": "Le pipeline repasse sur les mêmes 30 ventes. La contrainte UNIQUE (date, produit, magasin) les reconnaît et les ignore toutes.",
-          "en": "The pipeline goes over the same 30 sales again. The UNIQUE constraint (date, product, shop) recognises them and ignores them all."
+          "fr": "Le pipeline repasse sur les mêmes 30 ventes. La contrainte UNIQUE (date, produit, magasin) les reconnaît et les ignore toutes. Sa limite : deux ventes identiques le même jour, dans le même magasin, passeraient pour un doublon. Un numéro de vente réglerait la question.",
+          "en": "The pipeline goes over the same 30 sales again. The UNIQUE constraint (date, product, shop) recognises them and ignores them all. Its limit: two identical sales on the same day, in the same shop, would look like a duplicate. A sale number would solve this."
         }
       },
       {
@@ -459,7 +638,43 @@
         "en": "Hangman game"
       },
       "annee": "2026",
-      "schema": "pendu",
+      "schema": {
+        "etapes": [
+          {
+            "dessin": "console",
+            "nom": {
+              "fr": "Console",
+              "en": "Console"
+            },
+            "detail": "Python"
+          },
+          {
+            "passe": "Eel"
+          },
+          {
+            "dessin": "fenetre",
+            "nom": {
+              "fr": "Interface web",
+              "en": "Web interface"
+            },
+            "detail": "HTML, CSS, JavaScript"
+          },
+          {
+            "passe": "CSV"
+          },
+          {
+            "dessin": "tableau",
+            "nom": {
+              "fr": "Historique",
+              "en": "History"
+            },
+            "detail": "games.csv"
+          }
+        ],
+        "socle": [
+          "Python"
+        ]
+      },
       "texte": {
         "fr": "En Python et en duo. D'abord une version console pour valider la logique, puis une interface web avec Eel. L'historique des parties est enregistré en CSV.",
         "en": "In Python, as a team of two. First a console version to test the logic, then a web interface with Eel. The game history is saved in a CSV file."

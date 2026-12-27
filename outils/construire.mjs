@@ -46,14 +46,9 @@ export function page(lang) {
   const paras = k => re[k].texte.map(t => `<p>${x(t)}</p>`).join('');
 
   // Schémas en HTML : ils passent à la verticale sur mobile
-  const noeud = (d, n, s) => `<li class="noeud">${dessins[d]()}<b>${n}</b><span>${s}</span></li>`;
-  const passe = (o, s = '', c = '') => `<li class="passe ${c}"><em>${o}</em>${s}</li>`;
-  const schemas = {
-    youtube: () => [[noeud('source', i('s_api'), i('s_pays')), passe('Lambda'), noeud('bronze', i('bronze'), i('bronze_t') + ', S3'), passe('Glue', 'PySpark'), noeud('silver', i('silver'), i('silver_t') + ', S3'), passe('Lambda', i('s_controle').toLowerCase()), noeud('gold', i('gold'), i('gold_t') + ', S3'), passe('Athena'), noeud('requete', i('s_requetes'), 'trending, channel, category')], `<span>Step Functions</span><span>${i('s_alerte')}</span><span>IAM</span><span>CloudWatch</span>`],
-    pme: () => [[noeud('fichiers', '3 CSV', x({ fr: 'magasins, produits, ventes', en: 'shops, products, sales' })), passe('HTTPS', 'GET'), noeud('conteneur', 'script-service', 'Python, pandas'), passe('INSERT', 'OR IGNORE'), noeud('volume', i('s_volume'), '/data/ventes.db'), passe('sqlite3', '', 'double'), noeud('conteneur', 'db-service', i('s_verif').toLowerCase())], '<span>Docker Compose</span>'],
-    pendu: () => [[noeud('console', i('s_console'), 'Python'), passe('Eel'), noeud('fenetre', i('s_web'), 'HTML, CSS, JavaScript'), passe('CSV'), noeud('tableau', i('s_histo'), 'games.csv')], '<span>Python</span>'],
-  };
-  const flux = q => { const [n, s] = schemas[q.schema]?.() || (() => { throw new Error('Schéma inconnu : ' + q.schema); })(); return `<figure class="flux" role="img" aria-label="${ech(T(q.alt))}"><ol>${n.join('')}</ol><div class="socle">${s}</div></figure>`; };
+  const noeud = (d, n, s) => `<li class="noeud">${(dessins[d] || (() => { throw new Error('Dessin inconnu : ' + d + '. Au choix : ' + Object.keys(dessins).join(', ')); }))()}<b>${n}</b><span>${s}</span></li>`;
+  const passe = (o, s) => `<li class="passe"><em>${o}</em>${s}</li>`;
+  const flux = q => `<figure class="flux" role="img" aria-label="${ech(T(q.alt))}"><ol>${q.schema.etapes.map(e => e.passe ? passe(x(e.passe), e.detail ? x(e.detail) : '') : noeud(e.dessin, x(e.nom), x(e.detail))).join('')}</ol><div class="socle">${q.schema.socle.map(o => `<span>${x(o)}</span>`).join('')}</div></figure>`;
 
   // Démonstration : les vraies lignes de ventes.db
   const demo = () => {
@@ -63,7 +58,7 @@ export function page(lang) {
     const v = o.ventes.find(q => q.id_produit === 'REF004'), pr = o.catalogue.find(q => q.id_produit === v.id_produit), ma = o.magasins.find(q => q.id_magasin === v.id_magasin);
     const max = o.villes[0].ca;
     const vues = {
-      csv: `<div class="tables">${table('ventes.csv', [i('t_date'), i('t_produit'), i('t_magasin'), i('t_quantite')], o.ventes.map(q => [date(q.date_vente), q.id_produit, q.id_magasin, q.quantite]), x({ fr: `et ${o.nombre - o.ventes.length} autres`, en: `and ${o.nombre - o.ventes.length} more` }))}${table('produits.csv', [i('t_produit'), i('t_prix')], o.catalogue.map(q => [q.id_produit, eur(q.prix)]))}${table('magasins.csv', [i('t_magasin'), i('t_ville')], o.magasins.map(q => [q.id_magasin, q.ville]))}</div>`,
+      csv: `<div class="tables">${table('ventes.csv', [i('t_date'), i('t_produit'), i('t_magasin'), i('t_quantite')], o.ventes.map(q => [date(q.date_vente), q.id_produit, q.id_magasin, q.quantite]), i('et_autres').replace('{n}', o.nombre - o.ventes.length))}${table('produits.csv', [i('t_produit'), i('t_prix')], o.catalogue.map(q => [q.id_produit, eur(q.prix)]))}${table('magasins.csv', [i('t_magasin'), i('t_ville')], o.magasins.map(q => [q.id_magasin, q.ville]))}</div>`,
       base: `<div class="lien-vente"><div><small>${i('t_date')}</small><b>${date(v.date_vente)}</b></div><div><small>${i('t_produit')}</small><b>${v.id_produit}</b></div><div><small>${i('t_magasin')}</small><b>${v.id_magasin}</b></div><div><small>${i('t_quantite')}</small><b>${v.quantite}</b></div><div class="trait rien"></div><div class="trait"></div><div class="trait"></div><div class="trait rien"></div><div class="trait rien"></div><div class="joint"><small>${ech(pr.nom)}</small><b>${eur(pr.prix)}</b></div><div class="joint"><small>${i('t_ville')}</small><b>${ma.ville}</b></div><div class="trait rien"></div><p class="somme">${v.quantite} × ${eur(pr.prix)} = ${eur(Math.round(v.quantite * pr.prix * 100) / 100)}, ${ma.ville}</p></div>`,
       relance: `<div><div class="points" aria-hidden="true">${Array.from({ length: o.nombre }, (_, k) => `<i style="--k:${k}"></i>`).join('')}</div><p class="compte"><span><b>${o.nombre}</b>${i('lues')}</span><span><b>0</b>${i('ajoutees')}</span><span><b data-ignorees="${o.nombre}">${o.nombre}</b>${i('ignorees')}</span></p><button type="button" class="bt plein" data-relance>${i('relancer')}</button></div>`,
       resultat: `<div><ol class="graph">${o.villes.map((q, k) => `<li style="--h:${(q.ca / max * 100).toFixed(1)};--k:${k}">${q.nom}<span>${eur(q.ca)}</span></li>`).join('')}</ol><pre tabindex="0" aria-label="SQL">SELECT m.ville, SUM(v.quantite * p.prix) AS ca_ville\nFROM ventes v JOIN magasins m … JOIN produits p …\nGROUP BY m.ville ORDER BY ca_ville DESC;</pre></div>`,
@@ -75,7 +70,8 @@ export function page(lang) {
 <p class="honnete">${x(q.honnete)}${q.honnete.lien ? ` <a href="${q.honnete.lien}">${x(q.honnete.lien_nom)}</a>` : ''}</p>
 ${q.resultats ? `<ul class="resultats">${q.resultats.map(r => `<li><b>${x(r.v)}</b>${x(r.n)}</li>`).join('')}</ul>` : ''}${pd.demo.projet === q.id ? demo() : ''}${flux(q)}
 <dl class="recit">${q.recit.map(r => `<div><dt>${x(r.t)}</dt><dd>${x(r.x)}</dd></div>`).join('')}</dl>
-${q.preuves ? `<div class="preuve"><h4>${x(q.preuves.titre)}</h4><ul>${q.preuves.liste.map(l => `<li>${x(l)}</li>`).join('')}</ul></div>` : ''}
+${q.sorties ? `<div class="sorties"><h4>${x(q.sorties.titre)}</h4><ul>${q.sorties.liste.map(l => `<li><b>${x(l.question)}</b><code>${ech(l.table)}</code><span>${l.colonnes.map(c => `<code>${ech(c)}</code>`).join(' ')}</span></li>`).join('')}</ul></div>` : ''}
+${q.preuves ? `<div class="preuve"><h4>${x(q.preuves.titre)}</h4><p>${x(q.preuves.aide)}</p><dl>${q.preuves.liste.map(l => `<div><dt><code>${ech(l.code)}</code></dt><dd>${x(l)}</dd></div>`).join('')}</dl><a href="${q.preuves.lien}">${x(q.preuves.lien_nom)}</a></div>` : ''}
 <div class="fin-pd"><p><b>${i('outils')}</b> : ${q.outils.map(ech).join(', ')}</p><a class="bt plein" href="${q.lien}">${i('code')}</a></div></article>`;
 
   // Projets de jeu : le texte d'origine garde son ordre exact
@@ -127,20 +123,20 @@ ${q.preuves ? `<div class="preuve"><h4>${x(q.preuves.titre)}</h4><ul>${q.preuves
 <a class="cvb" href="${base}${p.cv.fichier}" download>${i('cv_court')}</a>
 <details class="menu"><summary>${i('menu')}</summary><nav class="liens" aria-label="${i('nav')}">${liensNav}<button type="button" class="pause" aria-pressed="false" aria-label="${i('pause')}" data-couper="${i('pause')}" data-reprendre="${i('reprendre')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg><span>${i('pause')}</span></button></nav></details></header>
 <main><canvas id="flamme" aria-hidden="true"></canvas>
-<section class="ouverture" id="ouverture">${phrase('etincelle')}
+<section class="ouverture" id="ouverture"><div class="incipit">${phrase('etincelle')}<p>${x(D.recit.note)}</p></div>
 <h1><span class="pre">${h1}</span> <span class="fam">${ech(p.nom.famille)}</span></h1>
-<div class="role"><p class="metier">${x(p.metier)}</p><p class="second">${x(p.second)}</p><p class="recherche">${x(p.recherche)}</p><p class="aussi">${x(p.aussi)}</p>
+<div class="role"><p class="metier">${x(p.metier)}</p><p class="second">${x(p.second)}</p><p class="recherche">${x(p.recherche)}</p><p class="aussi">${x(p.situation)}. ${x(p.aussi)}.</p>
 <p class="actions"><a class="bt plein" href="#data">${i('voir_data')}</a><a class="bt vide" href="${base}${p.cv.fichier}" download>${i('cv')}</a></p></div>
 <nav class="preuves" aria-label="${i('preuves')}">${pd.projets.slice(0, 2).map(q => `<a href="#${q.id}"><b>${x(q.nom)}</b><span>${q.outils.slice(0, 4).map(ech).join(', ')}</span></a>`).join('')}</nav></section>
 
 <section class="scene s-jeu" id="jeu"><div class="colle"><div class="dit">${phrase('jeu')}<h2>${x(re.jeu.titre)}</h2>${paras('jeu')}</div></div></section>
 <section class="scene s-doute" id="doute"><div class="colle"><div class="dit">${phrase('doute')}<h2>${x(re.doute.titre)}</h2>${paras('doute')}</div></div></section>
-<section class="scene s-phenix" id="phenix"><div class="colle"><div class="dit">${phrase('phenix')}<h2>${x(re.phenix.titre)}</h2>${paras('phenix')}</div></div></section>
+<section class="scene s-phenix" id="phenix"><div class="colle"><div class="dit">${phrase('phenix')}<h2>${x(re.phenix.titre)}</h2>${paras('phenix')}<div class="ponts"><h3>${x(re.phenix.ponts.titre)}</h3><ul>${re.phenix.ponts.liste.map(o => `<li><span>${x(o.avant)}</span><b>${x(o.apres)}</b></li>`).join('')}</ul></div></div></div></section>
 <section class="scene s-offrande jour" id="offrande"><div class="fond" aria-hidden="true"></div><div class="colle"><div class="dit">${phrase('offrande')}<div>${paras('offrande')}</div></div>
-<div class="scenedata"><p class="couche">${i('bronze')}<small>${i('bronze_t')}</small></p><p class="couche">${i('silver')}<small>${i('silver_t')}</small></p><p class="couche legende">${i('gold')}<small>${i("gold_t")}<span>. ${i("graphique")}</span></small></p>
-<div class="barres">${pd.demo.donnees.villes.map((v, k) => `<div class="fut" style="grid-column:${k + 1};--h:${(v.ca / maxCa * 100).toFixed(1)}" data-v="${v.ca}"></div><p class="nom" style="grid-column:${k + 1}">${v.nom}<b>${eur(Math.round(v.ca)).replace(/[.,]00/, '')}</b></p>`).join('')}</div></div></div></section>
+<div class="scenedata"><p class="couche">${i('bronze')}<small>${i('bronze_t')}</small></p><p class="couche">${i('silver')}<small>${i('silver_t')}</small></p><p class="porte">${i('porte')}<small>${i('porte_t')}</small></p><p class="couche legende">${i('gold')}<small>${i('graphique')}<span>, ${i('graphique_t')}</span></small></p>
+<ol class="barres">${pd.demo.donnees.villes.map((v, k) => `<li style="--h:${(v.ca / maxCa).toFixed(4)};--k:${k}"><span class="nom">${v.nom}</span><span class="piste" data-v="${v.ca}" data-h="${(v.ca / maxCa).toFixed(4)}"><i class="fut"></i><b>${eur(Math.round(v.ca)).replace(/[.,]00/, '')}</b></span></li>`).join('')}</ol></div></div></section>
 
-<section class="projets bloc jour" id="data"><div class="fond" aria-hidden="true"></div><h2>${x(re.offrande.titre)}</h2>${pd.projets.map(projetData).join('\n')}
+<section class="projets bloc jour" id="data"><div class="fond" aria-hidden="true"></div><h2>${x(re.offrande.titre)}</h2><p class="chapo">${x(re.offrande.intro)}</p>${pd.projets.map(projetData).join('\n')}
 ${pd.autres.map(q => `<article class="autre" id="${q.id}"><div><h3>${x(q.nom)}</h3><p>${x(q.texte)}</p></div>${flux(q)}</article>`).join('')}</section>
 
 <section class="competences bloc jour" id="competences"><div class="fond" aria-hidden="true"></div><h2>${i('competences')}</h2><p>${i('competences_aide')}</p><div class="groupes">${K.groupes.map(groupe).join('')}</div></section>
@@ -152,7 +148,7 @@ ${pd.autres.map(q => `<article class="autre" id="${q.id}"><div><h3>${x(q.nom)}</
 <div class="plus"><div><p class="chiffres">${x(p.chiffres)}</p><p style="margin-top:1rem">${x(D.parcours.courtes)}</p></div><div><h3>${x(D.parcours.certifications.titre)}</h3><ul>${D.parcours.certifications.liste.map(c => `<li>${x(c)}</li>`).join('')}</ul></div></div></section>
 
 <section class="contact bloc" id="contact">${phrase('eclat')}<h2>${x(re.eclat.titre)}</h2>
-<div class="deux"><div>${paras('eclat')}<p class="recherche">${x(p.recherche)}</p><p class="aussi">${x(p.domaines)}. ${x(p.aussi)}. ${x(p.lieu)}.</p>
+<div class="deux"><div>${paras('eclat')}<p class="recherche">${x(p.recherche)}</p><p class="aussi">${x(p.domaines)}. ${x(p.lieu)}. ${x(p.aussi)}.</p><p class="dispo">${x(p.disponibilite)}</p>
 <div class="moyens"><a href="mailto:${p.contact.mail}"><span>${i('mail')}</span><b>${p.contact.mail}</b></a><a href="tel:${p.contact.telephone_lien}"><span>${i('telephone')}</span><b>${p.contact.telephone}</b></a><a href="${p.contact.linkedin}"><span>LinkedIn</span><b>in/mstephane</b></a><a href="${p.contact.github}"><span>GitHub</span><b>Stephane1902</b></a><a href="${base}${p.cv.fichier}" download><span>${i('cv_court')}</span><b>${i('cv')}</b></a></div></div>
 <div class="portrait">${image(p.photo.fichier, p.photo.alt, 'loading="lazy" sizes="24rem"').replaceAll('-560', '-360').replaceAll('-1120', '-720').replace('560w', '360w').replace('1120w', '720w')}</div></div>
 <div class="vie"><div><h3>${i('langues')}</h3><ul>${p.langues.liste.map(([a, b]) => `<li>${x(a)}, ${typeof b === 'string' ? b : x(b)}</li>`).join('')}</ul></div><div><h3>${i('loisirs')}</h3><ul>${p.loisirs.liste.map(l => `<li>${x(l)}</li>`).join('')}</ul></div></div></section>

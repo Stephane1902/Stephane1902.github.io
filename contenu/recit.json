@@ -18,15 +18,15 @@
       },
       "texte": [
         {
-          "fr": "De 2020 à 2025, j'ai étudié le Game Design à l'IIM. J'y ai conçu des dizaines de jeux, souvent en équipe : écrire des règles, les tester, puis les corriger jusqu'à ce qu'elles soient claires pour tout le monde.",
-          "en": "From 2020 to 2025, I studied Game Design at IIM. I designed dozens of games there, often in a team: write rules, test them, then fix them until they are clear for everyone."
+          "fr": "De 2020 à 2025, j'ai étudié le Game Design à l'IIM. J'y ai conçu des dizaines de jeux, souvent en équipe : écrire des règles, les tester, puis les corriger jusqu'à ce que tout le monde les comprenne.",
+          "en": "From 2020 to 2025, I studied Game Design at IIM. I designed dozens of games there, often in a team: write rules, test them, then fix them until everyone understands them."
         },
         {
-          "fr": "Deux stages ont suivi le même fil : testeur qualité chez PopScreen Games, puis Lead Game Designer chez Shadow Studio.",
-          "en": "Two internships followed the same thread: quality tester at PopScreen Games, then Lead Game Designer at Shadow Studio."
+          "fr": "Puis deux stages : six mois à chercher des bugs chez PopScreen Games, cinq mois comme Lead Game Designer chez Shadow Studio.",
+          "en": "Then two internships: six months looking for bugs at PopScreen Games, five months as Lead Game Designer at Shadow Studio."
         }
       ],
-      "source": "linkedin.txt, publications et expériences"
+      "source": "linkedin.txt, publications et expériences ; CV_Murca_Stephane_DataEngineer.pdf"
     },
     "doute": {
       "phrase": {
@@ -39,8 +39,8 @@
       },
       "texte": [
         {
-          "fr": "Après mon diplôme, j'ai cherché ma place dans le jeu vidéo pendant un an. Malgré mon acharnement, je n'ai pas eu l'occasion d'y faire mes preuves.",
-          "en": "After my degree, I looked for my place in video games for one year. I tried hard, but I did not get the chance to prove myself."
+          "fr": "Après mon diplôme, j'ai cherché ma place dans le jeu vidéo pendant un an. Je me suis acharné, mais je n'ai pas eu l'occasion de faire mes preuves.",
+          "en": "After my degree, I looked for my place in video games for one year. I did not give up, but I did not get the chance to prove myself."
         }
       ],
       "source": "linkedin.txt, sélection"
@@ -56,15 +56,50 @@
       },
       "texte": [
         {
-          "fr": "J'ai cherché où mes cinq années d'études pouvaient servir autrement, et j'ai trouvé la data. Comme le game design, elle est au centre de l'équipe : des données claires valent une intention de design claire.",
-          "en": "I looked for another way to use my five years of study, and I found data. Like game design, it sits at the centre of the team: clear data is worth a clear design intention."
-        },
-        {
-          "fr": "J'ai repris SQL et Python, puis je me suis lancé dans un pipeline complet. Ce n'est pas un adieu au jeu vidéo.",
-          "en": "I went back to SQL and Python, then I built a complete pipeline. This is not a goodbye to video games."
+          "fr": "Avec des règles floues, une équipe construit dix jeux différents. Avec des données floues, une entreprise prend dix décisions différentes. Dans les deux métiers, je rends les choses claires pour que tout le monde avance.",
+          "en": "With vague rules, a team builds ten different games. With vague data, a company makes ten different decisions. In both jobs, I make things clear so that everyone can move forward."
         }
       ],
-      "source": "linkedin.txt, sélection et README YouTube"
+      "source": "linkedin.txt, sélection ; README YouTube, « Pourquoi ce projet » ; CLAUDE.md, « Ma conviction »",
+      "ponts": {
+        "titre": {
+          "fr": "Ce que le jeu m'a appris, et où je m'en sers",
+          "en": "What games taught me, and where I use it"
+        },
+        "liste": [
+          {
+            "avant": {
+              "fr": "Tester avant de livrer",
+              "en": "Test before you ship"
+            },
+            "apres": {
+              "fr": "Contrôler les données avant la couche Gold",
+              "en": "Check the data before the Gold layer"
+            }
+          },
+          {
+            "avant": {
+              "fr": "Documenter un système",
+              "en": "Document a system"
+            },
+            "apres": {
+              "fr": "Relier des tables, expliquer mes choix",
+              "en": "Link tables, explain my choices"
+            }
+          },
+          {
+            "avant": {
+              "fr": "Écouter les playtests",
+              "en": "Listen to playtests"
+            },
+            "apres": {
+              "fr": "Lire les lignes avant de conclure",
+              "en": "Look at the rows before I conclude"
+            }
+          }
+        ],
+        "source": "Projets Wacky Battles, SHADOWAXE et Clean History ; code et README des deux dépôts data"
+      }
     },
     "offrande": {
       "phrase": {
@@ -77,11 +112,16 @@
       },
       "texte": [
         {
-          "fr": "Les plumes deviennent des données. Brutes, puis propres, puis utiles : ce graphique montre le vrai chiffre d'affaires par ville de mon projet PME.",
-          "en": "Feathers become data. Raw, then clean, then useful: this chart shows the real revenue by city from my small business project."
+          "fr": "J'ai repris SQL et Python, puis j'ai construit deux pipelines. Ces trois couches sont celles du premier, sur AWS. Le graphique est la réponse du second : le chiffre d'affaires de sept magasins sur 30 jours.",
+          "en": "I went back to SQL and Python, then I built two pipelines. These three layers come from the first one, on AWS. The chart is the answer of the second one: the revenue of seven shops over 30 days."
         }
       ],
-      "source": "https://github.com/Stephane1902/analyse-ventes-pme, note_synthese.md et ventes.db"
+      "source": "linkedin.txt, sélection ; https://github.com/Stephane1902/youtube-trending-data-pipeline-aws, README ; https://github.com/Stephane1902/analyse-ventes-pme, note_synthese.md et ventes.db",
+      "intro": {
+        "fr": "Deux pipelines complets, faits pour apprendre le métier en le pratiquant. Pour chacun, je dis ce qui vient de moi et ce qui n'en vient pas.",
+        "en": "Two complete pipelines, built to learn the job by doing it. For each one, I say what comes from me and what does not.",
+        "source": "README des deux dépôts"
+      }
     },
     "union": {
       "phrase": {
@@ -94,8 +134,8 @@
       },
       "texte": [
         {
-          "fr": "Ces textes viennent de mon ancien portfolio. Je les laisse tels quels : ils montrent d'où je viens.",
-          "en": "These texts come from my old portfolio. I leave them as they were: they show where I come from."
+          "fr": "Je n'ai pas tourné la page. Ces textes viennent de mon ancien portfolio, je les laisse tels quels. À côté, j'ajoute ce que chaque projet m'a laissé pour la data.",
+          "en": "I have not turned the page. These texts come from my old portfolio, and I leave them as they were. Next to them, I add what each project gave me for data."
         }
       ],
       "source": "https://stephanemurca.myportfolio.com/portfolio"
@@ -111,11 +151,16 @@
       },
       "texte": [
         {
-          "fr": "Merci d'avoir lu jusqu'ici. Je cherche une équipe bienveillante, qui aime partager son métier, et j'y apporterai ma rigueur, ma curiosité et ma persévérance.",
-          "en": "Thank you for reading this far. I am looking for a kind team that likes to share its craft. I will bring my rigour, my curiosity and my perseverance."
+          "fr": "Merci d'avoir lu jusqu'ici. Je cherche une équipe bienveillante, qui aime partager son métier. J'y apporterai ma rigueur, ma curiosité et ma persévérance, et beaucoup de questions.",
+          "en": "Thank you for reading this far. I am looking for a kind team that likes to share its craft. I will bring my rigour, my curiosity, my perseverance, and a lot of questions."
         }
       ],
       "source": "linkedin.txt, infos"
     }
+  },
+  "note": {
+    "fr": "Les phrases en petites capitales viennent d'une vidéo que j'ai écrite. Elles ouvrent chaque chapitre.",
+    "en": "The lines in small capitals come from a video I wrote. They open each chapter.",
+    "source": "PROMPT.md, sections 1 et 3"
   }
 }

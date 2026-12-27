@@ -12,10 +12,10 @@
       },
       "ou": "ChapsVision",
       "nature": {
-        "fr": "Alternance",
-        "en": "Work-study"
+        "fr": "Alternance, pendant ma formation chez Simplon",
+        "en": "Work-study, during my training at Simplon"
       },
-      "source": "PROMPT.md, contenu validé et linkedin.txt"
+      "source": "PROMPT.md, contenu validé et linkedin.txt, publication de rentrée"
     },
     {
       "quand": {
@@ -45,8 +45,8 @@
       },
       "debut": "2025-07",
       "quoi": {
-        "fr": "Designer et développeur",
-        "en": "Designer and developer"
+        "fr": "Designer et développeur, en transition vers la data",
+        "en": "Designer and developer, moving towards data"
       },
       "ou": "Shimui",
       "nature": {
@@ -54,10 +54,10 @@
         "en": "Freelance"
       },
       "detail": {
-        "fr": "Cartes de visite, catalogues et sites e-commerce pour des entreprises de beauté.",
-        "en": "Business cards, catalogues and online shops for beauty companies."
+        "fr": "Cartes de visite, catalogues et sites e-commerce pour des entreprises de beauté. En parallèle, je me forme à SQL, Python et dbt, puis je construis le pipeline YouTube.",
+        "en": "Business cards, catalogues and online shops for beauty companies. At the same time, I study SQL, Python and dbt, then I build the YouTube pipeline."
       },
-      "source": "PROMPT.md, contenu validé et linkedin.txt"
+      "source": "PROMPT.md, contenu validé et linkedin.txt, expérience Shimui"
     },
     {
       "quand": {

@@ -16,9 +16,9 @@
       "source": "PROMPT.md section 5, linkedin.txt"
     },
     "shimui": {
-      "fr": "Shimui",
-      "en": "Shimui",
-      "source": "PROMPT.md section 5, linkedin.txt"
+      "fr": "Shimui, pendant ma transition vers la data",
+      "en": "Shimui, while I was moving towards data",
+      "source": "linkedin.txt, expérience Shimui « Transition Data Engineer »"
     },
     "iim": {
       "fr": "IIM",
@@ -98,7 +98,11 @@
             "pendu",
             "openclassrooms"
           ],
-          "source": "linkedin-competences.txt"
+          "source": "linkedin-competences.txt ; code et README des dépôts data",
+          "explication": {
+            "fr": "Trois Lambda et deux jobs Glue côté YouTube, trois scripts côté PME.",
+            "en": "Three Lambdas and two Glue jobs for YouTube, three scripts for the sales project."
+          }
         },
         {
           "nom": {
@@ -110,7 +114,11 @@
             "youtube",
             "openclassrooms"
           ],
-          "source": "linkedin-competences.txt"
+          "source": "linkedin-competences.txt ; code et README des dépôts data",
+          "explication": {
+            "fr": "Trois requêtes avec jointures et agrégations sur les ventes, et deux certificats.",
+            "en": "Three queries with joins and aggregations on the sales, and two certificates."
+          }
         },
         {
           "nom": {
@@ -121,7 +129,11 @@
             "youtube",
             "pme"
           ],
-          "source": "linkedin-competences.txt"
+          "source": "linkedin-competences.txt ; code et README des dépôts data",
+          "explication": {
+            "fr": "Deux chaînes complètes : extraire, transformer, charger.",
+            "en": "Two complete chains: extract, transform, load."
+          }
         },
         {
           "nom": {
@@ -131,7 +143,11 @@
           "ou": [
             "youtube"
           ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
+          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+          "explication": {
+            "fr": "Cinq règles qui arrêtent le pipeline avant la couche Gold.",
+            "en": "Five rules that stop the pipeline before the Gold layer."
+          }
         },
         {
           "nom": {
@@ -143,7 +159,11 @@
             "openclassrooms",
             "shimui"
           ],
-          "source": "linkedin-competences.txt"
+          "source": "linkedin-competences.txt ; code et README des dépôts data",
+          "explication": {
+            "fr": "Quatre tables, dont trois reliées par leurs identifiants.",
+            "en": "Four tables, three of them linked by their identifiers."
+          }
         },
         {
           "nom": {
@@ -154,7 +174,11 @@
             "youtube",
             "shimui"
           ],
-          "source": "linkedin-competences.txt"
+          "source": "linkedin-competences.txt ; code et README des dépôts data",
+          "explication": {
+            "fr": "Trois couches dans S3 : Bronze, Silver, Gold.",
+            "en": "Three layers in S3: Bronze, Silver, Gold."
+          }
         },
         {
           "nom": {
@@ -165,7 +189,11 @@
             "youtube",
             "shimui"
           ],
-          "source": "linkedin-competences.txt"
+          "source": "linkedin-competences.txt ; code et README des dépôts data",
+          "explication": {
+            "fr": "Appels à l'API YouTube Data v3 depuis une Lambda.",
+            "en": "Calls to the YouTube Data API v3 from a Lambda."
+          }
         }
       ],
       "source": "PROMPT.md section 5"
@@ -186,7 +214,11 @@
           "ou": [
             "youtube"
           ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
+          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+          "explication": {
+            "fr": "Trois fonctions : récupérer, convertir, contrôler.",
+            "en": "Three functions: collect, convert, check."
+          }
         },
         {
           "nom": {
@@ -196,7 +228,11 @@
           "ou": [
             "youtube"
           ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
+          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+          "explication": {
+            "fr": "Un espace par couche, au format Parquet après nettoyage.",
+            "en": "One bucket per layer, in Parquet format after cleaning."
+          }
         },
         {
           "nom": {
@@ -206,7 +242,11 @@
           "ou": [
             "youtube"
           ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
+          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+          "explication": {
+            "fr": "Deux jobs : Bronze vers Silver, puis Silver vers Gold.",
+            "en": "Two jobs: Bronze to Silver, then Silver to Gold."
+          }
         },
         {
           "nom": {
@@ -226,7 +266,11 @@
           "ou": [
             "youtube"
           ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
+          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+          "explication": {
+            "fr": "Lecture des tables Silver et Gold en SQL.",
+            "en": "Reading the Silver and Gold tables in SQL."
+          }
         },
         {
           "nom": {
@@ -236,7 +280,11 @@
           "ou": [
             "youtube"
           ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
+          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+          "explication": {
+            "fr": "Enchaîne les étapes, relance en cas d'erreur, prévient en cas d'échec.",
+            "en": "Runs the steps in order, tries again after an error, warns after a failure."
+          }
         },
         {
           "nom": {
@@ -246,7 +294,11 @@
           "ou": [
             "youtube"
           ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
+          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+          "explication": {
+            "fr": "Une alerte part quand une règle de qualité échoue.",
+            "en": "An alert is sent when a quality rule fails."
+          }
         },
         {
           "nom": {
@@ -256,7 +308,11 @@
           "ou": [
             "youtube"
           ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
+          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+          "explication": {
+            "fr": "Les droits d'accès entre les services.",
+            "en": "The access rights between the services."
+          }
         },
         {
           "nom": {
@@ -276,7 +332,11 @@
           "ou": [
             "youtube"
           ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
+          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+          "explication": {
+            "fr": "Nettoyage, déduplication et agrégations dans les deux jobs Glue.",
+            "en": "Cleaning, deduplication and aggregations in the two Glue jobs."
+          }
         },
         {
           "nom": {
@@ -287,7 +347,11 @@
             "youtube",
             "shimui"
           ],
-          "source": "linkedin-competences.txt"
+          "source": "linkedin-competences.txt ; code et README des dépôts data",
+          "explication": {
+            "fr": "Le pipeline entier, de l'API aux tables d'analyse.",
+            "en": "The whole pipeline, from the API to the analysis tables."
+          }
         },
         {
           "nom": {
@@ -295,9 +359,14 @@
             "en": "Microservices"
           },
           "ou": [
+            "youtube",
             "shimui"
           ],
-          "source": "linkedin-competences.txt"
+          "source": "linkedin-competences.txt ; code et README des dépôts data",
+          "explication": {
+            "fr": "Trois Lambda indépendantes, une seule tâche chacune.",
+            "en": "Three independent Lambdas, one task each."
+          }
         }
       ],
       "source": "PROMPT.md section 5"
@@ -319,7 +388,11 @@
             "pme",
             "openclassrooms"
           ],
-          "source": "linkedin-competences.txt"
+          "source": "linkedin-competences.txt ; code et README des dépôts data",
+          "explication": {
+            "fr": "La base des ventes, dans un volume Docker partagé.",
+            "en": "The sales database, in a shared Docker volume."
+          }
         },
         {
           "nom": {
@@ -360,7 +433,11 @@
           "ou": [
             "pme"
           ],
-          "source": "linkedin-competences.txt"
+          "source": "linkedin-competences.txt ; code et README des dépôts data",
+          "explication": {
+            "fr": "Une image construite pour le script, une autre pour vérifier la base.",
+            "en": "One image built for the script, another one to check the database."
+          }
         },
         {
           "nom": {
@@ -370,7 +447,11 @@
           "ou": [
             "pme"
           ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README PME"
+          "source": "CV_Murca_Stephane_DataEngineer.pdf et README PME ; code et README des dépôts data",
+          "explication": {
+            "fr": "Deux services, un volume, un ordre de démarrage.",
+            "en": "Two services, one volume, one start order."
+          }
         },
         {
           "nom": {
@@ -380,7 +461,11 @@
           "ou": [
             "pme"
           ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README PME"
+          "source": "CV_Murca_Stephane_DataEngineer.pdf et README PME ; code et README des dépôts data",
+          "explication": {
+            "fr": "Le système qui fait tourner Docker sur mon PC.",
+            "en": "The system that runs Docker on my PC."
+          }
         },
         {
           "nom": {
