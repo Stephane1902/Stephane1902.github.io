@@ -79,7 +79,7 @@ function mesurer() {
 }
 
 // Le texte s'efface avant la lumière, puis laisse passer les plumes
-const dits = [['#phenix .dit', .64, .82, 1], ['#jeu .dit', -.20, 0, 0, 1], ['#doute .dit', -.22, -.06, 0, 1], ['#phenix .dit', -.20, -.03, 0, 1], ['#offrande .dit', -.24, -.04, 0], ['#offrande .scenedata', -.13, .02, 0], ['#offrande .scenedata', .56, .68, 1]];
+const dits = [['#phenix .dit', .58, .74, 1], ['#jeu .dit', -.20, 0, 0, 1], ['#doute .dit', -.22, -.06, 0, 1], ['#phenix .dit', -.20, -.03, 0, 1], ['#offrande .dit', -.24, -.04, 0], ['#offrande .scenedata', -.13, .02, 0], ['#offrande .scenedata', .56, .68, 1]];
 function effacer() {
   const m = innerWidth < 900;
   for (const [s, a, b, sens, mob] of dits) { if (mob && !m) continue; const e = $(s), p = e.closest('.scene'), u = doux(((scrollY - p.offsetTop) / innerHeight - a) / (b - a)); if (dits.some(d => d[0] === s && d[3] !== sens && (!d[4] || m)) && sens === (scrollY < p.offsetTop + innerHeight * .4 ? 1 : 0)) continue; e.style.opacity = sens ? 1 - u : u; }

@@ -10,7 +10,7 @@ export const ADRESSE = 'https://stephane1902.github.io';
 
 // Petits outils de texte
 const ech = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const riche = s => ech(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const riche = s => ech(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(?<![\p{L}-])\p{Lu}\p{L}+-\p{Lu}\p{L}+(?![\p{L}-])/gu, '<span class="tenu">$&</span>');
 const brut = s => s.replace(/\*\*/g, '');
 
 // Dessins simples des schémas
@@ -70,7 +70,7 @@ export function page(lang) {
   // Réponse d'un projet : un chiffre, un tableau, la méthode et sa limite
   const reponse = r => `<div class="reponse"><div><h4>${x(r.titre)}</h4><p class="gros"><b>${pct(r.valeur)}</b> ${x(r.phrase)}</p><ul>${r.chiffres.map(c => `<li><b>${nb(c.v)}</b> ${x(c.n)}</li>`).join('')}</ul></div>
 <table><caption>${x(r.tableau.nom)}</caption><thead><tr>${r.tableau.colonnes.map(c => `<th scope="col">${x(c)}</th>`).join('')}</tr></thead><tbody>${r.tableau.lignes.map(l => `<tr><th scope="row">${x(l.nom)}</th>${l.v.map(v => `<td${v === Math.max(...l.v) ? ' class="tete1"' : ''} style="--v:${v}"><span>${pct(v)}</span></td>`).join('')}</tr>`).join('')}</tbody></table>
-<p class="methode">${x(r.methode)} ${x(r.limite)} <a href="${r.lien}">${x(r.lien_nom)}</a></p></div>`;
+<div class="methode"><p>${x(r.methode)}</p><p>${x(r.limite)} <a href="${r.lien}">${x(r.lien_nom)}</a></p></div></div>`;
 
   const projetData = q => `<article class="pd ${q.id}" id="${q.id}"><h3>${x(q.nom)} <small>${q.annee}</small></h3><p class="resume">${x(q.resume)}</p>
 <p class="honnete">${x(q.honnete)}${q.honnete.lien ? ` <a href="${q.honnete.lien}">${x(q.honnete.lien_nom)}</a>` : ''}</p>
@@ -78,7 +78,7 @@ ${q.resultats ? `<ul class="resultats">${q.resultats.map(r => `<li><b>${x(r.v)}<
 <dl class="recit">${q.recit.map(r => `<div><dt>${x(r.t)}</dt><dd>${x(r.x)}</dd></div>`).join('')}</dl>
 ${q.sorties ? `<details class="sorties" open><summary><h4>${x(q.sorties.titre)}</h4></summary><ul>${q.sorties.liste.map(l => `<li><b>${x(l.question)}</b><code>${ech(l.table)}</code><span>${l.colonnes.map(c => `<code>${ech(c)}</code>`).join(' ')}</span></li>`).join('')}</ul></details>` : ''}
 ${q.preuves ? `<details class="preuve" open><summary><h4>${x(q.preuves.titre)}</h4></summary><p>${x(q.preuves.aide)}</p><dl>${q.preuves.liste.map(l => `<div><dt><code>${ech(l.code)}</code></dt><dd>${x(l)}</dd></div>`).join('')}</dl><a href="${q.preuves.lien}">${x(q.preuves.lien_nom)}</a></details>` : ''}
-<div class="fin-pd"><p><b>${i('outils')}</b> : ${q.outils.map(ech).join(', ')}</p><a class="bt plein" href="${q.lien}">${i('code')}</a></div></article>`;
+<div class="fin-pd"><p><b>${i('outils')}</b>${lang === 'fr' ? ' ' : ''}: ${q.outils.map(ech).join(', ')}</p><a class="bt plein" href="${q.lien}">${i('code')}</a></div></article>`;
 
   // Projets de jeu : le texte d'origine garde son ordre exact
   const fiche = q => `<p class="intit" data-o>${ech(T(q.intitule))}</p><p data-o>${ech(T(q.fiche))}</p>`;

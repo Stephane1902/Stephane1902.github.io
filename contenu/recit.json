@@ -73,8 +73,8 @@
               "en": "Test before you ship"
             },
             "apres": {
-              "fr": "Bloquer les données suspectes",
-              "en": "Stop suspicious data"
+              "fr": "Relancer sans créer de doublon",
+              "en": "Run again, create no duplicate"
             }
           },
           {
@@ -112,8 +112,8 @@
       },
       "texte": [
         {
-          "fr": "Qu'est-ce qui attire les vues sur YouTube ? Avec les règles de mon pipeline, sur des données publiques : la musique, 74,4 % des vues en tendance au Royaume-Uni.",
-          "en": "What gets the views on YouTube? With the rules of my pipeline, on public data: music, 74.4% of trending views in the United Kingdom."
+          "fr": "Qu'est-ce qui attire les vues sur YouTube ? Avec les règles du pipeline, sur des données publiques : la musique, 74,4 % des vues en tendance au Royaume-Uni.",
+          "en": "What gets the views on YouTube? With the rules of the pipeline, on public data: music, 74.4% of trending views in the United Kingdom."
         }
       ],
       "source": "linkedin.txt, sélection ; https://github.com/Stephane1902/youtube-trending-data-pipeline-aws, README ; outils/youtube-gold.mjs",
@@ -152,7 +152,7 @@
       "texte": [
         {
           "fr": "Merci d'avoir lu jusqu'ici. Pour moi, des données claires valent une intention de design claire : toute l'équipe avance mieux. Je cherche une équipe bienveillante, qui aime partager son métier. Je pose des questions, je vérifie, et j'écris ce que j'ai compris.",
-          "en": "Thank you for reading this far. For me, clear data is worth a clear design intention: the whole team moves forward better. I am looking for a kind team that likes to share its craft. I ask questions, I check, and I write down what I understood."
+          "en": "Thank you for reading this far. For me, clear data matters as much as clear design: the whole team moves forward better. I am looking for a caring team that likes to share its craft. I ask questions, I check, and I write down what I understood."
         }
       ],
       "source": "linkedin.txt, infos et expérience QA Tester chez PopScreen Games"
