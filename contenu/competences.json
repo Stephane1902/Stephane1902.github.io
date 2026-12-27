@@ -100,8 +100,8 @@
           ],
           "source": "linkedin-competences.txt ; code et README des dépôts data",
           "explication": {
-            "fr": "Trois Lambda et deux jobs Glue côté YouTube, trois scripts côté PME.",
-            "en": "Three Lambdas and two Glue jobs for YouTube, three scripts for the sales project."
+            "fr": "Trois scripts pour le projet de ventes. Trois Lambda et deux jobs Glue avec le tutoriel YouTube.",
+            "en": "Three scripts for the sales project. Three Lambdas and two Glue jobs with the YouTube tutorial."
           }
         },
         {
