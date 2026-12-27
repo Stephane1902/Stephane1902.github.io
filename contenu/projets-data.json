@@ -1,0 +1,474 @@
+{
+  "projets": [
+    {
+      "id": "youtube",
+      "nom": {
+        "fr": "YouTube Trending, pipeline AWS",
+        "en": "YouTube Trending, AWS pipeline"
+      },
+      "annee": "2026",
+      "schema": "youtube",
+      "resume": {
+        "fr": "Les 50 vidéos les plus populaires dans 10 pays : récupérées, nettoyées, contrôlées, puis transformées en statistiques.",
+        "en": "The 50 most popular videos in 10 countries: collected, cleaned, checked, then turned into statistics."
+      },
+      "honnete": {
+        "fr": "Réalisé en suivant le tutoriel de **Darshil Parmar**, pour apprendre. L'architecture est la sienne ; le travail pour la reproduire et la comprendre est le mien.",
+        "en": "Built by following the tutorial by **Darshil Parmar**, in order to learn. The architecture is his; the work to rebuild and understand it is mine.",
+        "lien": "https://www.youtube.com/watch?v=yvAWbbQa8eE",
+        "lien_nom": {
+          "fr": "Voir le tutoriel",
+          "en": "See the tutorial"
+        }
+      },
+      "recit": [
+        {
+          "t": {
+            "fr": "Le constat",
+            "en": "The starting point"
+          },
+          "x": {
+            "fr": "Je voulais comprendre le métier de Data Engineer en le pratiquant. Il me fallait un projet complet, de la donnée brute jusqu'au tableau d'analyse.",
+            "en": "I wanted to understand the Data Engineer job by doing it. I needed a complete project, from raw data to the analysis table."
+          }
+        },
+        {
+          "t": {
+            "fr": "Ce qui bloquait",
+            "en": "What was hard"
+          },
+          "x": {
+            "fr": "En théorie, le chemin se comprend vite. Le plus dur, c'est l'exécution : chaque étape peut se faire de plusieurs façons, et il faut maîtriser les fondamentaux pour choisir.",
+            "en": "In theory, the path is quick to understand. The hardest part is doing it: each step can be done in several ways, and you need the fundamentals to choose."
+          }
+        },
+        {
+          "t": {
+            "fr": "Ce que j'ai fait",
+            "en": "What I did"
+          },
+          "x": {
+            "fr": "Une Lambda appelle l'API YouTube et range le JSON brut dans S3. Glue nettoie avec PySpark, une autre Lambda contrôle la qualité, puis Glue calcule les statistiques par région, chaîne et catégorie. Step Functions enchaîne le tout.",
+            "en": "A Lambda calls the YouTube API and stores the raw JSON in S3. Glue cleans it with PySpark, another Lambda checks the quality, then Glue computes statistics by region, channel and category. Step Functions runs it all in order."
+          }
+        },
+        {
+          "t": {
+            "fr": "Ce que j'en retiens",
+            "en": "What I learned"
+          },
+          "x": {
+            "fr": "Une donnée douteuse ne doit jamais atteindre la dernière couche. Ici, le contrôle bloque le pipeline et envoie une alerte SNS.",
+            "en": "Doubtful data must never reach the last layer. Here, the check stops the pipeline and sends an SNS alert."
+          }
+        }
+      ],
+      "preuves": {
+        "titre": {
+          "fr": "Le contrôle qualité, tel qu'il est dans le code",
+          "en": "The quality check, as it is in the code"
+        },
+        "liste": [
+          {
+            "fr": "au moins 10 lignes par table",
+            "en": "at least 10 rows per table"
+          },
+          {
+            "fr": "5 % de valeurs vides au maximum",
+            "en": "at most 5% of empty values"
+          },
+          {
+            "fr": "toutes les colonnes attendues",
+            "en": "all expected columns"
+          },
+          {
+            "fr": "aucun nombre de vues négatif",
+            "en": "no negative view count"
+          },
+          {
+            "fr": "données de moins de 48 heures",
+            "en": "data less than 48 hours old"
+          }
+        ],
+        "source": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws/blob/main/data_quality/dq_lambda.py"
+      },
+      "outils": [
+        "Lambda",
+        "S3",
+        "Glue (PySpark)",
+        "Step Functions",
+        "Athena",
+        "SNS",
+        "IAM",
+        "CloudWatch"
+      ],
+      "lien": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws",
+      "alt": {
+        "fr": "Schéma du pipeline : API YouTube, couche Bronze brute, couche Silver nettoyée, contrôle qualité, couche Gold prête à analyser, requêtes Athena",
+        "en": "Pipeline diagram: YouTube API, raw Bronze layer, clean Silver layer, quality check, Gold layer ready for analysis, Athena queries"
+      },
+      "source": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws, README et code"
+    },
+    {
+      "id": "pme",
+      "nom": {
+        "fr": "Analyse des ventes d'une PME",
+        "en": "Sales analysis for a small business"
+      },
+      "annee": "2026",
+      "schema": "pme",
+      "resume": {
+        "fr": "Trois fichiers CSV, une base SQLite, trois réponses claires. Le tout dans deux conteneurs Docker, relançable sans aucun doublon.",
+        "en": "Three CSV files, one SQLite database, three clear answers. All in two Docker containers, and it can run again without any duplicate."
+      },
+      "honnete": {
+        "fr": "Test technique d'entrée en formation. Données fournies par l'exercice.",
+        "en": "Technical test to enter my training. The data came with the exercise."
+      },
+      "recit": [
+        {
+          "t": {
+            "fr": "Le constat",
+            "en": "The starting point"
+          },
+          "x": {
+            "fr": "Une PME garde ses magasins, ses produits et ses ventes dans trois fichiers séparés. Pris un par un, ils ne disent pas quelle ville vend le plus.",
+            "en": "A small business keeps its shops, products and sales in three separate files. One by one, they do not say which city sells the most."
+          }
+        },
+        {
+          "t": {
+            "fr": "Ce qui bloquait",
+            "en": "What was hard"
+          },
+          "x": {
+            "fr": "Les ventes n'avaient pas d'identifiant : relancer l'import pouvait tout compter deux fois. J'ai aussi appris Docker seul, et résolu un conflit entre Windows Defender et WSL2.",
+            "en": "The sales had no identifier: running the import again could count everything twice. I also taught myself Docker, and solved a conflict between Windows Defender and WSL2."
+          }
+        },
+        {
+          "t": {
+            "fr": "Ce que j'ai fait",
+            "en": "What I did"
+          },
+          "x": {
+            "fr": "Un script Python télécharge les 3 fichiers, les range dans SQLite, puis calcule 3 indicateurs en SQL. Deux conteneurs partagent un seul volume. Une contrainte d'unicité refuse les doublons.",
+            "en": "A Python script downloads the 3 files, stores them in SQLite, then computes 3 indicators in SQL. Two containers share one volume. A unique constraint refuses duplicates."
+          }
+        },
+        {
+          "t": {
+            "fr": "Ce que j'en retiens",
+            "en": "What I learned"
+          },
+          "x": {
+            "fr": "Un bon pipeline se relance sans crainte : mêmes données, même résultat.",
+            "en": "You can run a good pipeline again without fear: same data, same result."
+          }
+        }
+      ],
+      "resultats": [
+        {
+          "v": {
+            "fr": "5 268,78 €",
+            "en": "€5,268.78"
+          },
+          "n": {
+            "fr": "de chiffre d'affaires sur 30 jours",
+            "en": "of revenue over 30 days"
+          }
+        },
+        {
+          "v": {
+            "fr": "Produit E",
+            "en": "Product E"
+          },
+          "n": {
+            "fr": "en tête, avec 35 unités",
+            "en": "in first place, with 35 units"
+          }
+        },
+        {
+          "v": {
+            "fr": "Lyon",
+            "en": "Lyon"
+          },
+          "n": {
+            "fr": "première ville, avec 1 059,79 €",
+            "en": "first city, with €1,059.79"
+          }
+        }
+      ],
+      "outils": [
+        "Python",
+        "pandas",
+        "SQL",
+        "SQLite",
+        "Docker",
+        "Docker Compose"
+      ],
+      "lien": "https://github.com/Stephane1902/analyse-ventes-pme",
+      "alt": {
+        "fr": "Schéma du pipeline : trois fichiers CSV, un conteneur Python, un volume partagé avec ventes.db, un conteneur de vérification",
+        "en": "Pipeline diagram: three CSV files, a Python container, a shared volume with ventes.db, a container for checks"
+      },
+      "source": "https://github.com/Stephane1902/analyse-ventes-pme, README, note_synthese.md et ventes.db"
+    }
+  ],
+  "demo": {
+    "projet": "pme",
+    "titre": {
+      "fr": "Suis la donnée, étape par étape",
+      "en": "Follow the data, step by step"
+    },
+    "intro": {
+      "fr": "Le vrai projet PME, avec ses vraies lignes. Clique sur une étape.",
+      "en": "The real small business project, with its real rows. Click on a step."
+    },
+    "etapes": [
+      {
+        "id": "csv",
+        "nom": {
+          "fr": "Télécharger",
+          "en": "Download"
+        },
+        "outil": "requests",
+        "titre": {
+          "fr": "Trois fichiers bruts",
+          "en": "Three raw files"
+        },
+        "texte": {
+          "fr": "7 magasins, 5 produits, 30 ventes. La ligne de vente ne connaît que des codes : impossible de lire un montant ou une ville.",
+          "en": "7 shops, 5 products, 30 sales. A sales row only knows codes: you cannot read an amount or a city."
+        }
+      },
+      {
+        "id": "base",
+        "nom": {
+          "fr": "Ranger",
+          "en": "Store"
+        },
+        "outil": "SQLite",
+        "titre": {
+          "fr": "Une base, des liens",
+          "en": "One database, with links"
+        },
+        "texte": {
+          "fr": "Chaque code pointe vers sa table. La vente du 30 mai retrouve son produit, son prix et sa ville.",
+          "en": "Each code points to its table. The sale of 30 May finds its product, its price and its city."
+        }
+      },
+      {
+        "id": "relance",
+        "nom": {
+          "fr": "Relancer",
+          "en": "Run again"
+        },
+        "outil": "UNIQUE",
+        "titre": {
+          "fr": "Relancé, sans doublon",
+          "en": "Run again, no duplicate"
+        },
+        "texte": {
+          "fr": "Le pipeline repasse sur les mêmes 30 ventes. La contrainte UNIQUE (date, produit, magasin) les reconnaît et les ignore toutes.",
+          "en": "The pipeline goes over the same 30 sales again. The UNIQUE constraint (date, product, shop) recognises them and ignores them all."
+        }
+      },
+      {
+        "id": "resultat",
+        "nom": {
+          "fr": "Répondre",
+          "en": "Answer"
+        },
+        "outil": "SQL",
+        "titre": {
+          "fr": "La réponse, enfin lisible",
+          "en": "The answer, easy to read at last"
+        },
+        "texte": {
+          "fr": "Une requête SQL joint les trois tables et additionne : Lyon passe devant, avec 1 059,79 €.",
+          "en": "One SQL query joins the three tables and adds up: Lyon comes first, with €1,059.79."
+        }
+      }
+    ],
+    "donnees": {
+      "total": 5268.78,
+      "villes": [
+        {
+          "nom": "Lyon",
+          "ca": 1059.79,
+          "unites": 21
+        },
+        {
+          "nom": "Marseille",
+          "ca": 1009.73,
+          "unites": 27
+        },
+        {
+          "nom": "Bordeaux",
+          "ca": 829.81,
+          "unites": 19
+        },
+        {
+          "nom": "Paris",
+          "ca": 799.8,
+          "unites": 20
+        },
+        {
+          "nom": "Nantes",
+          "ca": 739.83,
+          "unites": 17
+        },
+        {
+          "nom": "Strasbourg",
+          "ca": 579.89,
+          "unites": 11
+        },
+        {
+          "nom": "Lille",
+          "ca": 249.93,
+          "unites": 7
+        }
+      ],
+      "produits": [
+        {
+          "nom": "Produit E",
+          "unites": 35
+        },
+        {
+          "nom": "Produit B",
+          "unites": 27
+        },
+        {
+          "nom": "Produit A",
+          "unites": 24
+        },
+        {
+          "nom": "Produit D",
+          "unites": 21
+        },
+        {
+          "nom": "Produit C",
+          "unites": 15
+        }
+      ],
+      "ventes": [
+        {
+          "date_vente": "2023-05-27",
+          "id_produit": "REF001",
+          "id_magasin": 1,
+          "quantite": 5
+        },
+        {
+          "date_vente": "2023-05-28",
+          "id_produit": "REF002",
+          "id_magasin": 2,
+          "quantite": 3
+        },
+        {
+          "date_vente": "2023-05-29",
+          "id_produit": "REF003",
+          "id_magasin": 1,
+          "quantite": 2
+        },
+        {
+          "date_vente": "2023-05-30",
+          "id_produit": "REF004",
+          "id_magasin": 3,
+          "quantite": 4
+        },
+        {
+          "date_vente": "2023-05-31",
+          "id_produit": "REF005",
+          "id_magasin": 2,
+          "quantite": 7
+        },
+        {
+          "date_vente": "2023-06-01",
+          "id_produit": "REF001",
+          "id_magasin": 4,
+          "quantite": 3
+        }
+      ],
+      "nombre": 30,
+      "magasins": [
+        {
+          "id_magasin": 1,
+          "ville": "Paris"
+        },
+        {
+          "id_magasin": 2,
+          "ville": "Marseille"
+        },
+        {
+          "id_magasin": 3,
+          "ville": "Lyon"
+        },
+        {
+          "id_magasin": 4,
+          "ville": "Bordeaux"
+        },
+        {
+          "id_magasin": 5,
+          "ville": "Lille"
+        },
+        {
+          "id_magasin": 6,
+          "ville": "Nantes"
+        },
+        {
+          "id_magasin": 7,
+          "ville": "Strasbourg"
+        }
+      ],
+      "catalogue": [
+        {
+          "id_produit": "REF001",
+          "nom": "Produit A",
+          "prix": 49.99
+        },
+        {
+          "id_produit": "REF002",
+          "nom": "Produit B",
+          "prix": 19.99
+        },
+        {
+          "id_produit": "REF003",
+          "nom": "Produit C",
+          "prix": 29.99
+        },
+        {
+          "id_produit": "REF004",
+          "nom": "Produit D",
+          "prix": 79.99
+        },
+        {
+          "id_produit": "REF005",
+          "nom": "Produit E",
+          "prix": 39.99
+        }
+      ]
+    },
+    "source": "https://github.com/Stephane1902/analyse-ventes-pme/blob/main/ventes.db"
+  },
+  "autres": [
+    {
+      "id": "pendu",
+      "nom": {
+        "fr": "Jeu du pendu",
+        "en": "Hangman game"
+      },
+      "annee": "2026",
+      "schema": "pendu",
+      "texte": {
+        "fr": "En Python et en duo. D'abord une version console pour valider la logique, puis une interface web avec Eel. L'historique des parties est enregistré en CSV.",
+        "en": "In Python, as a team of two. First a console version to test the logic, then a web interface with Eel. The game history is saved in a CSV file."
+      },
+      "alt": {
+        "fr": "Schéma : version console, puis interface web, puis historique en CSV",
+        "en": "Diagram: console version, then web interface, then CSV history"
+      },
+      "source": "linkedin.txt, publication sur le jeu du pendu"
+    }
+  ]
+}

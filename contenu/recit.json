@@ -1,0 +1,121 @@
+{
+  "etapes": {
+    "etincelle": {
+      "phrase": {
+        "fr": "Une faible étincelle est née au plus profond de ton âme",
+        "en": "A faint spark was born within the depths of your soul"
+      },
+      "source": "Flame.mp4 et PROMPT.md, section 3"
+    },
+    "jeu": {
+      "phrase": {
+        "fr": "Vacillante et incertaine. Elle se nourrit d'un désir insatiable",
+        "en": "Flickering and uncertain. It feeds on an insatiable desire"
+      },
+      "titre": {
+        "fr": "Premier acte : le jeu vidéo",
+        "en": "Act one: video games"
+      },
+      "texte": [
+        {
+          "fr": "De 2020 à 2025, j'ai étudié le Game Design à l'IIM. J'y ai conçu des dizaines de jeux, souvent en équipe : écrire des règles, les tester, puis les corriger jusqu'à ce qu'elles soient claires pour tout le monde.",
+          "en": "From 2020 to 2025, I studied Game Design at IIM. I designed dozens of games there, often in a team: write rules, test them, then fix them until they are clear for everyone."
+        },
+        {
+          "fr": "Deux stages ont suivi le même fil : testeur qualité chez PopScreen Games, puis Lead Game Designer chez Shadow Studio.",
+          "en": "Two internships followed the same thread: quality tester at PopScreen Games, then Lead Game Designer at Shadow Studio."
+        }
+      ],
+      "source": "linkedin.txt, publications et expériences"
+    },
+    "doute": {
+      "phrase": {
+        "fr": "Elle guide tes pas vers la brume, où prospère le doute. Mais les étoiles t'ont abandonné et, à chaque détour, ta volonté vacille, consumée par la lutte",
+        "en": "Guiding your steps toward the mist, where doubt thrives. But the stars have forsaken you, and at every turn, your will falters, consumed by the struggle"
+      },
+      "titre": {
+        "fr": "Un an de recherche",
+        "en": "One year of searching"
+      },
+      "texte": [
+        {
+          "fr": "Après mon diplôme, j'ai cherché ma place dans le jeu vidéo pendant un an. Malgré mon acharnement, je n'ai pas eu l'occasion d'y faire mes preuves.",
+          "en": "After my degree, I looked for my place in video games for one year. I tried hard, but I did not get the chance to prove myself."
+        }
+      ],
+      "source": "linkedin.txt, sélection"
+    },
+    "phenix": {
+      "phrase": {
+        "fr": "Une vérité demeure : tel un phénix des cieux éternels, tu renais de la douleur",
+        "en": "Yet one truth remains: like a phoenix of the eternal heavens, you are reborn from pain"
+      },
+      "titre": {
+        "fr": "Deuxième acte : la data",
+        "en": "Act two: data"
+      },
+      "texte": [
+        {
+          "fr": "J'ai cherché où mes cinq années d'études pouvaient servir autrement, et j'ai trouvé la data. Comme le game design, elle est au centre de l'équipe : des données claires valent une intention de design claire.",
+          "en": "I looked for another way to use my five years of study, and I found data. Like game design, it sits at the centre of the team: clear data is worth a clear design intention."
+        },
+        {
+          "fr": "J'ai repris SQL et Python, puis je me suis lancé dans un pipeline complet. Ce n'est pas un adieu au jeu vidéo.",
+          "en": "I went back to SQL and Python, then I built a complete pipeline. This is not a goodbye to video games."
+        }
+      ],
+      "source": "linkedin.txt, sélection et README YouTube"
+    },
+    "offrande": {
+      "phrase": {
+        "fr": "Et tandis que tu offres tout ce que tu as",
+        "en": "And as you offer all you have"
+      },
+      "titre": {
+        "fr": "Mes projets data",
+        "en": "My data projects"
+      },
+      "texte": [
+        {
+          "fr": "Les plumes deviennent des données. Brutes, puis propres, puis utiles : ce graphique montre le vrai chiffre d'affaires par ville de mon projet PME.",
+          "en": "Feathers become data. Raw, then clean, then useful: this chart shows the real revenue by city from my small business project."
+        }
+      ],
+      "source": "https://github.com/Stephane1902/analyse-ventes-pme, note_synthese.md et ventes.db"
+    },
+    "union": {
+      "phrase": {
+        "fr": "La lumière et l'ombre s'unissent en toi",
+        "en": "Light and shadow unite within you"
+      },
+      "titre": {
+        "fr": "Mes projets de jeu, et ce que j'en garde",
+        "en": "My game projects, and what I keep from them"
+      },
+      "texte": [
+        {
+          "fr": "Ces textes viennent de mon ancien portfolio. Je les laisse tels quels : ils montrent d'où je viens.",
+          "en": "These texts come from my old portfolio. I leave them as they were: they show where I come from."
+        }
+      ],
+      "source": "https://stephanemurca.myportfolio.com/portfolio"
+    },
+    "eclat": {
+      "phrase": {
+        "fr": "Ta création, marquée par la fierté et la souffrance, deviendra un éclat éternel",
+        "en": "Your creation, marked by pride and suffering, will become an eternal brilliance"
+      },
+      "titre": {
+        "fr": "Parlons-en",
+        "en": "Let's talk"
+      },
+      "texte": [
+        {
+          "fr": "Merci d'avoir lu jusqu'ici. Je cherche une équipe bienveillante, qui aime partager son métier, et j'y apporterai ma rigueur, ma curiosité et ma persévérance.",
+          "en": "Thank you for reading this far. I am looking for a kind team that likes to share its craft. I will bring my rigour, my curiosity and my perseverance."
+        }
+      ],
+      "source": "linkedin.txt, infos"
+    }
+  }
+}

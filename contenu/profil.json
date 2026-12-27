@@ -1,0 +1,125 @@
+{
+  "nom": {
+    "prenom": "Stéphane",
+    "famille": "Murça",
+    "source": "CV_Murca_Stephane_DataEngineer.pdf"
+  },
+  "metier": {
+    "fr": "Data Engineer",
+    "en": "Data Engineer",
+    "source": "CV_Murca_Stephane_DataEngineer.pdf"
+  },
+  "second": {
+    "fr": "Game Designer de formation",
+    "en": "Game Designer by training",
+    "source": "CV_Murca_Stephane_DataEngineer.pdf"
+  },
+  "recherche": {
+    "fr": "Recherche un **CDD/CDI** en tant que **Data Engineer**, en formation chez **Simplon**",
+    "en": "Looking for a **fixed-term or permanent contract** as a **Data Engineer**, in training at **Simplon**",
+    "source": "CV_Murca_Stephane_DataEngineer.pdf"
+  },
+  "recherche_courte": {
+    "fr": "CDD/CDI Data Engineer",
+    "en": "Data Engineer job wanted",
+    "source": "CV_Murca_Stephane_DataEngineer.pdf"
+  },
+  "aussi": {
+    "fr": "Également ouvert au Game Design",
+    "en": "Also open to Game Design",
+    "source": "PROMPT.md, contenu validé"
+  },
+  "domaines": {
+    "fr": "Domaines visés : tech, banque, finance, marques",
+    "en": "Fields I aim for: tech, banking, finance, brands",
+    "source": "PROMPT.md, contenu validé"
+  },
+  "accroche": {
+    "fr": "Cinq ans à concevoir des jeux m'ont appris à rendre un système clair. Je fais maintenant la même chose avec les données.",
+    "en": "Five years of designing games taught me how to make a system clear. Now I do the same with data.",
+    "source": "linkedin.txt, sélection et README YouTube"
+  },
+  "chiffres": {
+    "fr": "Cours de mathématiques, bac S spécialité mathématiques, comptabilité chez Mutuelle Médicis : les chiffres me suivent depuis longtemps.",
+    "en": "Maths tutoring, a science diploma with a maths major, accounting at Mutuelle Médicis: numbers have been with me for a long time.",
+    "source": "PROMPT.md, contenu validé et linkedin-competences.txt"
+  },
+  "contact": {
+    "mail": "stephanemurca@gmail.com",
+    "telephone": "07 82 73 08 93",
+    "telephone_lien": "+33782730893",
+    "linkedin": "https://www.linkedin.com/in/mstephane/",
+    "github": "https://github.com/Stephane1902",
+    "source": "CV_Murca_Stephane_DataEngineer.pdf"
+  },
+  "lieu": {
+    "fr": "Île-de-France, présentiel ou à distance",
+    "en": "Paris area, on site or remote",
+    "source": "linkedin.txt"
+  },
+  "cv": {
+    "fichier": "CV_Murca_Stephane_DataEngineer.pdf",
+    "source": "CV_Murca_Stephane_DataEngineer.pdf"
+  },
+  "photo": {
+    "fichier": "stephane-murca",
+    "alt": {
+      "fr": "Portrait de Stéphane Murça, ciel de fin de journée derrière lui",
+      "en": "Portrait of Stéphane Murça with an evening sky behind him"
+    },
+    "source": "MURCA_STEPHANE.jpg"
+  },
+  "langues": {
+    "liste": [
+      [
+        {
+          "fr": "Français",
+          "en": "French"
+        },
+        {
+          "fr": "natif",
+          "en": "native"
+        }
+      ],
+      [
+        {
+          "fr": "Anglais",
+          "en": "English"
+        },
+        "B2"
+      ],
+      [
+        {
+          "fr": "Portugais",
+          "en": "Portuguese"
+        },
+        "B1"
+      ],
+      [
+        {
+          "fr": "Espagnol",
+          "en": "Spanish"
+        },
+        "A2"
+      ]
+    ],
+    "source": "CV_Murca_Stephane_DataEngineer.pdf"
+  },
+  "loisirs": {
+    "liste": [
+      {
+        "fr": "Callisthénie, course et vélo : le dépassement de soi.",
+        "en": "Calisthenics, running and cycling: I like to go past my limits."
+      },
+      {
+        "fr": "Six ans de théâtre bénévole avec Les 400 Zooms, au profit du Téléthon et de la lutte contre le sida.",
+        "en": "Six years of volunteer theatre with Les 400 Zooms, to support the Téléthon and the fight against AIDS."
+      },
+      {
+        "fr": "Mario Galaxy pour l'immersion, Elden Ring pour le défi, Dead by Daylight pour jouer à plusieurs.",
+        "en": "Mario Galaxy for the immersion, Elden Ring for the challenge, Dead by Daylight to play with others."
+      }
+    ],
+    "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt, bénévolat"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-stephane-murca",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node outils/construire.mjs",
+    "test": "node outils/controler.mjs"
+  }
+}
