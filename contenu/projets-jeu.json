@@ -195,8 +195,8 @@
         }
       ],
       "garde": {
-        "fr": "Six mois à vérifier chaque version avant sa livraison. Dans mon projet de ventes, un conteneur entier sert à vérifier la base.",
-        "en": "Six months checking each version before delivery. In my sales project, one whole container is there to check the database."
+        "fr": "Six mois à chercher ce qui casse, avant chaque livraison. Dans mon projet de ventes, j'ai prévu le cas où quelqu'un relance le pipeline. Aucune vente n'est comptée deux fois.",
+        "en": "Six months looking for what breaks, before each delivery. In my sales project, I planned for the case where someone runs the pipeline again. No sale is counted twice."
       },
       "liens": [],
       "source": "https://stephanemurca.myportfolio.com/qa-tester-popscreen-games"

@@ -98,7 +98,8 @@ ${q.preuves ? `<details class="preuve" open><summary><h4>${x(q.preuves.titre)}</
   const lieu = l => { if (!K.lieux[l]) throw new Error('Lieu inconnu : ' + l); return K.ancres[l] ? `<a href="#${K.ancres[l]}">${x(K.lieux[l])}</a>` : x(K.lieux[l]); };
   // Dans les groupes data, ce qui se lit dans mon code public passe devant
   const publique = c => c.ou.some(l => l === 'youtube' || l === 'pme');
-  const rangs = g => g.ouvert ? [[['youtube', 'pme'].filter(l => g.liste.some(c => c.ou.includes(l))).reduce((a, l) => a ? 'dans_code' : 'dans_' + l, ''), g.liste.filter(publique)], ['ailleurs', g.liste.filter(c => !publique(c))]].filter(r => r[1].length) : [['', g.liste]];
+  const rang = c => !publique(c) ? 'ailleurs' : c.ou.includes('youtube') && c.ou.includes('pme') ? 'dans_code' : c.ou.includes('youtube') ? 'dans_youtube' : 'dans_pme';
+  const rangs = g => g.ouvert ? ['dans_code', 'dans_youtube', 'dans_pme', 'ailleurs'].map(r => [r, g.liste.filter(c => rang(c) === r)]).filter(r => r[1].length) : [['', g.liste]];
   const groupe = g => `<details class="groupe" id="c-${g.id}"${g.ouvert ? ' open' : ''}><summary>${x(g.nom)}</summary><div class="dedans">${rangs(g).map(([t, l]) => `${t ? `<p class="rang">${i(t)}</p>` : ''}<div class="puces">${l.map(c => `<button type="button" aria-pressed="false">${x(c.nom)}</button><template>${c.explication ? x(c.explication) + ' ' : ''}${i('utilise')} ${c.ou.map(lieu).join(', ')}</template>`).join('')}</div>`).join('')}<p class="ou" aria-live="polite"></p></div></details>`;
 
   const chemin = l => l === 'fr' ? '/' : '/en/';

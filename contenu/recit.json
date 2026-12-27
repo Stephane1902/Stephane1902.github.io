@@ -69,12 +69,12 @@
         "liste": [
           {
             "avant": {
-              "fr": "Tester avant de livrer",
-              "en": "Test before you ship"
+              "fr": "Chercher ce qui casse",
+              "en": "Look for what breaks"
             },
             "apres": {
-              "fr": "Un conteneur pour vérifier la base",
-              "en": "A container to check the database"
+              "fr": "Un pipeline relançable sans doublon",
+              "en": "A pipeline that can run twice, with no duplicate"
             }
           },
           {
@@ -159,8 +159,8 @@
     }
   },
   "note": {
-    "fr": "Les phrases en petites capitales viennent d'une vidéo que j'ai écrite. Elles ouvrent chaque chapitre.",
-    "en": "The lines in small capitals come from a video I wrote. They open each chapter.",
+    "fr": "Les phrases en petites capitales viennent d'une vidéo que j'ai écrite. Elles accompagnent la flamme.",
+    "en": "The lines in small capitals come from a video I wrote. They go with the flame.",
     "source": "PROMPT.md, sections 1 et 3"
   }
 }
