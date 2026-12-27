@@ -37,9 +37,9 @@ document.addEventListener('click', e => {
 });
 
 // Compétences : montre où chacune a servi
-$$('.puces').forEach(z => z.addEventListener('click', e => {
+$$('.dedans').forEach(z => z.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  const ou = $('.ou', z.parentNode), actif = b.getAttribute('aria-pressed') === 'true';
+  const ou = $('.ou', z), actif = b.getAttribute('aria-pressed') === 'true';
   $$('button', z).forEach(x => x.setAttribute('aria-pressed', 'false'));
   ou.textContent = '';
   if (!actif) { b.setAttribute('aria-pressed', 'true'); ou.append(b.nextElementSibling.content.cloneNode(true)); }
@@ -75,7 +75,7 @@ function mesurer() {
 }
 
 // Le texte s'efface avant la lumière, puis laisse passer les plumes
-const dits = [['#phenix .dit', .98, 1.22, 1], ['#jeu .dit', -.20, 0, 0, 1], ['#doute .dit', -.22, -.06, 0, 1], ['#phenix .dit', -.34, -.10, 0, 1], ['#offrande .dit', -.40, -.14, 0], ['#offrande .scenedata', -.28, -.04, 0], ['#offrande .scenedata', .84, .97, 1]];
+const dits = [['#phenix .dit', .98, 1.22, 1], ['#jeu .dit', -.20, 0, 0, 1], ['#doute .dit', -.22, -.06, 0, 1], ['#phenix .dit', -.34, -.10, 0, 1], ['#offrande .dit', -.24, -.04, 0], ['#offrande .scenedata', -.28, -.04, 0], ['#offrande .scenedata', .84, .97, 1]];
 function effacer() {
   const m = innerWidth < 900;
   for (const [s, a, b, sens, mob] of dits) { if (mob && !m) continue; const e = $(s), p = e.closest('.scene'), u = doux(((scrollY - p.offsetTop) / innerHeight - a) / (b - a)); if (dits.some(d => d[0] === s && d[3] !== sens && (!d[4] || m)) && sens === (scrollY < p.offsetTop + innerHeight * .4 ? 1 : 0)) continue; e.style.opacity = sens ? 1 - u : u; }

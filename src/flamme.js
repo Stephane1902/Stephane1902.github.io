@@ -73,7 +73,7 @@ void main(){
   vec3 sombre = mix(NOIR, vec3(.118,.098,.094), smoothstep(.42,.72,fum));
   vec4 halo = textureLod(champ, uv, 5.5);
   sombre += (SANG*.55+vec3(.12,.03,0.))*min(halo.r,1.2)*.34;
-  vec3 clair = mix(CREME, vec3(.998,.945,.885), bande(vol,.57));
+  vec3 clair = mix(CREME, vec3(1.,.954,.904), bande(vol,.57));
   vec3 c = mix(sombre, clair, jour);
   // Le front brûle entre la nuit et le jour
   float feu = 1.-jour;
@@ -202,7 +202,7 @@ const formes = {
     }
     if (f.tr) { x += Math.sin(t * 1.5 - f.tr * 3.4) * .055 * f.tr; y *= mel(.6, 1, a.ouv); }
     y += Math.sin(t * 1.9 + .6) * .02 * a.bat * 4;
-    o.x = a.x + x * a.s; o.y = a.y + y * a.s;
+    o.x = a.x + x * a.s * (s ? a.lx || 1 : 1); o.y = a.y + y * a.s;
     o.r = Math.max(1.6, f.r * a.s); o.et = f.et; o.an = an; o.ch = f.ch; o.po = f.po; o.ar = 0;
   },
   // Braises qui deviennent des lignes propres, puis un graphique
@@ -216,6 +216,8 @@ const formes = {
       o.x = g.vert ? b.x + av : b.x + b.l / 2 + tr; o.y = g.vert ? b.y + b.h / 2 + tr : b.y + b.h - av;
       o.r = ep * .26; o.et = 1.2; o.an = g.vert ? 0 : Math.PI / 2; o.ch = .35 + u * .75; o.ar = 0;
       o.po = 1.7 * 3 * ep * Math.max(ep, lg * g.p) / (p.N * .5 * b.v / g.somme * Math.PI * o.r * o.r * 1.15);
+      // Une fois lues, les barres brûlent et s'envolent en braises
+      if (g.br) { const w = (p.b + t * .5) % 1, k = g.br; o.y -= k * w * (g.vert ? 26 : 90); o.x += Math.sin(w * 6 + p.c * 30 + t) * k * w * (g.vert ? 8 : 26); o.r = mel(o.r, (2.5 + p.d * 7) * g.pt * (1 - w * .6), k); o.po = mel(o.po, 1.3, k); o.ch = mel(o.ch, 1.15 - w * 1.1, k); }
       return;
     }
     const v = (p.b + t * .045) % 1, m = g.vert;
@@ -272,18 +274,18 @@ function etapes({ W, H, mesures: M }) {
   const vague = y => m ? 0 : Math.sin(y / 230) * W * .011 * doux((y - jeux.y) / 300) * (1 - doux((y - autres.y + H * .3) / 200));
   const chemin = y => suivre(y, 1) + vague(y);
 
-  const xp = m ? W * .5 : W * .71, bas = M.dit.bas - phe.y + 14, sp = m ? Math.min(W * .38, Math.max(70, (H - bas) / 2.08)) : Math.min(H * .415, W * .27), yp = m ? bas + sp * .98 : H * .46;
+  const xp = m ? W * .5 : W * .71, bas = M.dit.bas - phe.y + 14, sp = m ? Math.min(W * .38, Math.max(70, (H - bas) / 2.08)) : Math.min(H * .37, W * .25), yp = m ? bas + sp * .98 : H * .505;
   const E = [
     { de: 0, a: H * .04, forme: 'flamme', vif: .8, lum: 0, args: s => ({ x: pe.x + pe.l * .60, y: pe.y - s + pe.h * .262, h: m ? Math.min(fs * .95, libre * .86) : fs * .60, l: fs * (m ? .135 : .10), etin: m ? .32 : 1, vit: .55, tors: 0, pen: .16, ch: 1, ech: fs * (m ? .07 : .055) }) },
     { de: jeu.y - H * .1, a: jeu.bas - vh * .95, forme: 'flamme', vif: 1, lum: 0, args: () => m ? { x: W * .56, y: H * .97, h: H * .28, l: H * .062, etin: .55, vit: .36, tors: 0, pen: .04, ch: 1, ech: H * .032 } : { x: W * .75, y: H * .92, h: H * .74, l: H * .135, vit: .34, tors: 0, pen: .05, ch: 1, ech: H * .05 } },
     { de: doute.y + H * .05, a: doute.y + H * .16, forme: 'flamme', vif: .8, lum: 0, args: () => ({ x: xp, y: m ? H * .95 : H * .9, h: m ? H * .36 : H * .72, l: m ? 17 : H * .045, vit: .36, tors: 1, pen: .05, ch: .85, ech: m ? 7 : 13 }) },
     { de: doute.bas - vh * .70, a: phe.y + H * .06, forme: 'flamme', vif: .7, lum: 0, args: () => ({ x: xp, y: yp + (m ? 20 : 40), h: m ? 34 : 54, l: m ? 9 : 14, vit: .4, tors: 0, pen: .05, ch: .7, ech: 6 }) },
-    { de: phe.y + vh * .52, a: phe.y + vh * .95, forme: 'phenix', vif: .5, lum: .0, eparp: .07, args: () => ({ x: xp, y: yp, s: sp, ouv: m ? .82 : 1, bat: m ? .10 : .15, ech: m ? 5 : 9 }) },
-    { de: phe.y + vh * 1.30, a: phe.y + vh * 1.31, forme: 'phenix', vif: .6, lum: .42, eparp: 0, args: () => ({ x: m ? xp : W * .6, y: H * .47, cy: H * .52, s: m ? W * .46 : H * .50, ouv: 1, bat: .3, ech: m ? 8 : 13 }) },
-    { de: phe.y + vh * 1.62, a: phe.y + vh * 1.86, forme: 'phenix', vif: .6, lum: 1.12, eparp: 0, args: () => ({ x: W * .5, y: H * .46, cy: H * .45, s: m ? W * .46 : Math.min(H * .54, W * .44), ouv: 1, bat: .42, ech: m ? 7 : 13 }) },
-    { de: off.y - vh * .10, a: off.bas - vh * .68, forme: 'donnees', vif: .12, lum: 1.12, eparp: .10, serre: .55, args: s => { const y = colleY(s), p = doux(((s - off.y) / vh + .12) / .34); return { g: { ...g, p, y: g.y + y, sol: Math.min(g.y + g.larg * .64, haut + zone.h - 96) + y, barres: y ? barres.map(b => ({ ...b, y: b.y + y })) : barres }, cx: W / 2, cy: H * .4, ech: 5 }; } },
-    { de: data.y - H * .16, a: photo.y - H * 1.0, forme: 'ruban', vif: .5, lum: 1.12, eparp: 0, mince: m, cote: !m, serre: .3, args: s => ({ H, vit: 1, chemin: y => chemin(y + s), larg: y => suivre(y + s, 2), cx: W / 2, cy: H * .4, ech: m ? 4 : 6 }) },
-    { de: Math.min(photo.y - H * .62, M.haut - H * 1.05), a: 1e9, forme: 'flamme', vif: .55, lum: 1.12, eparp: .02, mince: true, args: s => m ? { x: xf, y: photo.bas - s - 4, h: photo.h * .72, l: W * .062, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 11, cx: W / 2, cy: H * .4 } : { x: xf, y: photo.bas - s - 6, h: photo.h * .86, l: W * .033, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 17, cx: W / 2, cy: H * .4 } },
+    { de: phe.y + vh * .52, a: phe.y + vh * .95, forme: 'phenix', vif: .5, lum: .0, eparp: .07, args: () => ({ x: xp, y: yp, s: sp, lx: 1, ouv: m ? .82 : 1, bat: m ? .10 : .15, ech: m ? 5 : 9 }) },
+    { de: phe.y + vh * 1.30, a: phe.y + vh * 1.31, forme: 'phenix', vif: .6, lum: .42, eparp: 0, args: () => ({ x: m ? xp : W * .6, y: m ? H * .47 : H * .51, cy: H * .52, s: m ? W * .46 : Math.min(H * .42, W * .34), lx: m ? 1 : 1.25, ouv: m ? 1 : .9, bat: .22, ech: m ? 8 : 13 }) },
+    { de: phe.y + vh * 1.62, a: phe.y + vh * 1.86, forme: 'phenix', vif: .6, lum: 1.12, eparp: 0, args: () => ({ x: W * .5, y: m ? H * .46 : H * .51, cy: H * .47, s: m ? W * .46 : Math.min(H * .43, W * .36), lx: m ? 1 : 1.5, ouv: m ? 1 : .84, bat: .28, ech: m ? 7 : 13 }) },
+    { de: off.y - vh * .10, a: off.bas - vh * .68, forme: 'donnees', vif: .12, lum: 1.12, eparp: .10, serre: .55, args: s => { const y = colleY(s), p = doux(((s - off.y) / vh + .12) / .34); return { g: { ...g, p, br: doux(((s - off.y) / vh - .87) / .10), y: g.y + y, sol: Math.min(g.y + g.larg * .64, haut + zone.h - 96) + y, barres: y ? barres.map(b => ({ ...b, y: b.y + y })) : barres }, cx: W / 2, cy: H * .4, ech: 5 }; } },
+    { de: data.y - H * .16, a: photo.y - H * 1.0, forme: 'ruban', vif: .5, lum: 1.12, eparp: 0, mince: m ? .7 : .4, cote: true, serre: .3, args: s => ({ H, vit: 1, chemin: y => chemin(y + s), larg: y => suivre(y + s, 2), cx: W / 2, cy: H * .4, ech: m ? 4 : 6 }) },
+    { de: Math.min(photo.y - H * .62, M.haut - H * 1.05), a: 1e9, forme: 'flamme', vif: .55, lum: 1.12, eparp: .02, mince: 1, args: s => m ? { x: xf, y: photo.bas - s - 4, h: photo.h * .72, l: W * .062, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 11, cx: W / 2, cy: H * .4 } : { x: xf, y: photo.bas - s - 6, h: photo.h * 1.2, l: W * .044, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 24, cx: W / 2, cy: H * .4 } },
   ];
   return { etapes: E, nuit: autres.y - 20, moitie: [jeux.y + 10, autres.y + 400], bord: y => m ? W * 1.2 : chemin(y) };
 }
@@ -402,7 +404,7 @@ export async function creerFlamme(o0) {
         const u = doux(w * 1.55 - p.e * .55), v = 1 - u, tb = Math.sin(Math.PI * u) * agit;
         // Chaque particule prend son propre chemin, en volute
         const an = p.b * TAU + u * 3.2, ra = tb * (S.eparp ?? .12) * H * (.35 + p.c);
-        const x0 = A.x, ux = S.cote ? doux(u * 2.2) : u, uy = S.cote ? doux((u - .38) / .62) : u, tenue = S.mince ? 1 - borne(Math.abs(B.x - x0) / 60) * borne(3.2 * Math.sin(Math.PI * u)) : 1 - tb * (S.serre || 0);
+        const x0 = A.x, ux = S.cote ? doux(u * 2.2) : u, uy = S.cote ? doux((u - .38) / .62) : u, tenue = S.mince ? 1 - S.mince * borne(Math.abs(B.x - x0) / 60) * borne(3.2 * Math.sin(Math.PI * u)) : 1 - tb * (S.serre || 0);
         A.x = A.x * (1 - ux) + B.x * ux + Math.cos(an) * ra; A.y = A.y * (1 - uy) + B.y * uy + Math.sin(an) * ra * .7 - tb * H * .05;
         A.r = (A.r * v + B.r * u) * tenue; A.et = A.et * v + B.et * u; A.ch = A.ch * v + B.ch * u; A.ar = A.ar * v + B.ar * u; A.po = (A.po * v + B.po * u) * (S.mince ? tenue : 1);
         let da = B.an - A.an; da -= Math.round(da / Math.PI) * Math.PI; A.an += da * u;

@@ -16,8 +16,8 @@
       "source": "PROMPT.md section 5, linkedin.txt"
     },
     "shimui": {
-      "fr": "Shimui, pendant ma transition vers la data",
-      "en": "Shimui, while I was moving towards data",
+      "fr": "Shimui, en me formant à la data",
+      "en": "Shimui, while training in data",
       "source": "linkedin.txt, expérience Shimui « Transition Data Engineer »"
     },
     "iim": {
@@ -161,8 +161,8 @@
           ],
           "source": "linkedin-competences.txt ; code et README des dépôts data",
           "explication": {
-            "fr": "Quatre tables, dont trois reliées par leurs identifiants.",
-            "en": "Four tables, three of them linked by their identifiers."
+            "fr": "Trois tables reliées par leurs identifiants, et une quatrième pour les résultats.",
+            "en": "Three tables linked by their ids, and a fourth one for the results."
           }
         },
         {
@@ -402,7 +402,11 @@
           "ou": [
             "openclassrooms"
           ],
-          "source": "linkedin-competences.txt"
+          "source": "linkedin-competences.txt",
+          "explication": {
+            "fr": "Certificat « Implémentez vos bases de données relationnelles avec SQL ».",
+            "en": "Certificate in relational databases with SQL."
+          }
         },
         {
           "nom": {
@@ -423,7 +427,11 @@
             "openclassrooms",
             "shimui"
           ],
-          "source": "linkedin-competences.txt"
+          "source": "linkedin-competences.txt",
+          "explication": {
+            "fr": "Certificat « Initiez-vous à dbt Cloud pour la transformation de données ».",
+            "en": "Certificate in dbt Cloud for data transformation."
+          }
         },
         {
           "nom": {

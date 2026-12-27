@@ -39,8 +39,8 @@
       },
       "texte": [
         {
-          "fr": "Après mon diplôme, j'ai cherché ma place dans le jeu vidéo pendant un an. Je me suis acharné, mais je n'ai pas eu l'occasion de faire mes preuves.",
-          "en": "After my degree, I looked for my place in video games for one year. I did not give up, but I did not get the chance to prove myself."
+          "fr": "Après mon diplôme, j'ai cherché ma place dans le jeu vidéo pendant un an, tout en travaillant en freelance. Je me suis acharné, mais je n'ai pas eu l'occasion de faire mes preuves.",
+          "en": "After my degree, I looked for my place in video games for one year, while working as a freelancer. I tried very hard, but I did not get the chance to prove myself."
         }
       ],
       "source": "linkedin.txt, sélection"
@@ -56,8 +56,8 @@
       },
       "texte": [
         {
-          "fr": "Avec des règles floues, une équipe construit dix jeux différents. Avec des données floues, une entreprise prend dix décisions différentes. Dans les deux métiers, je rends les choses claires pour que tout le monde avance.",
-          "en": "With vague rules, a team builds ten different games. With vague data, a company makes ten different decisions. In both jobs, I make things clear so that everyone can move forward."
+          "fr": "J'ai cherché où mes cinq ans d'études pouvaient servir, et j'ai trouvé la data : un métier au centre de l'équipe, comme le Game Design. Des règles floues donnent dix jeux différents. Des données floues, dix décisions différentes.",
+          "en": "I looked for a place where my five years of study could help, and I found data: a job at the centre of the team, like Game Design. Unclear rules lead to ten different games. Unclear data leads to ten different decisions."
         }
       ],
       "source": "linkedin.txt, sélection ; README YouTube, « Pourquoi ce projet » ; CLAUDE.md, « Ma conviction »",
@@ -73,8 +73,8 @@
               "en": "Test before you ship"
             },
             "apres": {
-              "fr": "Contrôler les données avant la couche Gold",
-              "en": "Check the data before the Gold layer"
+              "fr": "Contrôler les données avant de les livrer",
+              "en": "Check the data before I deliver it"
             }
           },
           {
@@ -112,11 +112,11 @@
       },
       "texte": [
         {
-          "fr": "J'ai repris SQL et Python, puis j'ai construit deux pipelines. Ces trois couches sont celles du premier, sur AWS. Le graphique est la réponse du second : le chiffre d'affaires de sept magasins sur 30 jours.",
-          "en": "I went back to SQL and Python, then I built two pipelines. These three layers come from the first one, on AWS. The chart is the answer of the second one: the revenue of seven shops over 30 days."
+          "fr": "J'ai repris SQL et Python, puis j'ai construit deux pipelines. Voici le premier : la donnée arrive brute, elle est nettoyée, contrôlée, puis la table Gold répond. C'est au Royaume-Uni que la musique prend le plus de vues.",
+          "en": "I went back to SQL and Python, then I built two pipelines. Here is the first one: the data comes in raw, it is cleaned, checked, then the Gold table answers. The United Kingdom is where music takes the most views."
         }
       ],
-      "source": "linkedin.txt, sélection ; https://github.com/Stephane1902/youtube-trending-data-pipeline-aws, README ; https://github.com/Stephane1902/analyse-ventes-pme, note_synthese.md et ventes.db",
+      "source": "linkedin.txt, sélection ; https://github.com/Stephane1902/youtube-trending-data-pipeline-aws, README ; outils/youtube-gold.mjs",
       "intro": {
         "fr": "Deux pipelines complets, faits pour apprendre le métier en le pratiquant. Pour chacun, je dis ce qui vient de moi et ce qui n'en vient pas.",
         "en": "Two complete pipelines, built to learn the job by doing it. For each one, I say what comes from me and what does not.",
@@ -151,11 +151,11 @@
       },
       "texte": [
         {
-          "fr": "Merci d'avoir lu jusqu'ici. Je cherche une équipe bienveillante, qui aime partager son métier. J'y apporterai ma rigueur, ma curiosité et ma persévérance, et beaucoup de questions.",
-          "en": "Thank you for reading this far. I am looking for a kind team that likes to share its craft. I will bring my rigour, my curiosity, my perseverance, and a lot of questions."
+          "fr": "Merci d'avoir lu jusqu'ici. Je cherche une équipe bienveillante, qui aime partager son métier. J'y viendrai avec mes réflexes de testeur : vérifier, écrire ce que j'ai compris, et poser la question que personne n'ose poser.",
+          "en": "Thank you for reading this far. I am looking for a kind team that likes to share its craft. I will bring my tester habits: check, write down what I understood, and ask the question nobody dares to ask."
         }
       ],
-      "source": "linkedin.txt, infos"
+      "source": "linkedin.txt, infos et expérience QA Tester chez PopScreen Games"
     }
   },
   "note": {

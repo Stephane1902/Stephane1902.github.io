@@ -35,7 +35,7 @@
     },
     "nav_parcours": {
       "fr": "Parcours",
-      "en": "Path"
+      "en": "Career"
     },
     "nav_contact": {
       "fr": "Contact",
@@ -131,7 +131,7 @@
     },
     "parcours": {
       "fr": "Mon parcours",
-      "en": "My path"
+      "en": "My career so far"
     },
     "langues": {
       "fr": "Langues",
@@ -180,10 +180,6 @@
     "gold_t": {
       "fr": "prêt à analyser",
       "en": "ready to analyse"
-    },
-    "graphique": {
-      "fr": "Chiffre d'affaires par ville",
-      "en": "Revenue by city"
     },
     "t_magasin": {
       "fr": "magasin",
@@ -261,9 +257,13 @@
       "fr": "la donnée suspecte s'arrête ici",
       "en": "suspicious data stops here"
     },
-    "graphique_t": {
-      "fr": "analyse des ventes, 30 jours",
-      "en": "sales analysis, 30 days"
+    "dans_code": {
+      "fr": "Dans mes deux pipelines, code public",
+      "en": "In my two pipelines, public code"
+    },
+    "ailleurs": {
+      "fr": "En formation et en freelance",
+      "en": "In training and as a freelancer"
     }
   }
 }

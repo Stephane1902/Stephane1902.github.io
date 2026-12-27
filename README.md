@@ -23,6 +23,10 @@ Une page en HTML, CSS et JavaScript, sans framework. Une seule flamme, dessinée
 
 Pour mettre un mot en gras : `**mot**`.
 
+## Le graphique de la flamme
+
+La scène « Bronze, Silver, Gold » se termine en graphique. Ses barres viennent de `contenu/projets-data.json`, bloc `graphique`. Les chiffres du projet YouTube (bloc `reponse`) se recalculent avec `outils/youtube-gold.mjs`, sur les données publiques de Kaggle.
+
 ## Ajouter un projet data
 
 Copie un projet de `contenu/projets-data.json` et change ses textes. Son schéma se décrit dans `schema` :

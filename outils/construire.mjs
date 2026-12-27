@@ -41,6 +41,7 @@ export function page(lang) {
   const p = D.profil, re = D.recit.etapes, pd = D['projets-data'];
   const version = f => crypto.createHash('sha1').update(fs.readFileSync(path.join(ICI, f))).digest('hex').slice(0, 8);
   const eur = n => lang === 'fr' ? n.toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' €' : '€' + n.toLocaleString('en-GB', { minimumFractionDigits: 2 });
+  const nb = n => n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB'), pct = n => n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', { minimumFractionDigits: 1 }) + (lang === 'fr' ? '\u00a0%' : '%');
   const image = (f, alt, att = '') => { const t = tailles[f]; if (!t) throw new Error('Image absente : ' + f); return `<img src="${base}images/${f}-560.webp" srcset="${base}images/${f}-560.webp 560w, ${base}images/${f}-1120.webp 1120w" width="${t[0]}" height="${t[1]}" alt="${ech(T(alt))}" ${att}>`; };
   const phrase = k => `<p class="phrase">${x(re[k].phrase)}</p>`;
   const paras = k => re[k].texte.map(t => `<p>${x(t)}</p>`).join('');
@@ -59,16 +60,21 @@ export function page(lang) {
     const max = o.villes[0].ca;
     const vues = {
       csv: `<div class="tables">${table('ventes.csv', [i('t_date'), i('t_produit'), i('t_magasin'), i('t_quantite')], o.ventes.map(q => [date(q.date_vente), q.id_produit, q.id_magasin, q.quantite]), i('et_autres').replace('{n}', o.nombre - o.ventes.length))}${table('produits.csv', [i('t_produit'), i('t_prix')], o.catalogue.map(q => [q.id_produit, eur(q.prix)]))}${table('magasins.csv', [i('t_magasin'), i('t_ville')], o.magasins.map(q => [q.id_magasin, q.ville]))}</div>`,
-      base: `<div class="lien-vente"><div><small>${i('t_date')}</small><b>${date(v.date_vente)}</b></div><div><small>${i('t_produit')}</small><b>${v.id_produit}</b></div><div><small>${i('t_magasin')}</small><b>${v.id_magasin}</b></div><div><small>${i('t_quantite')}</small><b>${v.quantite}</b></div><div class="trait rien"></div><div class="trait"></div><div class="trait"></div><div class="trait rien"></div><div class="trait rien"></div><div class="joint"><small>${ech(pr.nom)}</small><b>${eur(pr.prix)}</b></div><div class="joint"><small>${i('t_ville')}</small><b>${ma.ville}</b></div><div class="trait rien"></div><p class="somme">${v.quantite} × ${eur(pr.prix)} = ${eur(Math.round(v.quantite * pr.prix * 100) / 100)}, ${ma.ville}</p></div>`,
+      base: `<div class="lien-vente"><div><small>${i('t_date')}</small><b>${date(v.date_vente)}</b></div><div><small>${i('t_produit')}</small><b>${v.id_produit}</b></div><div><small>${i('t_magasin')}</small><b>${v.id_magasin}</b></div><div><small>${i('t_quantite')}</small><b>${v.quantite}</b></div><div class="trait rien"></div><div class="trait"></div><div class="trait"></div><div class="trait rien"></div><div class="trait rien"></div><div class="joint"><small>${ech(lang === 'fr' ? pr.nom : pr.nom.replace('Produit', 'Product'))}</small><b>${eur(pr.prix)}</b></div><div class="joint"><small>${i('t_ville')}</small><b>${ma.ville}</b></div><div class="trait rien"></div><p class="somme">${v.quantite} × ${eur(pr.prix)} = ${eur(Math.round(v.quantite * pr.prix * 100) / 100)}, ${ma.ville}</p></div>`,
       relance: `<div><div class="points" aria-hidden="true">${Array.from({ length: o.nombre }, (_, k) => `<i style="--k:${k}"></i>`).join('')}</div><p class="compte"><span><b>${o.nombre}</b>${i('lues')}</span><span><b>0</b>${i('ajoutees')}</span><span><b data-ignorees="${o.nombre}">${o.nombre}</b>${i('ignorees')}</span></p><button type="button" class="bt plein" data-relance>${i('relancer')}</button></div>`,
       resultat: `<div><ol class="graph">${o.villes.map((q, k) => `<li style="--h:${(q.ca / max * 100).toFixed(1)};--k:${k}">${q.nom}<span>${eur(q.ca)}</span></li>`).join('')}</ol><pre tabindex="0" aria-label="SQL">SELECT m.ville, SUM(v.quantite * p.prix) AS ca_ville\nFROM ventes v JOIN magasins m … JOIN produits p …\nGROUP BY m.ville ORDER BY ca_ville DESC;</pre></div>`,
     };
     return `<div class="demo"><header><h4>${x(d.titre)}</h4><p>${x(d.intro)}</p></header><div class="pas" role="tablist" aria-label="${ech(T(d.titre))}">${d.etapes.map((e, k) => `<button type="button" role="tab" id="pas-${e.id}" aria-controls="volet-${e.id}" aria-selected="${!k}"><b>${x(e.nom)}</b>${ech(e.outil)}</button>`).join('')}</div>${d.etapes.map(e => `<div class="volet" role="tabpanel" id="volet-${e.id}" aria-labelledby="pas-${e.id}"><div><h5>${x(e.titre)}</h5><p>${x(e.texte)}</p></div>${vues[e.id]}</div>`).join('')}</div>`;
   };
 
+  // Réponse d'un projet : un chiffre, un tableau, la méthode et sa limite
+  const reponse = r => `<div class="reponse"><div><h4>${x(r.titre)}</h4><p class="gros"><b>${pct(r.valeur)}</b> ${x(r.phrase)}</p><ul>${r.chiffres.map(c => `<li><b>${nb(c.v)}</b> ${x(c.n)}</li>`).join('')}</ul></div>
+<table><caption>${x(r.tableau.nom)}</caption><thead><tr>${r.tableau.colonnes.map(c => `<th scope="col">${x(c)}</th>`).join('')}</tr></thead><tbody>${r.tableau.lignes.map(l => `<tr><th scope="row">${x(l.nom)}</th>${l.v.map(v => `<td${v === Math.max(...l.v) ? ' class="tete1"' : ''} style="--v:${v}"><span>${pct(v)}</span></td>`).join('')}</tr>`).join('')}</tbody></table>
+<p class="methode">${x(r.limite)} ${x(r.methode)} <a href="${r.lien}">${x(r.lien_nom)}</a></p></div>`;
+
   const projetData = q => `<article class="pd ${q.id}" id="${q.id}"><h3>${x(q.nom)} <small>${q.annee}</small></h3><p class="resume">${x(q.resume)}</p>
 <p class="honnete">${x(q.honnete)}${q.honnete.lien ? ` <a href="${q.honnete.lien}">${x(q.honnete.lien_nom)}</a>` : ''}</p>
-${q.resultats ? `<ul class="resultats">${q.resultats.map(r => `<li><b>${x(r.v)}</b>${x(r.n)}</li>`).join('')}</ul>` : ''}${pd.demo.projet === q.id ? demo() : ''}${flux(q)}
+${q.resultats ? `<ul class="resultats">${q.resultats.map(r => `<li><b>${x(r.v)}</b>${x(r.n)}</li>`).join('')}</ul>` : ''}${pd.demo.projet === q.id ? demo() : ''}${q.reponse ? reponse(q.reponse) : ''}${flux(q)}
 <dl class="recit">${q.recit.map(r => `<div><dt>${x(r.t)}</dt><dd>${x(r.x)}</dd></div>`).join('')}</dl>
 ${q.sorties ? `<div class="sorties"><h4>${x(q.sorties.titre)}</h4><ul>${q.sorties.liste.map(l => `<li><b>${x(l.question)}</b><code>${ech(l.table)}</code><span>${l.colonnes.map(c => `<code>${ech(c)}</code>`).join(' ')}</span></li>`).join('')}</ul></div>` : ''}
 ${q.preuves ? `<div class="preuve"><h4>${x(q.preuves.titre)}</h4><p>${x(q.preuves.aide)}</p><dl>${q.preuves.liste.map(l => `<div><dt><code>${ech(l.code)}</code></dt><dd>${x(l)}</dd></div>`).join('')}</dl><a href="${q.preuves.lien}">${x(q.preuves.lien_nom)}</a></div>` : ''}
@@ -81,20 +87,23 @@ ${q.preuves ? `<div class="preuve"><h4>${x(q.preuves.titre)}</h4><p>${x(q.preuve
   const garde = q => q.garde ? `<aside class="garde"><b>${i('garde')}</b>${x(q.garde)}</aside>` : '';
   const voir = q => q.liens.length ? `<p class="voir">${q.liens.map(l => `<a class="bt vide" href="${ech(l.url)}">${i('jouer')} ${ech(l.nom)}</a>`).join(' ')}</p>` : '';
   const jeux = D['projets-jeu'].projets, grands = jeux.filter(j => j.grand), petits = jeux.filter(j => !j.grand);
-  const coupes = { shadowaxe: 3, 'wacky-battles': 5, 'clean-history': 5 };
+  const coupes = { shadowaxe: 3, 'wacky-battles': 3, 'clean-history': 3 };
   const grandJeu = q => `<article class="duo gj" id="${q.id}" data-projet="${q.id}"><div class="ombre">${image(q.image.fichier, q.image.alt, 'loading="lazy" sizes="(max-width:899px) 88vw, 36vw"')}${q.image2 ? image(q.image2.fichier, q.image2.alt, 'loading="lazy" sizes="(max-width:899px) 88vw, 36vw"') : ''}</div><div class="clair jour"><h3>${x(q.nom)}</h3>${fiche(q)}${garde(q)}${texte(q, coupes[q.id] || 4)}${voir(q)}</div></article>`;
   const fenetre = q => `<dialog id="jeu-${q.id}" class="jour" data-projet="${q.id}" aria-labelledby="t-${q.id}"><div class="haut"><h3 id="t-${q.id}">${x(q.nom)}</h3><button type="button" data-ferme>${i('fermer')}</button></div><div class="corps">${image(q.image.fichier, q.image.alt, 'loading="lazy" sizes="(max-width:899px) 88vw, 56rem"')}${fiche(q)}${garde(q)}${texte(q)}${voir(q)}</div></dialog>`;
 
   // Compétences
   const K = D.competences;
   const lieu = l => { if (!K.lieux[l]) throw new Error('Lieu inconnu : ' + l); return K.ancres[l] ? `<a href="#${K.ancres[l]}">${x(K.lieux[l])}</a>` : x(K.lieux[l]); };
-  const groupe = g => `<details class="groupe" id="c-${g.id}"${g.ouvert ? ' open' : ''}><summary>${x(g.nom)}</summary><div class="dedans"><div class="puces">${g.liste.map(c => `<button type="button" aria-pressed="false">${x(c.nom)}</button><template>${c.explication ? x(c.explication) + ' ' : ''}${i('utilise')} ${c.ou.map(lieu).join(', ')}</template>`).join('')}</div><p class="ou" aria-live="polite"></p></div></details>`;
+  // Dans les groupes data, ce qui se lit dans mon code public passe devant
+  const publique = c => c.ou.some(l => l === 'youtube' || l === 'pme');
+  const rangs = g => g.ouvert ? [['dans_code', g.liste.filter(publique)], ['ailleurs', g.liste.filter(c => !publique(c))]].filter(r => r[1].length) : [['', g.liste]];
+  const groupe = g => `<details class="groupe" id="c-${g.id}"${g.ouvert ? ' open' : ''}><summary>${x(g.nom)}</summary><div class="dedans">${rangs(g).map(([t, l]) => `${t ? `<p class="rang">${i(t)}</p>` : ''}<div class="puces">${l.map(c => `<button type="button" aria-pressed="false">${x(c.nom)}</button><template>${c.explication ? x(c.explication) + ' ' : ''}${i('utilise')} ${c.ou.map(lieu).join(', ')}</template>`).join('')}</div>`).join('')}<p class="ou" aria-live="polite"></p></div></details>`;
 
   const chemin = l => l === 'fr' ? '/' : '/en/';
   const liensNav = `<a href="#data">${i('nav_data')}</a><a href="#competences">${i('nav_competences')}</a><a href="#jeux">${i('nav_jeux')}</a><a href="#parcours">${i('nav_parcours')}</a><a href="#contact">${i('nav_contact')}</a>`;
   const css = fs.readFileSync(path.join(ICI, 'src/style.css'), 'utf8').replace(/\/\*[^]*?\*\//g, '').replace(/@\//g, base).replace(/\s*\n\s*/g, '').trim();
   const jsonld = { '@context': 'https://schema.org', '@type': 'Person', name: `${p.nom.prenom} ${p.nom.famille}`, jobTitle: T(p.metier), url: ADRESSE + '/', email: 'mailto:' + p.contact.mail, sameAs: [p.contact.linkedin, p.contact.github] };
-  const maxCa = pd.demo.donnees.villes[0].ca;
+  const G = pd.graphique, maxG = Math.max(...G.liste.map(v => v.v));
   const h1 = p.nom.prenom.replace('é', '<span class="e">é</span>');
 
   return `<!doctype html>
@@ -126,15 +135,15 @@ ${q.preuves ? `<div class="preuve"><h4>${x(q.preuves.titre)}</h4><p>${x(q.preuve
 <section class="ouverture" id="ouverture"><div class="incipit">${phrase('etincelle')}<p>${x(D.recit.note)}</p></div>
 <h1><span class="pre">${h1}</span> <span class="fam">${ech(p.nom.famille)}</span></h1>
 <div class="role"><p class="metier">${x(p.metier)}</p><p class="second">${x(p.second)}</p><p class="recherche">${x(p.recherche)}</p><p class="aussi">${x(p.situation)}. ${x(p.aussi)}.</p>
-<p class="actions"><a class="bt plein" href="#data">${i('voir_data')}</a><a class="bt vide" href="${base}${p.cv.fichier}" download>${i('cv')}</a></p></div>
+<p class="actions"><a class="bt plein" href="#data">${i('voir_data')}</a><a class="bt vide" href="${base}${p.cv.fichier}" download>${i('cv').replace(/^(\S+ )/, '<span class="long">$1</span>')}</a></p></div>
 <nav class="preuves" aria-label="${i('preuves')}">${pd.projets.slice(0, 2).map(q => `<a href="#${q.id}"><b>${x(q.nom)}</b><span>${q.outils.slice(0, 4).map(ech).join(', ')}</span></a>`).join('')}</nav></section>
 
 <section class="scene s-jeu" id="jeu"><div class="colle"><div class="dit">${phrase('jeu')}<h2>${x(re.jeu.titre)}</h2>${paras('jeu')}</div></div></section>
 <section class="scene s-doute" id="doute"><div class="colle"><div class="dit">${phrase('doute')}<h2>${x(re.doute.titre)}</h2>${paras('doute')}</div></div></section>
 <section class="scene s-phenix" id="phenix"><div class="colle"><div class="dit">${phrase('phenix')}<h2>${x(re.phenix.titre)}</h2>${paras('phenix')}<div class="ponts"><h3>${x(re.phenix.ponts.titre)}</h3><ul>${re.phenix.ponts.liste.map(o => `<li><span>${x(o.avant)}</span><b>${x(o.apres)}</b></li>`).join('')}</ul></div></div></div></section>
 <section class="scene s-offrande jour" id="offrande"><div class="fond" aria-hidden="true"></div><div class="colle"><div class="dit">${phrase('offrande')}<div>${paras('offrande')}</div></div>
-<div class="scenedata"><p class="couche">${i('bronze')}<small>${i('bronze_t')}</small></p><p class="couche">${i('silver')}<small>${i('silver_t')}</small></p><p class="porte">${i('porte')}<small>${i('porte_t')}</small></p><p class="couche legende">${i('gold')}<small>${i('graphique')}<span>, ${i('graphique_t')}</span></small></p>
-<ol class="barres">${pd.demo.donnees.villes.map((v, k) => `<li style="--h:${(v.ca / maxCa).toFixed(4)};--k:${k}"><span class="nom">${v.nom}</span><span class="piste" data-v="${v.ca}" data-h="${(v.ca / maxCa).toFixed(4)}"><i class="fut"></i><b>${eur(Math.round(v.ca)).replace(/[.,]00/, '')}</b></span></li>`).join('')}</ol></div></div></section>
+<div class="scenedata"><p class="couche">${i('bronze')}<small>${i('bronze_t')}</small></p><p class="couche">${i('silver')}<small>${i('silver_t')}</small></p><p class="porte">${i('porte')}<small>${i('porte_t')}</small></p><p class="couche legende">${i('gold')}<small>${x(G.titre)}<span>, ${x(G.sous)}</span></small></p>
+<ol class="barres" style="--nb:${G.liste.length}">${G.liste.map((v, k) => `<li style="--h:${(v.v / maxG).toFixed(4)};--k:${k}"><span class="nom">${x(v.nom)}</span><span class="piste" data-v="${v.v}" data-h="${(v.v / maxG).toFixed(4)}"><i class="fut"></i><b>${pct(v.v)}</b></span></li>`).join('')}</ol></div></div></section>
 
 <section class="projets bloc jour" id="data"><div class="fond" aria-hidden="true"></div><h2>${x(re.offrande.titre)}</h2><p class="chapo">${x(re.offrande.intro)}</p>${pd.projets.map(projetData).join('\n')}
 ${pd.autres.map(q => `<article class="autre" id="${q.id}"><div><h3>${x(q.nom)}</h3><p>${x(q.texte)}</p></div>${flux(q)}</article>`).join('')}</section>

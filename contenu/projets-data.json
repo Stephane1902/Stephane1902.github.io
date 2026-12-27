@@ -240,6 +240,116 @@
           }
         ],
         "source": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws/blob/main/glue_jobs/silver_to_gold_analytics.py"
+      },
+      "reponse": {
+        "titre": {
+          "fr": "La réponse de la table Gold",
+          "en": "The answer from the Gold table"
+        },
+        "valeur": 74.4,
+        "phrase": {
+          "fr": "des vues en tendance vont à la musique au Royaume-Uni. En Inde, le divertissement passe devant.",
+          "en": "of trending views go to music in the United Kingdom. In India, entertainment comes first."
+        },
+        "chiffres": [
+          {
+            "v": 158098,
+            "n": {
+              "fr": "lignes lues",
+              "en": "rows read"
+            }
+          },
+          {
+            "v": 5118,
+            "n": {
+              "fr": "doublons retirés",
+              "en": "duplicates removed"
+            }
+          },
+          {
+            "v": 152980,
+            "n": {
+              "fr": "lignes gardées",
+              "en": "rows kept"
+            }
+          }
+        ],
+        "tableau": {
+          "nom": {
+            "fr": "Part des vues par catégorie",
+            "en": "Share of views by category"
+          },
+          "colonnes": [
+            {
+              "fr": "Pays",
+              "en": "Country"
+            },
+            {
+              "fr": "Musique",
+              "en": "Music"
+            },
+            {
+              "fr": "Divertissement",
+              "en": "Entertainment"
+            }
+          ],
+          "lignes": [
+            {
+              "nom": {
+                "fr": "Royaume-Uni",
+                "en": "United Kingdom"
+              },
+              "v": [
+                74.4,
+                12.9
+              ]
+            },
+            {
+              "nom": {
+                "fr": "États-Unis",
+                "en": "United States"
+              },
+              "v": [
+                41.6,
+                21.3
+              ]
+            },
+            {
+              "nom": {
+                "fr": "Canada",
+                "en": "Canada"
+              },
+              "v": [
+                28.1,
+                29.2
+              ]
+            },
+            {
+              "nom": {
+                "fr": "Inde",
+                "en": "India"
+              },
+              "v": [
+                24.5,
+                40.5
+              ]
+            }
+          ]
+        },
+        "limite": {
+          "fr": "À savoir : une vidéo en tendance pendant dix jours compte dix fois, car le job additionne les vues de chaque jour.",
+          "en": "Good to know: a video that trends for ten days counts ten times, because the job adds up the views of each day."
+        },
+        "methode": {
+          "fr": "Calculé pour cette page, hors d'AWS, avec les règles des deux jobs Glue. Données publiques « Trending YouTube Video Statistics » (Kaggle, CC0), du 14 novembre 2017 au 14 juin 2018, dans les 4 pays que garde le job Silver.",
+          "en": "Computed for this page, outside AWS, with the rules of the two Glue jobs. Public data \"Trending YouTube Video Statistics\" (Kaggle, CC0), from 14 November 2017 to 14 June 2018, in the 4 countries that the Silver job keeps."
+        },
+        "lien": "https://github.com/Stephane1902/Stephane1902.github.io/blob/main/outils/youtube-gold.mjs",
+        "lien_nom": {
+          "fr": "Refaire le calcul",
+          "en": "Run it yourself"
+        },
+        "source": "Calcul reproductible : outils/youtube-gold.mjs, règles de glue_jobs/bronze_to_silver_statistics.py et silver_to_gold_analytics.py, données https://www.kaggle.com/datasets/datasnaek/youtube-new (CC0)"
       }
     },
     {
@@ -685,5 +795,46 @@
       },
       "source": "linkedin.txt, publication sur le jeu du pendu"
     }
-  ]
+  ],
+  "graphique": {
+    "titre": {
+      "fr": "Part de la musique dans les vues en tendance",
+      "en": "Share of music in trending views"
+    },
+    "sous": {
+      "fr": "données publiques, 2017-2018",
+      "en": "public data, 2017-2018"
+    },
+    "liste": [
+      {
+        "nom": {
+          "fr": "Royaume-Uni",
+          "en": "United Kingdom"
+        },
+        "v": 74.4
+      },
+      {
+        "nom": {
+          "fr": "États-Unis",
+          "en": "United States"
+        },
+        "v": 41.6
+      },
+      {
+        "nom": {
+          "fr": "Canada",
+          "en": "Canada"
+        },
+        "v": 28.1
+      },
+      {
+        "nom": {
+          "fr": "Inde",
+          "en": "India"
+        },
+        "v": 24.5
+      }
+    ],
+    "source": "Calcul reproductible : outils/youtube-gold.mjs, règles de glue_jobs/bronze_to_silver_statistics.py et silver_to_gold_analytics.py, données https://www.kaggle.com/datasets/datasnaek/youtube-new (CC0)"
+  }
 }

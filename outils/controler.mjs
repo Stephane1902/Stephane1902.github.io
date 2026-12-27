@@ -45,7 +45,7 @@ const [data, jeux] = ['projets-data.json', 'projets-jeu.json'].map(x => J.find((
 dire('Tutoriel cité et une image par projet', manque, `${data.projets.length + data.autres.length} projets de code, ${jeux.projets.length} projets de jeu`);
 
 // Fichiers autorisés seulement, historique compris
-const permis = /^(index\.html|en\/index\.html|404\.html|robots\.txt|sitemap\.xml|\.nojekyll|\.gitignore|\.gitattributes|README\.md|package\.json|CV_Murca_Stephane_DataEngineer\.pdf|contenu\/[a-z-]+\.json|src\/(style\.css|page\.js|flamme\.js)|outils\/(construire|controler)\.mjs|polices\/[a-z0-9-]+\.woff2|polices\/LICENCES\.txt|images\/[a-z0-9-]+\.(webp|svg|png|json))$/;
+const permis = /^(index\.html|en\/index\.html|404\.html|robots\.txt|sitemap\.xml|\.nojekyll|\.gitignore|\.gitattributes|README\.md|package\.json|CV_Murca_Stephane_DataEngineer\.pdf|contenu\/[a-z-]+\.json|src\/(style\.css|page\.js|flamme\.js)|outils\/(construire|controler|youtube-gold)\.mjs|polices\/[a-z0-9-]+\.woff2|polices\/LICENCES\.txt|images\/[a-z0-9-]+\.(webp|svg|png|json))$/;
 const git = c => { try { return execSync(c, { cwd: ICI, encoding: 'utf8' }).split('\n').filter(Boolean); } catch { return []; } };
 const tous = [...new Set([...git('git ls-files'), ...git('git ls-files -o --exclude-standard'), ...git('git log --all --name-only --pretty=format:')])];
 const secrets = tous.filter(f => fs.existsSync(path.join(ICI, f)) && !/\.(webp|png|pdf|woff2)$/.test(f) && f !== 'outils/controler.mjs' && /gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30}|BEGIN [A-Z ]*PRIVATE KEY/.test(fs.readFileSync(path.join(ICI, f), 'utf8')));
