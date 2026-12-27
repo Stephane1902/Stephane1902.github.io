@@ -33,7 +33,7 @@ precision highp float;
 in vec2 uv; out vec4 o;
 uniform sampler2D champ, grain;
 uniform vec2 taille, centre;
-uniform float t, lum, vif, ech, defil, nuit, contour;
+uniform float t, lum, vif, ech, defil, nuit, contour, chaud;
 uniform vec2 moitie;
 uniform float ruban[24];
 const vec3 NOIR=vec3(.043,.043,.043), CREME=vec3(1.,.965,.925), PECHE=vec3(.976,.859,.741);
@@ -73,6 +73,11 @@ void main(){
   vec3 sombre = mix(NOIR, vec3(.118,.098,.094), smoothstep(.42,.72,fum));
   vec4 halo = textureLod(champ, uv, 5.5);
   sombre += (SANG*.55+vec3(.12,.03,0.))*min(halo.r,1.2)*.34;
+  // À la fin, la nuit reste chaude autour de la flamme
+  float R = chaud*1.05 - length(q*vec2(.82,1.)) + onde*1.6;
+  sombre = mix(sombre, vec3(.098,.047,.041), bande(R,0.)*step(.01,chaud));
+  sombre = mix(sombre, vec3(.153,.055,.040), bande(R,.26)*step(.01,chaud));
+  sombre = mix(sombre, vec3(.227,.071,.039), bande(R,.50)*step(.01,chaud));
   vec3 clair = mix(CREME, vec3(1.,.954,.904), bande(vol,.57));
   vec3 c = mix(sombre, clair, jour);
   // Le front brûle entre la nuit et le jour
@@ -91,8 +96,8 @@ void main(){
   float ch = f4.g/max(f,.001);
   float ar = f4.b/max(f,.001);
   float k = f*mix(.62,1.3,ch)*mix(1.,.68,jour);
-  vec3 a4 = mix(OR, vec3(.973,.72,.40), jour), a5 = mix(BLANC, OR, jour);
-  vec3 a1 = mix(SANG, CARMIN, jour), a2 = mix(VIF, CORAIL, jour), a3 = mix(COEUR, ABRICOT, jour);
+  vec3 a4 = mix(OR, vec3(.975,.79,.47), jour), a5 = mix(BLANC, OR, jour);
+  vec3 a1 = mix(SANG, mix(VIF, CORAIL, .45), jour), a2 = mix(VIF, mix(CORAIL, ABRICOT, .55), jour), a3 = mix(COEUR, mix(ABRICOT, OR, .45), jour);
   a1 = mix(a1, vec3(.24,.16,.216), ar*.9); a2 = mix(a2, LAVANDE, ar); a3 = mix(a3, mix(LAVANDE,BLANC,.45), ar);
   c = mix(c, a1, bande(f,.30));
   c = mix(c, a2, bande(k,.46)*(1.-contour));
@@ -144,7 +149,7 @@ function dessinPhenix() {
   T.push({ P: [[.0, -.12], [.085, -.27], [-.005, -.40]], l: .062, l2: .040, ch: [1, 1], n: .3, droit: 1 });
   T.push({ P: [[.004, -.408], [-.045, -.424]], l: .050, l2: .040, ch: [1, 1], n: .12, droit: 1 });
   T.push({ P: [[-.075, -.42], [-.12, -.42], [-.155, -.388]], l: .02, ch: [.2, .1], n: .1 });
-  for (const [cx, cy, ex, ey] of [[.10, -.50, .24, -.46], [.09, -.56, .22, -.57], [.05, -.60, .15, -.67]]) T.push({ P: [[-.01, -.43], [cx, cy], [ex, ey]], l: .026, ch: [1, .3], n: .30 });
+  for (const P of [[[-.03, -.44], [.02, -.60], [.20, -.68], [.36, -.57]], [[-.01, -.43], [.05, -.54], [.17, -.58], [.29, -.47]], [[.0, -.42], [.06, -.47], [.13, -.49], [.21, -.39]]]) T.push({ P, l: .023, ch: [1, .3], n: .38 });
   // Traîne : des plumes qui s'élargissent puis s'effilent vers l'extérieur
   for (const [ex, ey, l] of [[-.62, .60, .060], [-.45, .88, .070], [-.23, 1.05, .078], [.01, 1.15, .082], [.26, 1.06, .078], [.48, .90, .070], [.65, .62, .060]]) T.push({ P: [[ex * .10, .16], [ex * .22, .20 + ey * .22], [ex * .42, ey * .74], [ex, ey]], l, ch: [.85, .05], n: .80 * Math.hypot(ex, ey), traine: 1, plume: .30 });
   return T;
@@ -195,12 +200,12 @@ const formes = {
     const s = f.aile;
     if (s) {
       const d = Math.hypot(x, y);
-      const rot = s * ((1 - a.ouv) * 1.25 + a.bat * Math.sin(t * 1.9 - d * 1.5) * (.35 + d * .55));
+      const rot = s * ((1 - a.ouv) * 1.25 + a.bat * Math.sin(t * 1.9 - d * 1.5 - (s > 0 ? .45 : 0)) * (.35 + d * .55)) + .10;
       const c = Math.cos(rot), n = Math.sin(rot), px = x - .05 * s, py = y + .03;
-      const re = mel(.45, 1, a.ouv);
+      const re = mel(.45, 1, a.ouv) * (s > 0 ? .90 : 1.03);
       x = .05 * s + (px * c - py * n) * re; y = -.03 + (px * n + py * c) * re; an += rot;
     }
-    if (f.tr) { x += Math.sin(t * 1.5 - f.tr * 3.4) * .055 * f.tr; y *= mel(.6, 1, a.ouv); }
+    if (f.tr) { x += Math.sin(t * 1.5 - f.tr * 3.4) * .055 * f.tr + .10 * f.tr * f.tr; y *= mel(.6, 1, a.ouv); }
     y += Math.sin(t * 1.9 + .6) * .02 * a.bat * 4;
     o.x = a.x + x * a.s * (s ? a.lx || 1 : 1); o.y = a.y + y * a.s;
     o.r = Math.max(1.6, f.r * a.s); o.et = f.et; o.an = an; o.ch = f.ch; o.po = f.po; o.ar = 0;
@@ -233,13 +238,15 @@ const formes = {
     o.ch = mel(.12 + p.c * .4, .9, fin); o.ar = ordre * (1 - doux((v - .66) / .12)); o.po = 1.25 * Math.min(1, v * 18) * (m ? 1 - doux((v - .70) / .08) : 1 - doux((v - .93) / .06));
     // Donnée suspecte : bloquée avant la couche Gold
     if (p.d > .93 && v > .62) { const w = (v - .62) / .38; x = m ? g.x + tr * g.larg + w * g.larg * .1 : g.x + .775 * g.long; y = m ? g.y + .775 * g.long : mel(y, g.sol, w); o.ar = 0; o.ch = 0; o.po *= 1 - w; o.r *= 1 - w * .5; }
+    // Barres finies : plus rien ne passe derrière elles
+    if (!m && x > B[0].x + 8) o.po *= 1 - doux((g.p - .8) / .2);
     o.x = x; o.y = y;
   },
-  // Éclat : une flamme calme, et un cadre de feu autour de la photo
+  // Éclat : une seule flamme, qui enlace la photo et s'affine en s'éloignant
   eclat(p, t, a, o) {
     if (p.a < .52) { formes.flamme(p, t, a, o); o.po *= 1.9; return; }
     const u = ((p.a - .52) / .48 + t * .012) % 1, C = a.cadre, k = u * (C.length - 1), i = k | 0, f = k - i, A = C[i], B = C[i + 1] || C[0];
-    const w = (p.b + t * (.22 + p.c * .2)) % 1, e = a.saut;
+    const w = (p.b + t * (.22 + p.c * .2)) % 1, loin = Math.hypot(a.px + A[0] - a.x, a.py + A[1] - a.y) / a.diag, e = a.saut * mel(1.15, .34, doux(loin));
     o.x = a.px + mel(A[0], B[0], f) + mel(A[2], B[2], f) * (e * .12 + w * e * .55) + Math.sin(t * 1.3 + p.d * 30) * w * e * .15; o.y = a.py + mel(A[1], B[1], f) + mel(A[3], B[3], f) * (e * .12 + w * e * .45) - w * w * e * .9;
     o.r = e * mel(.42, .09, w); o.et = 1.5; o.an = Math.PI / 2; o.ch = 1.15 - w * 1.05; o.ar = 0; o.po = 1.15 * (1 - w * .35);
   },
@@ -247,13 +254,12 @@ const formes = {
   ruban(p, t, a, o) {
     // a.larg(y) donne l'épaisseur à cette hauteur
     const v = (p.a * 13.7 + p.b - t * .035 * a.vit) % 1, w = v < 0 ? v + 1 : v;
-    const y = mel(-80, a.H + 80, w), e = 3, l = a.larg(y);
+    const k = w * (a.tab.length - 1), i = Math.min(a.tab.length - 2, k | 0), y = mel(a.tab[i], a.tab[i + 1], k - i), e = 3, l = a.larg(y);
     const x = a.chemin(y), dx = (a.chemin(y + e) - a.chemin(y - e)) / (2 * e);
-    const puls = .62 + .38 * Math.sin(y * .011 + t * 1.3) * Math.sin(y * .0043 - t * .5);
-    o.x = x + (p.c - .5) * l * 1.1 * puls + Math.sin(y * .02 + t * 1.8) * l * .35;
-    o.y = y; o.r = l * puls * .8 + .8; o.et = 2; o.an = Math.atan2(1, dx);
+    const puls = .62 + .38 * Math.sin(y * .011 + t * 1.3) * Math.sin(y * .0043 - t * .5), nx = 1 / Math.hypot(1, dx), ec = (p.c - .5) * l * 1.1 * puls + Math.sin(y * .02 + t * 1.8) * l * .35;
+    o.x = x + ec * nx; o.y = y - ec * nx * dx; o.r = l * puls * .8 + .8; o.et = 2; o.an = Math.atan2(1, dx);
     o.ch = .35 + p.d * .75; o.ar = 0;
-    o.po = 1.35 * 3 * ((a.H + 160) * (l * 1.6 + 1)) / (p.N * Math.PI * o.r * o.r * 2);
+    o.po = 1.35 * 3 * (a.L * (l * 1.6 + 1)) / (p.N * Math.PI * o.r * o.r * 2);
     if (l < 1) o.po = 0;
     else if (p.d > .80 && p.d < .97) { const w = (p.c + t * .45 + p.b) % 1; o.y -= w * (22 + l * 2.2); o.x = x + Math.sin(p.b * 40 + w * 4 + t) * l * (.5 + w * 1.1); o.r = Math.max(1.2, l * .62 * (1 - w * .85)); o.ch = 1.1 - w * .8; o.po = 1.5; }
     else if (p.d > .97) { o.x += (p.c - .5) * l * 3.4; o.r = Math.min(2.6, l * .4); o.po = 1.2; o.ch = .3; }
@@ -262,7 +268,7 @@ const formes = {
 
 // Le récit : à quelle hauteur de page la flamme change, et quelle forme elle prend
 function etapes({ W, H, mesures: M }) {
-  const m = W < 900, { accent: pe, fs, jeu, doute, phenix: phe, offrande: off, data, jeux, autres, parcours: par, temps: tps, contact: con, photo, colle, zone, vh } = M, libre = pe.y - M.phrase1.bas;
+  const m = W < 900, { accent: pe, fs, jeu, doute, phenix: phe, offrande: off, data, jeux, autres, parcours: par, temps: tps, contact: con, photo, colle, zone, vh } = M, libre = pe.y - (M.phrase1.bas < pe.y ? M.phrase1.bas : 66);
 
   // Graphique : les barres de la page servent de moule à la flamme
   const barres = M.barres.map(r => ({ ...r, y: r.y - colle.y }));
@@ -282,22 +288,27 @@ function etapes({ W, H, mesures: M }) {
   const suivre = (y, c) => { let k = 0; while (k < pts.length - 1 && y >= pts[k + 1][0]) k++; const a = pts[k], b = pts[k + 1]; if (!b || y < a[0]) return a[c]; return a[c] + (b[c] - a[c]) * doux((y - a[0]) / (b[0] - a[0])); };
   const vague = y => m ? 0 : Math.sin(y / 230) * W * .011 * doux((y - jeux.y) / 300) * (1 - doux((y - autres.y + H * .3) / 200));
   const chemin = y => suivre(y, 1) + vague(y);
+  // Chaque projet data ravive le feu
+  const force = m ? 3 : Math.min(13, xm * .17), foyer = y => M.foyers.reduce((a, f) => a + force * Math.exp(-(((y - f) / 60) ** 2)), 0);
 
   // Contour de la photo : deux coins vifs, deux coins ronds
   const cadre = []; { const L = photo.l, h = photo.h, r = 80, q = 14; const arc = (cx, cy, d) => { for (let i = 0; i <= q; i++) { const n = d + i / q * Math.PI / 2; cadre.push([cx + Math.cos(n) * r, cy + Math.sin(n) * r, Math.cos(n), Math.sin(n)]); } }; const trait = (x1, y1, x2, y2, nx, ny) => { const n = Math.round(Math.hypot(x2 - x1, y2 - y1) / 9); for (let i = 0; i <= n; i++) cadre.push([mel(x1, x2, i / n), mel(y1, y2, i / n), nx, ny]); }; trait(0, h - r, 0, 0, -1, 0); trait(0, 0, L - r, 0, 0, -1); arc(L - r, r, -Math.PI / 2); trait(L, r, L, h, 1, 0); trait(L, h, r, h, 0, 1); arc(r, h - r, Math.PI / 2); }
-  const xp = m ? W * .5 : W * .71, bas = M.dit.bas - phe.y + 14, sp = m ? Math.min(W * .38, Math.max(70, (H - bas) / 2.08)) : Math.min(H * .37, W * .25), yp = m ? bas + sp * .98 : H * .505;
+  const xp = m ? W * .5 : W * .71, bas = M.dit.bas - phe.y + 14, sp = m ? Math.min(W * .38, Math.max(70, (H - bas) / 2.08)) : Math.min(H * .35, W * .25), yp = m ? bas + sp * .98 : H * .54;
   const E = [
     { de: 0, a: H * .04, forme: 'flamme', vif: .8, lum: 0, args: s => ({ x: pe.x + pe.l * .60, y: pe.y - s + pe.h * .262, h: m ? Math.min(fs * .95, libre * .86) : fs * .60, l: fs * (m ? .135 : .10), etin: m ? .32 : 1, vit: .55, tors: 0, pen: .16, ch: 1, ech: fs * (m ? .07 : .055) }) },
-    { de: jeu.y - H * .1, a: jeu.bas - vh * .95, forme: 'flamme', vif: 1, lum: 0, mince: .75, args: () => m ? { x: W * .56, y: H * .97, h: H * .28, l: H * .062, etin: .55, vit: .36, tors: 0, pen: .04, ch: 1, ech: H * .032 } : { x: W * .75, y: H * .92, h: H * .74, l: H * .135, vit: .34, tors: 0, pen: .05, ch: 1, ech: H * .05 } },
+    { de: jeu.y - H * (m ? .52 : .24), a: jeu.bas - vh * .95, forme: 'flamme', vif: 1, lum: 0, mince: .75, args: () => m ? { x: W * .56, y: H * .97, h: H * .28, l: H * .062, etin: .55, vit: .36, tors: 0, pen: .04, ch: 1, ech: H * .032 } : { x: W * .75, y: H * .92, h: H * .74, l: H * .135, vit: .34, tors: 0, pen: .05, ch: 1, ech: H * .05 } },
     { de: doute.y + H * .05, a: doute.y + H * .16, forme: 'flamme', vif: .8, lum: 0, args: () => ({ x: xp, y: m ? H * .95 : H * .9, h: m ? H * .36 : H * .72, l: m ? 17 : H * .045, vit: .36, tors: 1, pen: .05, ch: .85, ech: m ? 7 : 13 }) },
-    { de: doute.bas - vh * .70, a: phe.y + H * .06, forme: 'flamme', vif: .7, lum: 0, args: () => ({ x: xp, y: yp + (m ? 20 : 40), h: m ? 34 : 54, l: m ? 9 : 14, vit: .4, tors: 0, pen: .05, ch: .7, ech: 6 }) },
-    { de: phe.y + vh * .52, a: phe.y + vh * .95, forme: 'phenix', vif: .5, lum: .0, eparp: .07, args: () => ({ x: xp, y: yp, s: sp, lx: 1, ouv: m ? .82 : 1, bat: m ? .10 : .15, ech: m ? 5 : 9 }) },
-    { de: phe.y + vh * 1.30, a: phe.y + vh * 1.31, forme: 'phenix', vif: .6, lum: .42, eparp: 0, args: () => ({ x: m ? xp : W * .6, y: m ? H * .47 : H * .51, cy: H * .52, s: m ? W * .46 : Math.min(H * .42, W * .34), lx: m ? 1 : 1.25, ouv: m ? 1 : .9, bat: .22, ech: m ? 8 : 13 }) },
-    { de: phe.y + vh * 1.62, a: phe.y + vh * 1.86, forme: 'phenix', vif: .6, lum: 1.12, eparp: 0, args: () => ({ x: W * .5, y: m ? H * .46 : H * .51, cy: H * .47, s: m ? W * .46 : Math.min(H * .43, W * .36), lx: m ? 1 : 1.5, ouv: m ? 1 : .84, bat: .28, ech: m ? 7 : 13 }) },
-    { de: off.y - vh * .10, a: off.bas - vh * .68, forme: 'donnees', vif: .12, lum: 1.12, eparp: .10, serre: .55, args: s => { const y = colleY(s), p = doux(((s - off.y) / vh + .12) / .34); return { g: { ...g, p, br: doux(((s - off.y) / vh - .87) / .10), y: g.y + y, sol: Math.min(g.y + g.larg * .64, haut + zone.h - 96) + y, barres: y ? barres.map(b => ({ ...b, y: b.y + y })) : barres }, cx: W / 2, cy: H * .4, ech: 5 }; } },
-    { de: data.y - H * .16, a: photo.y - H * 1.0, forme: 'ruban', vif: .7, lum: 1.12, eparp: 0, mince: m ? .7 : .4, cote: true, serre: .3, args: s => ({ H, vit: 1, chemin: y => chemin(y + s), larg: y => suivre(y + s, 2), cx: W / 2, cy: H * .4, ech: m ? 5 : 8 }) },
-    { de: Math.min(photo.y - H * .62, M.haut - H * 1.05), a: 1e9, forme: 'eclat', vif: .55, lum: 1.12, eparp: .02, mince: 1, args: s => m ? { cadre, px: photo.x, py: photo.y - s, saut: 17, x: xf, y: photo.bas - s - 4, h: photo.h * .72, l: W * .062, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 11, cx: W / 2, cy: H * .4 } : { cadre, px: photo.x, py: photo.y - s, saut: 34, x: xf, y: photo.bas - s - 6, h: photo.h * 1.2, l: W * .044, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 24, cx: W / 2, cy: H * .4 } },
+    { de: doute.bas - vh * (m ? .50 : .70), a: phe.y + H * .06, forme: 'flamme', vif: .7, lum: 0, args: () => ({ x: xp, y: yp + (m ? 20 : 40), h: m ? 46 : 58, l: m ? 12 : 15, vit: .4, tors: 0, pen: .05, ch: .7, ech: 6 }) },
+    { de: phe.y + vh * .36, a: phe.y + vh * .78, forme: 'phenix', vif: .5, lum: .0, eparp: .07, args: () => ({ x: xp, y: yp, s: sp, lx: 1, ouv: m ? .82 : 1, bat: m ? .10 : .15, ech: m ? 5 : 9 }) },
+    { de: phe.y + vh * .98, a: phe.y + vh * .99, forme: 'phenix', vif: .6, lum: .42, eparp: 0, args: () => ({ x: m ? xp : W * .6, y: m ? H * .47 : H * .545, cy: H * .52, s: m ? W * .46 : Math.min(H * .39, W * .34), lx: m ? 1 : 1.25, ouv: m ? 1 : .9, bat: .22, ech: m ? 8 : 13 }) },
+    { de: phe.y + vh * 1.24, a: phe.y + vh * 1.44, forme: 'phenix', vif: .6, lum: 1.12, eparp: 0, args: () => ({ x: W * .5, y: m ? H * .46 : H * .55, cy: H * .47, s: m ? W * .46 : Math.min(H * .40, W * .36), lx: m ? 1 : 1.5, ouv: m ? 1 : .84, bat: .28, ech: m ? 7 : 13 }) },
+    { de: off.y - vh * .10, a: off.bas - vh * .70, forme: 'donnees', vif: .12, lum: 1.12, eparp: .10, serre: .55, args: s => { const y = colleY(s), p = doux(((s - off.y) / vh + .12) / .34); return { g: { ...g, p, br: doux(((s - off.y) / vh - .58) / .08), y: g.y + y, sol: Math.min(g.y + g.larg * .64, haut + zone.h - 96) + y, barres: y ? barres.map(b => ({ ...b, y: b.y + y })) : barres }, cx: W / 2, cy: H * .4, ech: 5 }; } },
+    { de: data.y - H * .16, a: photo.y - H * 1.0, forme: 'ruban', vif: .7, lum: 1.12, eparp: 0, mince: m ? .7 : .4, cote: true, serre: .3, args: s => ({ H, vit: 1, chemin: y => chemin(y + s), larg: y => suivre(y + s, 2) + foyer(y + s), cx: W / 2, cy: H * .4, ech: m ? 5 : 8 }) },
+    { de: Math.min(photo.y - H * .62, M.haut - H * 1.05), a: 1e9, forme: 'eclat', vif: .55, lum: 1.12, chaud: 1, eparp: .02, mince: 1, args: s => m ? { cadre, diag: Math.hypot(photo.l, photo.h), px: photo.x, py: photo.y - s, saut: 17, x: xf, y: photo.bas - s - 4, h: photo.h * .9, l: W * .062, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 11, cx: photo.x + photo.l / 2, cy: photo.y + photo.h / 2 - s } : { cadre, diag: Math.hypot(photo.l, photo.h), px: photo.x, py: photo.y - s, saut: 36, x: xf, y: photo.bas - s - 6, h: photo.h * 1.42, l: W * .046, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 24, cx: photo.x + photo.l / 2, cy: photo.y + photo.h / 2 - s } },
   ];
+  // Table du ruban : des points à distance égale le long du chemin
+  const ruban = E.find(e => e.forme === 'ruban'), base = ruban.args;
+  ruban.args = s => { const n = 110, Y = [], S = [0]; let L = 0, ax = 0; for (let i = 0; i <= n; i++) { const y = -80 + i * (H + 160) / n, x = chemin(y + s); if (i) { L += Math.hypot(x - ax, (H + 160) / n); S.push(L); } Y.push(y); ax = x; } const tab = []; for (let j = 0, i = 1; j <= n; j++) { const v = L * j / n; while (i < n && S[i] < v) i++; tab.push(mel(Y[i - 1], Y[i], borne((v - S[i - 1]) / (S[i] - S[i - 1] || 1)))); } return { ...base(s), tab, L }; };
   return { etapes: E, nuit: autres.y - 20, moitie: [jeux.y + 10, autres.y + 400], bord: y => m ? W * 1.2 : chemin(y) };
 }
 
@@ -321,7 +332,7 @@ export async function creerFlamme(o0) {
   let pret = false;
   const finir = () => {
     for (const P of [P1, P2]) if (!gl.getProgramParameter(P, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(P), gl.getShaderInfoLog(P['s' + gl.FRAGMENT_SHADER])); return false; }
-    for (const [P, n] of [[P1, ['taille', 'echelle']], [P2, ['champ', 'grain', 'taille', 'centre', 't', 'lum', 'vif', 'ech', 'defil', 'nuit', 'moitie', 'ruban', 'contour']]]) for (const u of n) U[(P === P1 ? 'g_' : '') + u] = gl.getUniformLocation(P, u);
+    for (const [P, n] of [[P1, ['taille', 'echelle']], [P2, ['champ', 'grain', 'taille', 'centre', 't', 'lum', 'vif', 'ech', 'defil', 'nuit', 'moitie', 'ruban', 'contour', 'chaud']]]) for (const u of n) U[(P === P1 ? 'g_' : '') + u] = gl.getUniformLocation(P, u);
     return pret = true;
   };
 
@@ -415,7 +426,7 @@ export async function creerFlamme(o0) {
         const u = doux(w * 1.55 - p.e * .55), v = 1 - u, tb = Math.sin(Math.PI * u) * agit;
         // Chaque particule prend son propre chemin, en volute
         const an = p.b * TAU + u * 3.2, ra = tb * (S.eparp ?? .12) * H * (.35 + p.c);
-        const x0 = A.x, ux = S.cote ? doux(u * 2.2) : u, uy = S.cote ? doux((u - .38) / .62) : u, tenue = S.mince ? 1 - S.mince * borne(Math.abs(B.x - x0) / 60) * borne(3.2 * Math.sin(Math.PI * u)) : 1 - tb * (S.serre || 0);
+        const x0 = A.x, ux = S.cote ? doux(u * 2.2) : u, uy = S.cote ? doux((u - .38) / .62) : u, tenue = S.mince ? 1 - S.mince * borne(Math.abs(B.x - x0) / 60) * borne((S.mince < 1 ? 3.2 : 10) * Math.sin(Math.PI * u)) : 1 - tb * (S.serre || 0);
         A.x = A.x * (1 - ux) + B.x * ux + Math.cos(an) * ra; A.y = A.y * (1 - uy) + B.y * uy + Math.sin(an) * ra * .7 - tb * H * .05;
         A.r = (A.r * v + B.r * u) * tenue; A.et = A.et * v + B.et * u; A.ch = A.ch * v + B.ch * u; A.ar = A.ar * v + B.ar * u; A.po = (A.po * v + B.po * u) * (S.mince ? tenue : 1);
         let da = B.an - A.an; da -= Math.round(da / Math.PI) * Math.PI; A.an += da * u;
@@ -446,7 +457,7 @@ export async function creerFlamme(o0) {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texChamp); gl.generateMipmap(gl.TEXTURE_2D);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texGrain); gl.activeTexture(gl.TEXTURE0);
     gl.uniform1i(U.champ, 0); gl.uniform1i(U.grain, 1);
-    gl.uniform2f(U.taille, W, H); gl.uniform1f(U.t, t); gl.uniform1f(U.lum, mix('lum')); gl.uniform1f(U.vif, vif); gl.uniform1f(U.ech, ech);
+    gl.uniform2f(U.taille, W, H); gl.uniform1f(U.t, t); gl.uniform1f(U.lum, mix('lum')); gl.uniform1f(U.chaud, mix('chaud')); gl.uniform1f(U.vif, vif); gl.uniform1f(U.ech, ech);
     gl.uniform2f(U.centre, mel(va.cx ?? va.x ?? W / 2, vb.cx ?? vb.x ?? W / 2, wd), mel(va.cy ?? va.y ?? H / 2, vb.cy ?? vb.y ?? H / 2, wd));
     gl.uniform1f(U.defil, s); gl.uniform1f(U.nuit, commun.nuit || 0); gl.uniform1f(U.contour, contour);
     gl.uniform2f(U.moitie, ...(commun.moitie || [0, 0]));

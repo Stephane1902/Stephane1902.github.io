@@ -76,13 +76,15 @@ export function page(lang) {
 <p class="honnete">${x(q.honnete)}${q.honnete.lien ? ` <a href="${q.honnete.lien}">${x(q.honnete.lien_nom)}</a>` : ''}</p>
 ${q.resultats ? `<ul class="resultats">${q.resultats.map(r => `<li><b>${x(r.v)}</b>${x(r.n)}</li>`).join('')}</ul>` : ''}${pd.demo.projet === q.id ? demo() : ''}${q.reponse ? reponse(q.reponse) : ''}${flux(q)}
 <dl class="recit">${q.recit.map(r => `<div><dt>${x(r.t)}</dt><dd>${x(r.x)}</dd></div>`).join('')}</dl>
-${q.sorties ? `<div class="sorties"><h4>${x(q.sorties.titre)}</h4><ul>${q.sorties.liste.map(l => `<li><b>${x(l.question)}</b><code>${ech(l.table)}</code><span>${l.colonnes.map(c => `<code>${ech(c)}</code>`).join(' ')}</span></li>`).join('')}</ul></div>` : ''}
-${q.preuves ? `<div class="preuve"><h4>${x(q.preuves.titre)}</h4><p>${x(q.preuves.aide)}</p><dl>${q.preuves.liste.map(l => `<div><dt><code>${ech(l.code)}</code></dt><dd>${x(l)}</dd></div>`).join('')}</dl><a href="${q.preuves.lien}">${x(q.preuves.lien_nom)}</a></div>` : ''}
+${q.sorties ? `<details class="sorties" open><summary><h4>${x(q.sorties.titre)}</h4></summary><ul>${q.sorties.liste.map(l => `<li><b>${x(l.question)}</b><code>${ech(l.table)}</code><span>${l.colonnes.map(c => `<code>${ech(c)}</code>`).join(' ')}</span></li>`).join('')}</ul></details>` : ''}
+${q.preuves ? `<details class="preuve" open><summary><h4>${x(q.preuves.titre)}</h4></summary><p>${x(q.preuves.aide)}</p><dl>${q.preuves.liste.map(l => `<div><dt><code>${ech(l.code)}</code></dt><dd>${x(l)}</dd></div>`).join('')}</dl><a href="${q.preuves.lien}">${x(q.preuves.lien_nom)}</a></details>` : ''}
 <div class="fin-pd"><p><b>${i('outils')}</b> : ${q.outils.map(ech).join(', ')}</p><a class="bt plein" href="${q.lien}">${i('code')}</a></div></article>`;
 
   // Projets de jeu : le texte d'origine garde son ordre exact
   const fiche = q => `<p class="intit" data-o>${ech(T(q.intitule))}</p><p data-o>${ech(T(q.fiche))}</p>`;
-  const bloc = b => `<p${{ titre: ' class="t"', role: ' class="r"', texte: '' }[b.type]} data-o${lang === 'en' && b.original ? ` lang="${b.original}"` : ''}>${b.lien ? `<a href="${ech(b.lien)}">${ech(T(b))}</a>` : ech(T(b))}</p>${lang === 'en' && b.traduction_en ? `<p class="traduit">${i('traduction')}: ${ech(b.traduction_en)}</p>` : ''}`;
+  // Espaces doublés d'origine : resserrés à l'affichage, les mots ne changent pas
+  const serre = s => s.replace(/(?:[ \u00a0]\u200b*){2,}/g, ' ');
+  const bloc = b => `<p${{ titre: ' class="t"', role: ' class="r"', texte: '' }[b.type]} data-o${lang === 'en' && b.original ? ` lang="${b.original}"` : ''}>${b.lien ? `<a href="${ech(b.lien)}">${ech(serre(T(b)))}</a>` : ech(serre(T(b)))}</p>${lang === 'en' && b.traduction_en ? `<p class="traduit">${i('traduction')}: ${ech(b.traduction_en)}</p>` : ''}`;
   const texte = (q, coupe) => { const b = q.blocs.map(bloc); return `<div class="texte">${coupe && b.length > coupe + 2 ? b.slice(0, coupe).join('') + `<details><summary>${i('lire_tout')}</summary><div class="suite">${b.slice(coupe).join('')}</div></details>` : b.join('')}</div>`; };
   const garde = q => q.garde ? `<aside class="garde"><b>${i('garde')}</b>${x(q.garde)}</aside>` : '';
   const voir = q => q.liens.length ? `<p class="voir">${q.liens.map(l => `<a class="bt vide" href="${ech(l.url)}">${i('jouer')} ${ech(l.nom)}</a>`).join(' ')}</p>` : '';
@@ -96,7 +98,7 @@ ${q.preuves ? `<div class="preuve"><h4>${x(q.preuves.titre)}</h4><p>${x(q.preuve
   const lieu = l => { if (!K.lieux[l]) throw new Error('Lieu inconnu : ' + l); return K.ancres[l] ? `<a href="#${K.ancres[l]}">${x(K.lieux[l])}</a>` : x(K.lieux[l]); };
   // Dans les groupes data, ce qui se lit dans mon code public passe devant
   const publique = c => c.ou.some(l => l === 'youtube' || l === 'pme');
-  const rangs = g => g.ouvert ? [['dans_code', g.liste.filter(publique)], ['ailleurs', g.liste.filter(c => !publique(c))]].filter(r => r[1].length) : [['', g.liste]];
+  const rangs = g => g.ouvert ? [[['youtube', 'pme'].filter(l => g.liste.some(c => c.ou.includes(l))).reduce((a, l) => a ? 'dans_code' : 'dans_' + l, ''), g.liste.filter(publique)], ['ailleurs', g.liste.filter(c => !publique(c))]].filter(r => r[1].length) : [['', g.liste]];
   const groupe = g => `<details class="groupe" id="c-${g.id}"${g.ouvert ? ' open' : ''}><summary>${x(g.nom)}</summary><div class="dedans">${rangs(g).map(([t, l]) => `${t ? `<p class="rang">${i(t)}</p>` : ''}<div class="puces">${l.map(c => `<button type="button" aria-pressed="false">${x(c.nom)}</button><template>${c.explication ? x(c.explication) + ' ' : ''}${i('utilise')} ${c.ou.map(lieu).join(', ')}</template>`).join('')}</div>`).join('')}<p class="ou" aria-live="polite"></p></div></details>`;
 
   const chemin = l => l === 'fr' ? '/' : '/en/';
@@ -158,7 +160,7 @@ ${pd.autres.map(q => `<article class="autre" id="${q.id}"><div><p class="rang">$
 
 <section class="contact bloc" id="contact">${phrase('eclat')}<h2>${x(re.eclat.titre)}</h2>
 <div class="deux"><div>${paras('eclat')}<p class="recherche">${x(p.recherche)}</p><p class="aussi">${x(p.domaines)}. ${x(p.lieu)}. ${x(p.aussi)}.</p><p class="dispo">${x(p.disponibilite)}</p>
-<div class="moyens"><a href="mailto:${p.contact.mail}"><span>${i('mail')}</span><b>${p.contact.mail}</b></a><a href="tel:${p.contact.telephone_lien}"><span>${i('telephone')}</span><b>${p.contact.telephone}</b></a><a href="${p.contact.linkedin}"><span>LinkedIn</span><b>in/mstephane</b></a><a href="${p.contact.github}"><span>GitHub</span><b>Stephane1902</b></a><a href="${base}${p.cv.fichier}" download><span>${i('cv_court')}</span><b>${i('cv')}</b></a></div></div>
+<div class="moyens"><a href="mailto:${p.contact.mail}"><span>${i('mail')}</span><b>${p.contact.mail}</b></a><a href="tel:${p.contact.telephone_lien}"><span>${i('telephone')}</span><b>${x(p.contact.telephone)}</b></a><a href="${p.contact.linkedin}"><span>LinkedIn</span><b>in/mstephane</b></a><a href="${p.contact.github}"><span>GitHub</span><b>Stephane1902</b></a><a href="${base}${p.cv.fichier}" download><span>${i('cv_court')}</span><b>${i('cv')} <small>${i('cv_note')}</small></b></a></div></div>
 <div class="portrait">${image(p.photo.fichier, p.photo.alt, 'loading="lazy" sizes="24rem"').replaceAll('-560', '-360').replaceAll('-1120', '-720').replace('560w', '360w').replace('1120w', '720w')}</div></div>
 <div class="vie"><div><h3>${i('langues')}</h3><ul>${p.langues.liste.map(([a, b]) => `<li>${x(a)}, ${typeof b === 'string' ? b : x(b)}</li>`).join('')}</ul></div><div><h3>${i('loisirs')}</h3><ul>${p.loisirs.liste.map(l => `<li>${x(l)}</li>`).join('')}</ul></div></div></section>
 </main>

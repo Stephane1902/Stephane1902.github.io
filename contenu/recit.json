@@ -39,11 +39,11 @@
       },
       "texte": [
         {
-          "fr": "Après mon diplôme, j'ai cherché ma place dans le jeu vidéo pendant un an, tout en travaillant en freelance. Je me suis acharné, mais je n'ai pas eu l'occasion de faire mes preuves.",
-          "en": "After my degree, I looked for my place in video games for one year, while working as a freelancer. I tried very hard, but I did not get the chance to prove myself."
+          "fr": "Après mon diplôme, j'ai cherché ma place dans le jeu vidéo pendant un an, tout en travaillant en freelance. Sans succès, malgré mon acharnement. Alors je me suis demandé où mes cinq années d'études pouvaient encore servir.",
+          "en": "After my degree, I looked for my place in video games for one year, while working as a freelancer. Without success, even though I tried very hard. So I asked myself where else my five years of studies could be useful."
         }
       ],
-      "source": "linkedin.txt, sélection"
+      "source": "linkedin.txt, sélection et publication « Recherche 2 ans d'alternance »"
     },
     "phenix": {
       "phrase": {
@@ -56,8 +56,8 @@
       },
       "texte": [
         {
-          "fr": "Les chiffres me suivent depuis longtemps : bac S spécialité maths, cours particuliers, comptabilité. Et la data est au centre de l'équipe, comme le Game Design. J'ai donc appris SQL, Python et dbt seul, j'ai construit deux pipelines, puis Simplon m'a admis.",
-          "en": "Numbers have been with me for a long time: science diploma with a maths major, maths tutoring, accounting. And data is at the centre of the team, like Game Design. So I learned SQL, Python and dbt on my own, I built two pipelines, then Simplon accepted me."
+          "fr": "Cette question m'a mené à la data : comme le Game Design, elle est au centre de l'équipe. Et les chiffres me suivent depuis longtemps : bac S spécialité maths, cours particuliers, comptabilité. J'ai appris SQL, Python et dbt seul, puis monté deux pipelines : l'un avec un tutoriel, l'autre pour le test d'entrée de Simplon. Admis.",
+          "en": "This question led me to data: like Game Design, it is at the centre of the team. And numbers have been with me for a long time: science diploma with a maths major, maths tutoring, accounting. I learned SQL, Python and dbt on my own, then built two pipelines: one with a tutorial, the other for the Simplon entry test. Accepted."
         }
       ],
       "source": "linkedin.txt, sélection et publication « Admis à la formation » ; PROMPT.md, contenu validé ; CLAUDE.md, « Ma conviction »",
@@ -73,8 +73,8 @@
               "en": "Test before you ship"
             },
             "apres": {
-              "fr": "Contrôler les données avant de les livrer",
-              "en": "Check the data before I deliver it"
+              "fr": "Bloquer les données suspectes",
+              "en": "Stop suspicious data"
             }
           },
           {
@@ -83,8 +83,8 @@
               "en": "Document a system"
             },
             "apres": {
-              "fr": "Relier des tables, expliquer mes choix",
-              "en": "Link tables, explain my choices"
+              "fr": "Un README, étape par étape",
+              "en": "A README, step by step"
             }
           },
           {
@@ -112,8 +112,8 @@
       },
       "texte": [
         {
-          "fr": "Les règles de mon pipeline YouTube, sur des données publiques. Au Royaume-Uni, la musique prend 74,4 % des vues en tendance.",
-          "en": "The rules of my YouTube pipeline, on public data. In the United Kingdom, music takes 74.4% of trending views."
+          "fr": "Qu'est-ce qui attire les vues sur YouTube ? Avec les règles de mon pipeline, sur des données publiques : la musique, 74,4 % des vues en tendance au Royaume-Uni.",
+          "en": "What gets the views on YouTube? With the rules of my pipeline, on public data: music, 74.4% of trending views in the United Kingdom."
         }
       ],
       "source": "linkedin.txt, sélection ; https://github.com/Stephane1902/youtube-trending-data-pipeline-aws, README ; outils/youtube-gold.mjs",
@@ -151,8 +151,8 @@
       },
       "texte": [
         {
-          "fr": "Merci d'avoir lu jusqu'ici. Je cherche une équipe bienveillante, qui aime partager son métier. J'ai passé six mois à chercher des bugs dans un jeu de cartes : je pose des questions, je vérifie, et j'écris ce que j'ai compris.",
-          "en": "Thank you for reading this far. I am looking for a kind team that likes to share its craft. I spent six months looking for bugs in a card game: I ask questions, I check, and I write down what I understood."
+          "fr": "Merci d'avoir lu jusqu'ici. Pour moi, des données claires valent une intention de design claire : toute l'équipe avance mieux. Je cherche une équipe bienveillante, qui aime partager son métier. Je pose des questions, je vérifie, et j'écris ce que j'ai compris.",
+          "en": "Thank you for reading this far. For me, clear data is worth a clear design intention: the whole team moves forward better. I am looking for a kind team that likes to share its craft. I ask questions, I check, and I write down what I understood."
         }
       ],
       "source": "linkedin.txt, infos et expérience QA Tester chez PopScreen Games"

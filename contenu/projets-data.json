@@ -44,10 +44,10 @@
             }
           },
           {
-            "passe": "Lambda",
+            "passe": "Lambda, Glue",
             "detail": {
-              "fr": "contrôle qualité",
-              "en": "quality check"
+              "fr": "contrôle, puis calcul",
+              "en": "check, then compute"
             }
           },
           {
@@ -84,8 +84,8 @@
         ]
       },
       "resume": {
-        "fr": "Quelles vidéos, quelles chaînes, quelles catégories plaisent dans 10 pays ? Un pipeline récupère les 50 vidéos les plus populaires, les nettoie, les contrôle, puis prépare la réponse.",
-        "en": "Which videos, channels and categories do people like in 10 countries? A pipeline collects the 50 most popular videos, cleans them, checks them, then prepares the answer."
+        "fr": "Quelles vidéos, quelles chaînes, quelles catégories plaisent dans 10 pays ? Un pipeline récupère les 50 vidéos les plus populaires de chaque pays, les nettoie, les contrôle, puis prépare la réponse.",
+        "en": "Which videos, channels and categories do people like in 10 countries? A pipeline collects the 50 most popular videos of each country, cleans them, checks them, then prepares the answer."
       },
       "honnete": {
         "fr": "Réalisé en suivant le tutoriel de **Darshil Parmar**, pour apprendre. L'architecture et le code de départ sont les siens. De mon côté : tout reconstruire sur AWS, dans la région de Paris, comprendre chaque service, et commenter chaque script en français.",
@@ -134,8 +134,8 @@
             "en": "What I learned"
           },
           "x": {
-            "fr": "Chez PopScreen Games, je contrôlais le jeu avant sa livraison. Ici, une fonction contrôle les données : trop peu de lignes ou trop de vide, et le pipeline s'arrête.",
-            "en": "At PopScreen Games, I checked the game before delivery. Here, a function checks the data: too few rows or too many empty values, and the pipeline stops."
+            "fr": "Une donnée se contrôle avant d'être livrée : trop peu de lignes ou trop de vide, et le pipeline s'arrête. Et j'ai enfin vu mes bases de Python et de SQL servir dans un enchaînement complet.",
+            "en": "Data must be checked before it is delivered: too few rows or too many gaps, and the pipeline stops. And I finally saw my Python and SQL basics at work in a complete chain."
           }
         }
       ],
@@ -243,13 +243,13 @@
       },
       "reponse": {
         "titre": {
-          "fr": "Ses règles, sur des données publiques",
-          "en": "Its rules, on public data"
+          "fr": "Ce que répondent des données publiques",
+          "en": "What public data answers"
         },
-        "valeur": 74.4,
+        "valeur": 40.5,
         "phrase": {
-          "fr": "des vues en tendance vont à la musique au Royaume-Uni. En Inde, le divertissement passe devant.",
-          "en": "of trending views go to music in the United Kingdom. In India, entertainment comes first."
+          "fr": "des vues en tendance vont au divertissement en Inde. Il gagne aussi au Canada, de peu. Au Royaume-Uni et aux États-Unis, la musique passe devant.",
+          "en": "of trending views go to entertainment in India. It also wins in Canada, by a little. In the United Kingdom and the United States, music comes first."
         },
         "chiffres": [
           {
@@ -341,8 +341,8 @@
           "en": "And a video that trends for ten days counts ten times: the job adds up the views of each day."
         },
         "methode": {
-          "fr": "**D'où vient ce chiffre ?** Il est calculé pour cette page, hors d'AWS, avec les règles des deux jobs Glue. Données : « Trending YouTube Video Statistics » (Kaggle, CC0), du 14 novembre 2017 au 14 juin 2018. Le job Silver garde 4 des 10 pays.",
-          "en": "**Where does this number come from?** It is computed for this page, outside AWS, with the rules of the two Glue jobs. Data: \"Trending YouTube Video Statistics\" (Kaggle, CC0), from 14 November 2017 to 14 June 2018. The Silver job keeps 4 of the 10 countries."
+          "fr": "**D'où viennent ces chiffres ?** Ils sont calculés pour cette page, hors d'AWS, avec les règles des deux jobs Glue. Données : « Trending YouTube Video Statistics » (Kaggle, CC0), du 14 novembre 2017 au 14 juin 2018. Le filtre du job Silver, repris du tutoriel, garde 4 des 10 pays.",
+          "en": "**Where do these figures come from?** They were computed for this page, outside AWS, with the rules of the two Glue jobs. Data: “Trending YouTube Video Statistics” (Kaggle, CC0), from 14 November 2017 to 14 June 2018. The filter of the Silver job, taken from the tutorial, keeps 4 of the 10 countries."
         },
         "lien": "https://github.com/Stephane1902/Stephane1902.github.io/blob/main/outils/youtube-gold.mjs",
         "lien_nom": {
@@ -511,8 +511,8 @@
       "en": "Follow the data, step by step"
     },
     "intro": {
-      "fr": "Les lignes de l'exercice, telles qu'elles sont dans la base. Cliquez sur une étape.",
-      "en": "The rows of the exercise, as they are in the database. Click on a step."
+      "fr": "Les lignes de l'exercice, telles qu'elles sont dans la base. Choisissez une étape.",
+      "en": "The rows of the exercise, as they are in the database. Pick a step."
     },
     "etapes": [
       {
