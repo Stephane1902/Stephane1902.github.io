@@ -44,10 +44,10 @@
             }
           },
           {
-            "passe": "Lambda, Glue",
+            "passe": "Lambda",
             "detail": {
-              "fr": "contrôle, puis calcul",
-              "en": "check, then compute"
+              "fr": "contrôle qualité",
+              "en": "quality check"
             }
           },
           {
@@ -84,8 +84,8 @@
         ]
       },
       "resume": {
-        "fr": "Quelles vidéos, quelles chaînes, quelles catégories plaisent dans 10 pays ? Un pipeline récupère les 50 vidéos les plus populaires de chaque pays, les nettoie, les contrôle, puis prépare la réponse.",
-        "en": "Which videos, channels and categories do people like in 10 countries? A pipeline collects the 50 most popular videos of each country, cleans them, checks them, then prepares the answer."
+        "fr": "Quelles vidéos, quelles chaînes, quelles catégories plaisent dans 10 pays ? Un pipeline récupère les 50 vidéos les plus populaires, les nettoie, les contrôle, puis prépare la réponse.",
+        "en": "Which videos, channels and categories do people like in 10 countries? A pipeline collects the 50 most popular videos, cleans them, checks them, then prepares the answer."
       },
       "honnete": {
         "fr": "Réalisé en suivant le tutoriel de **Darshil Parmar**, pour apprendre. L'architecture et le code de départ sont les siens. De mon côté : tout reconstruire sur AWS, dans la région de Paris, comprendre chaque service, et commenter chaque script en français.",
@@ -243,8 +243,8 @@
       },
       "reponse": {
         "titre": {
-          "fr": "Ce que répondent des données publiques",
-          "en": "What public data answers"
+          "fr": "Ses règles, sur des données publiques",
+          "en": "Its rules, on public data"
         },
         "valeur": 74.4,
         "phrase": {
@@ -511,8 +511,8 @@
       "en": "Follow the data, step by step"
     },
     "intro": {
-      "fr": "Les lignes de l'exercice, telles qu'elles sont dans la base. Choisissez une étape.",
-      "en": "The rows of the exercise, as they are in the database. Pick a step."
+      "fr": "Les lignes de l'exercice, telles qu'elles sont dans la base. Cliquez sur une étape.",
+      "en": "The rows of the exercise, as they are in the database. Click on a step."
     },
     "etapes": [
       {

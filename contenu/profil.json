@@ -118,13 +118,13 @@
     "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt, bénévolat"
   },
   "situation": {
-    "fr": "En alternance chez ChapsVision (QA) depuis octobre 2026. Date d'arrivée à fixer ensemble",
-    "en": "In work-study at ChapsVision (QA) since October 2026. Start date to agree on together",
-    "source": "PROMPT.md, contenu validé et linkedin.txt, publication de rentrée"
+    "fr": "Formation en alternance de 18 mois, depuis octobre 2026, chez ChapsVision (QA). Date d'arrivée à fixer ensemble",
+    "en": "18-month work-study training, since October 2026, at ChapsVision (QA). Start date to agree on together",
+    "source": "linkedin.txt, publications « Admis à la formation » et de rentrée"
   },
   "disponibilite": {
-    "fr": "Ma formation Simplon se fait en alternance, 18 mois depuis octobre 2026, chez ChapsVision (QA). Pour la date d'arrivée et le rythme, appelez-moi ou écrivez-moi : on les fixe ensemble.",
-    "en": "My Simplon training is work-study, 18 months since October 2026, at ChapsVision (QA). For the start date and the schedule, call me or write to me: we will agree on them together.",
-    "source": "linkedin.txt, publications « Admis à la formation » et de rentrée"
+    "fr": "Formation en alternance de 18 mois, commencée en octobre 2026. Pour la date d'arrivée et le rythme, appelez-moi ou écrivez-moi : on les fixe ensemble.",
+    "en": "18-month work-study training, started in October 2026. For the start date and the schedule, call me or write to me: we will agree on them together.",
+    "source": "linkedin.txt, publication « Admis à la formation »"
   }
 }
