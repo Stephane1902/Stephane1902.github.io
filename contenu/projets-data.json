@@ -44,10 +44,10 @@
             }
           },
           {
-            "passe": "Lambda",
+            "passe": "Lambda, Glue",
             "detail": {
-              "fr": "contrôle qualité",
-              "en": "quality check"
+              "fr": "contrôle, puis calcul",
+              "en": "check, then compute"
             }
           },
           {
@@ -243,8 +243,8 @@
       },
       "reponse": {
         "titre": {
-          "fr": "Ses règles, sur des données publiques",
-          "en": "Its rules, on public data"
+          "fr": "Ce que répondent des données publiques",
+          "en": "What public data answers"
         },
         "valeur": 74.4,
         "phrase": {
@@ -511,8 +511,8 @@
       "en": "Follow the data, step by step"
     },
     "intro": {
-      "fr": "Les lignes de l'exercice, telles qu'elles sont dans la base. Cliquez sur une étape.",
-      "en": "The rows of the exercise, as they are in the database. Click on a step."
+      "fr": "Les lignes de l'exercice, telles qu'elles sont dans la base. Choisissez une étape.",
+      "en": "The rows of the exercise, as they are in the database. Pick a step."
     },
     "etapes": [
       {

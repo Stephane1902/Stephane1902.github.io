@@ -215,7 +215,7 @@ dialog .corps{padding:1.6rem}dialog .corps>img{width:100%;max-height:26rem;objec
 .contact .recherche{font:500 clamp(1.5rem,2.5vw,2.2rem)/1.3 var(--titre);margin-top:1.4rem;max-width:22em}.contact .recherche b{font-weight:800;color:var(--or)}
 .contact .aussi{margin-top:.8rem}.dispo{margin-top:.7rem;font-weight:700}
 .moyens{margin-top:2.2rem;display:grid;gap:.15rem}.moyens a{display:grid;grid-template-columns:7.2rem 1fr;align-items:baseline;padding:.62rem 0;text-decoration:none;border-top:1px solid rgb(248 238 230/.28)}
-.moyens b{font:800 clamp(1.25rem,2.1vw,1.75rem)/1.2 var(--titre);overflow-wrap:anywhere}.moyens a:hover b{color:var(--or);text-decoration:underline}
+.moyens b{font:800 clamp(1.25rem,2.1vw,1.75rem)/1.2 var(--titre);overflow-wrap:anywhere}.moyens small{display:inline-block;font:400 1rem/1.3 var(--texte);margin-left:.5rem;opacity:.85}.moyens a:hover b{color:var(--or);text-decoration:underline}
 .portrait{position:relative;justify-self:end;width:min(100%,24rem)}.portrait img{width:100%;border-radius:2px 5rem 2px 5rem}
 .vie{display:grid;grid-template-columns:5fr 7fr;gap:3rem;margin-top:6rem}.vie h3{font-size:1.65rem;margin-bottom:.8rem}.vie li{padding:.25rem 0}
 footer{padding:1.6rem var(--marge) 2rem;display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;font-size:1rem}
@@ -230,12 +230,12 @@ footer{padding:1.6rem var(--marge) 2rem;display:flex;flex-wrap:wrap;gap:.6rem 2r
 :root{--marge:1.6rem}
 body{font-size:1.0625rem}
 .ouverture{display:flex;flex-direction:column;padding-top:calc(var(--barre) + 1.4rem);padding-bottom:1.4rem}
-.incipit{display:contents;text-align:left}.incipit .phrase{max-width:17em;margin:0;font-size:1.2rem}.incipit p:last-child{order:9;margin:1.1rem 0 0;max-width:none;font-size:.95rem}
-h1{font-size:min(23.4vw,9.4rem);margin-top:max(6.2rem,13vh)}h1 .fam{padding-bottom:.2em}
+.incipit{display:contents;text-align:left}.incipit .phrase{order:8;max-width:17em;margin:1.6rem 0 0;font-size:1.2rem}.incipit p:last-child{order:9;margin:.5rem 0 0;max-width:none;font-size:.95rem}
+h1{font-size:min(23.4vw,9.4rem);margin-top:max(5.6rem,12vh)}h1 .fam{padding-bottom:.2em}
 .role{align-self:stretch;margin:0}.metier{font-size:min(12.2vw,5rem)}.second{font-size:1.3rem}.recherche{font-size:1.2rem;margin-top:.8rem}
 .actions{gap:.7rem;margin-top:1rem}.actions .bt{flex:1 1 auto;text-align:center;padding:.8rem .9rem}.actions .long{display:none}.actions .vide::first-letter{text-transform:uppercase}
 .preuves{margin-top:1.1rem;padding-top:.9rem;gap:1.2rem;display:grid;grid-template-columns:1fr 1fr}.preuves b{font-size:1.15rem}.preuves span{font-size:.95rem;margin-top:.2rem}
-.s-doute{height:calc(var(--vh)*1.1)}.reponse{grid-template-columns:minmax(0,1fr);margin-top:2rem}.reponse td{padding-right:.8rem}
+.s-doute{height:var(--vh)}.reponse{grid-template-columns:minmax(0,1fr);margin-top:2rem}.reponse td{padding-right:.8rem}
 .s-jeu .colle,.s-doute .colle,.s-phenix .colle{align-items:start}
 .dit{gap:.75rem}.dit h2{font-size:2.2rem}.s-phenix .dit,.s-jeu .dit{font-size:1rem;line-height:1.5}.s-phenix .colle{padding-top:calc(var(--barre) + 1rem)}.s-phenix .dit>p:not(.phrase){line-height:1.45}.ponts h3{font-size:1.15rem}.ponts ul{margin-top:.35rem}.ponts li{grid-template-columns:8.6rem .9rem 1fr;gap:.5rem;padding:.38rem 0;font-size:.95rem;line-height:1.3}
 .s-offrande .colle{gap:1.4rem}.s-offrande .dit{grid-template-columns:1fr;gap:.7rem}

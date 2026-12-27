@@ -233,13 +233,15 @@ const formes = {
     o.ch = mel(.12 + p.c * .4, .9, fin); o.ar = ordre * (1 - doux((v - .66) / .12)); o.po = 1.25 * Math.min(1, v * 18) * (m ? 1 - doux((v - .70) / .08) : 1 - doux((v - .93) / .06));
     // Donnée suspecte : bloquée avant la couche Gold
     if (p.d > .93 && v > .62) { const w = (v - .62) / .38; x = m ? g.x + tr * g.larg + w * g.larg * .1 : g.x + .775 * g.long; y = m ? g.y + .775 * g.long : mel(y, g.sol, w); o.ar = 0; o.ch = 0; o.po *= 1 - w; o.r *= 1 - w * .5; }
+    // Barres finies : plus rien ne passe derrière elles
+    if (!m && x > B[0].x + 8) o.po *= 1 - doux((g.p - .8) / .2);
     o.x = x; o.y = y;
   },
-  // Éclat : une flamme calme, et un cadre de feu autour de la photo
+  // Éclat : une seule flamme, qui enlace la photo et s'affine en s'éloignant
   eclat(p, t, a, o) {
     if (p.a < .52) { formes.flamme(p, t, a, o); o.po *= 1.9; return; }
     const u = ((p.a - .52) / .48 + t * .012) % 1, C = a.cadre, k = u * (C.length - 1), i = k | 0, f = k - i, A = C[i], B = C[i + 1] || C[0];
-    const w = (p.b + t * (.22 + p.c * .2)) % 1, e = a.saut;
+    const w = (p.b + t * (.22 + p.c * .2)) % 1, loin = Math.hypot(a.px + A[0] - a.x, a.py + A[1] - a.y) / a.diag, e = a.saut * mel(1.15, .3, doux(loin));
     o.x = a.px + mel(A[0], B[0], f) + mel(A[2], B[2], f) * (e * .12 + w * e * .55) + Math.sin(t * 1.3 + p.d * 30) * w * e * .15; o.y = a.py + mel(A[1], B[1], f) + mel(A[3], B[3], f) * (e * .12 + w * e * .45) - w * w * e * .9;
     o.r = e * mel(.42, .09, w); o.et = 1.5; o.an = Math.PI / 2; o.ch = 1.15 - w * 1.05; o.ar = 0; o.po = 1.15 * (1 - w * .35);
   },
@@ -262,7 +264,7 @@ const formes = {
 
 // Le récit : à quelle hauteur de page la flamme change, et quelle forme elle prend
 function etapes({ W, H, mesures: M }) {
-  const m = W < 900, { accent: pe, fs, jeu, doute, phenix: phe, offrande: off, data, jeux, autres, parcours: par, temps: tps, contact: con, photo, colle, zone, vh } = M, libre = pe.y - M.phrase1.bas;
+  const m = W < 900, { accent: pe, fs, jeu, doute, phenix: phe, offrande: off, data, jeux, autres, parcours: par, temps: tps, contact: con, photo, colle, zone, vh } = M, libre = pe.y - (M.phrase1.bas < pe.y ? M.phrase1.bas : 66);
 
   // Graphique : les barres de la page servent de moule à la flamme
   const barres = M.barres.map(r => ({ ...r, y: r.y - colle.y }));
@@ -282,21 +284,23 @@ function etapes({ W, H, mesures: M }) {
   const suivre = (y, c) => { let k = 0; while (k < pts.length - 1 && y >= pts[k + 1][0]) k++; const a = pts[k], b = pts[k + 1]; if (!b || y < a[0]) return a[c]; return a[c] + (b[c] - a[c]) * doux((y - a[0]) / (b[0] - a[0])); };
   const vague = y => m ? 0 : Math.sin(y / 230) * W * .011 * doux((y - jeux.y) / 300) * (1 - doux((y - autres.y + H * .3) / 200));
   const chemin = y => suivre(y, 1) + vague(y);
+  // Chaque projet data ravive le feu
+  const force = m ? 3 : Math.min(13, xm * .17), foyer = y => M.foyers.reduce((a, f) => a + force * Math.exp(-(((y - f) / 60) ** 2)), 0);
 
   // Contour de la photo : deux coins vifs, deux coins ronds
   const cadre = []; { const L = photo.l, h = photo.h, r = 80, q = 14; const arc = (cx, cy, d) => { for (let i = 0; i <= q; i++) { const n = d + i / q * Math.PI / 2; cadre.push([cx + Math.cos(n) * r, cy + Math.sin(n) * r, Math.cos(n), Math.sin(n)]); } }; const trait = (x1, y1, x2, y2, nx, ny) => { const n = Math.round(Math.hypot(x2 - x1, y2 - y1) / 9); for (let i = 0; i <= n; i++) cadre.push([mel(x1, x2, i / n), mel(y1, y2, i / n), nx, ny]); }; trait(0, h - r, 0, 0, -1, 0); trait(0, 0, L - r, 0, 0, -1); arc(L - r, r, -Math.PI / 2); trait(L, r, L, h, 1, 0); trait(L, h, r, h, 0, 1); arc(r, h - r, Math.PI / 2); }
   const xp = m ? W * .5 : W * .71, bas = M.dit.bas - phe.y + 14, sp = m ? Math.min(W * .38, Math.max(70, (H - bas) / 2.08)) : Math.min(H * .37, W * .25), yp = m ? bas + sp * .98 : H * .505;
   const E = [
     { de: 0, a: H * .04, forme: 'flamme', vif: .8, lum: 0, args: s => ({ x: pe.x + pe.l * .60, y: pe.y - s + pe.h * .262, h: m ? Math.min(fs * .95, libre * .86) : fs * .60, l: fs * (m ? .135 : .10), etin: m ? .32 : 1, vit: .55, tors: 0, pen: .16, ch: 1, ech: fs * (m ? .07 : .055) }) },
-    { de: jeu.y - H * .1, a: jeu.bas - vh * .95, forme: 'flamme', vif: 1, lum: 0, mince: .75, args: () => m ? { x: W * .56, y: H * .97, h: H * .28, l: H * .062, etin: .55, vit: .36, tors: 0, pen: .04, ch: 1, ech: H * .032 } : { x: W * .75, y: H * .92, h: H * .74, l: H * .135, vit: .34, tors: 0, pen: .05, ch: 1, ech: H * .05 } },
+    { de: jeu.y - H * (m ? .52 : .1), a: jeu.bas - vh * .95, forme: 'flamme', vif: 1, lum: 0, mince: .75, args: () => m ? { x: W * .56, y: H * .97, h: H * .28, l: H * .062, etin: .55, vit: .36, tors: 0, pen: .04, ch: 1, ech: H * .032 } : { x: W * .75, y: H * .92, h: H * .74, l: H * .135, vit: .34, tors: 0, pen: .05, ch: 1, ech: H * .05 } },
     { de: doute.y + H * .05, a: doute.y + H * .16, forme: 'flamme', vif: .8, lum: 0, args: () => ({ x: xp, y: m ? H * .95 : H * .9, h: m ? H * .36 : H * .72, l: m ? 17 : H * .045, vit: .36, tors: 1, pen: .05, ch: .85, ech: m ? 7 : 13 }) },
-    { de: doute.bas - vh * .70, a: phe.y + H * .06, forme: 'flamme', vif: .7, lum: 0, args: () => ({ x: xp, y: yp + (m ? 20 : 40), h: m ? 34 : 54, l: m ? 9 : 14, vit: .4, tors: 0, pen: .05, ch: .7, ech: 6 }) },
+    { de: doute.bas - vh * .70, a: phe.y + H * .06, forme: 'flamme', vif: .7, lum: 0, args: () => ({ x: xp, y: yp + (m ? 20 : 40), h: m ? 46 : 58, l: m ? 12 : 15, vit: .4, tors: 0, pen: .05, ch: .7, ech: 6 }) },
     { de: phe.y + vh * .52, a: phe.y + vh * .95, forme: 'phenix', vif: .5, lum: .0, eparp: .07, args: () => ({ x: xp, y: yp, s: sp, lx: 1, ouv: m ? .82 : 1, bat: m ? .10 : .15, ech: m ? 5 : 9 }) },
     { de: phe.y + vh * 1.30, a: phe.y + vh * 1.31, forme: 'phenix', vif: .6, lum: .42, eparp: 0, args: () => ({ x: m ? xp : W * .6, y: m ? H * .47 : H * .51, cy: H * .52, s: m ? W * .46 : Math.min(H * .42, W * .34), lx: m ? 1 : 1.25, ouv: m ? 1 : .9, bat: .22, ech: m ? 8 : 13 }) },
     { de: phe.y + vh * 1.62, a: phe.y + vh * 1.86, forme: 'phenix', vif: .6, lum: 1.12, eparp: 0, args: () => ({ x: W * .5, y: m ? H * .46 : H * .51, cy: H * .47, s: m ? W * .46 : Math.min(H * .43, W * .36), lx: m ? 1 : 1.5, ouv: m ? 1 : .84, bat: .28, ech: m ? 7 : 13 }) },
     { de: off.y - vh * .10, a: off.bas - vh * .68, forme: 'donnees', vif: .12, lum: 1.12, eparp: .10, serre: .55, args: s => { const y = colleY(s), p = doux(((s - off.y) / vh + .12) / .34); return { g: { ...g, p, br: doux(((s - off.y) / vh - .87) / .10), y: g.y + y, sol: Math.min(g.y + g.larg * .64, haut + zone.h - 96) + y, barres: y ? barres.map(b => ({ ...b, y: b.y + y })) : barres }, cx: W / 2, cy: H * .4, ech: 5 }; } },
-    { de: data.y - H * .16, a: photo.y - H * 1.0, forme: 'ruban', vif: .7, lum: 1.12, eparp: 0, mince: m ? .7 : .4, cote: true, serre: .3, args: s => ({ H, vit: 1, chemin: y => chemin(y + s), larg: y => suivre(y + s, 2), cx: W / 2, cy: H * .4, ech: m ? 5 : 8 }) },
-    { de: Math.min(photo.y - H * .62, M.haut - H * 1.05), a: 1e9, forme: 'eclat', vif: .55, lum: 1.12, eparp: .02, mince: 1, args: s => m ? { cadre, px: photo.x, py: photo.y - s, saut: 17, x: xf, y: photo.bas - s - 4, h: photo.h * .72, l: W * .062, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 11, cx: W / 2, cy: H * .4 } : { cadre, px: photo.x, py: photo.y - s, saut: 34, x: xf, y: photo.bas - s - 6, h: photo.h * 1.2, l: W * .044, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 24, cx: W / 2, cy: H * .4 } },
+    { de: data.y - H * .16, a: photo.y - H * 1.0, forme: 'ruban', vif: .7, lum: 1.12, eparp: 0, mince: m ? .7 : .4, cote: true, serre: .3, args: s => ({ H, vit: 1, chemin: y => chemin(y + s), larg: y => suivre(y + s, 2) + foyer(y + s), cx: W / 2, cy: H * .4, ech: m ? 5 : 8 }) },
+    { de: Math.min(photo.y - H * .62, M.haut - H * 1.05), a: 1e9, forme: 'eclat', vif: .55, lum: 1.12, eparp: .02, mince: 1, args: s => m ? { cadre, diag: Math.hypot(photo.l, photo.h), px: photo.x, py: photo.y - s, saut: 17, x: xf, y: photo.bas - s - 4, h: photo.h * .72, l: W * .062, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 11, cx: W / 2, cy: H * .4 } : { cadre, diag: Math.hypot(photo.l, photo.h), px: photo.x, py: photo.y - s, saut: 36, x: xf, y: photo.bas - s - 6, h: photo.h * 1.2, l: W * .044, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 24, cx: W / 2, cy: H * .4 } },
   ];
   return { etapes: E, nuit: autres.y - 20, moitie: [jeux.y + 10, autres.y + 400], bord: y => m ? W * 1.2 : chemin(y) };
 }
