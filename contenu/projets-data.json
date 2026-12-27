@@ -134,8 +134,8 @@
             "en": "What I learned"
           },
           "x": {
-            "fr": "Vérifier avant de livrer, je le faisais déjà en jeu vidéo. Ici, le code s'en charge : au moindre doute, il arrête tout et il prévient.",
-            "en": "Check before you ship: I already did that in video games. Here, the code does it. If there is any doubt, it stops everything and sends a warning."
+            "fr": "Chez PopScreen Games, je contrôlais le jeu avant sa livraison. Ici, une fonction contrôle les données : trop peu de lignes ou trop de vide, et le pipeline s'arrête.",
+            "en": "At PopScreen Games, I checked the game before delivery. Here, a function checks the data: too few rows or too many empty values, and the pipeline stops."
           }
         }
       ],
@@ -243,8 +243,8 @@
       },
       "reponse": {
         "titre": {
-          "fr": "La réponse de la table Gold",
-          "en": "The answer from the Gold table"
+          "fr": "Ses règles, sur des données publiques",
+          "en": "Its rules, on public data"
         },
         "valeur": 74.4,
         "phrase": {
@@ -337,12 +337,12 @@
           ]
         },
         "limite": {
-          "fr": "À savoir : une vidéo en tendance pendant dix jours compte dix fois, car le job additionne les vues de chaque jour.",
-          "en": "Good to know: a video that trends for ten days counts ten times, because the job adds up the views of each day."
+          "fr": "Et une vidéo en tendance pendant dix jours compte dix fois : le job additionne les vues de chaque jour.",
+          "en": "And a video that trends for ten days counts ten times: the job adds up the views of each day."
         },
         "methode": {
-          "fr": "Calculé pour cette page, hors d'AWS, avec les règles des deux jobs Glue. Données publiques « Trending YouTube Video Statistics » (Kaggle, CC0), du 14 novembre 2017 au 14 juin 2018, dans les 4 pays que garde le job Silver.",
-          "en": "Computed for this page, outside AWS, with the rules of the two Glue jobs. Public data \"Trending YouTube Video Statistics\" (Kaggle, CC0), from 14 November 2017 to 14 June 2018, in the 4 countries that the Silver job keeps."
+          "fr": "**D'où vient ce chiffre ?** Il est calculé pour cette page, hors d'AWS, avec les règles des deux jobs Glue. Données : « Trending YouTube Video Statistics » (Kaggle, CC0), du 14 novembre 2017 au 14 juin 2018. Le job Silver garde 4 des 10 pays.",
+          "en": "**Where does this number come from?** It is computed for this page, outside AWS, with the rules of the two Glue jobs. Data: \"Trending YouTube Video Statistics\" (Kaggle, CC0), from 14 November 2017 to 14 June 2018. The Silver job keeps 4 of the 10 countries."
         },
         "lien": "https://github.com/Stephane1902/Stephane1902.github.io/blob/main/outils/youtube-gold.mjs",
         "lien_nom": {
@@ -431,8 +431,8 @@
             "en": "What was hard"
           },
           "x": {
-            "fr": "Les ventes n'ont pas de numéro : relancer l'import pouvait tout compter deux fois. J'apprenais aussi Docker seul, et le build plantait à cause d'un conflit entre Windows Defender et WSL2.",
-            "en": "The sales have no number: running the import again could count everything twice. I was also learning Docker alone, and the build crashed because of a conflict between Windows Defender and WSL2."
+            "fr": "Le plus long : comprendre ce que l'exercice attendait de moi. J'apprenais Docker seul, et le build a planté plusieurs fois sur pip et pandas. La cause : la protection réseau de Windows Defender gênait WSL2.",
+            "en": "The longest part: understanding what the exercise wanted from me. I was learning Docker alone, and the build crashed several times on pip and pandas. The cause: Windows Defender network protection was getting in the way of WSL2."
           }
         },
         {
@@ -441,8 +441,8 @@
             "en": "What I did"
           },
           "x": {
-            "fr": "Un script Python télécharge les 3 fichiers, les range dans SQLite, puis calcule 3 indicateurs en SQL. Deux conteneurs partagent un seul volume. Une contrainte d'unicité refuse les doublons.",
-            "en": "A Python script downloads the 3 files, stores them in SQLite, then computes 3 indicators in SQL. Two containers share one volume. A unique constraint refuses duplicates."
+            "fr": "Un script Python télécharge les 3 fichiers, les range dans SQLite, puis calcule 3 indicateurs en SQL. Deux conteneurs partagent un seul volume. Les ventes n'ont pas de numéro : une contrainte d'unicité refuse les doublons quand on relance.",
+            "en": "A Python script downloads the 3 files, stores them in SQLite, then computes 3 indicators in SQL. Two containers share one volume. The sales have no number: a unique constraint refuses duplicates when it runs again."
           }
         },
         {
@@ -451,8 +451,8 @@
             "en": "What I learned"
           },
           "x": {
-            "fr": "Un pipeline se juge quand on le relance : mêmes données, même résultat. Et pour une base SQLite, un seul conteneur suffisait. J'en ai fait deux parce que l'exercice le demandait, et j'y ai appris à partager un volume.",
-            "en": "You judge a pipeline when you run it again: same data, same result. And for a SQLite database, one container was enough. I made two because the exercise asked for it, and I learned how to share a volume."
+            "fr": "SQLite n'est pas un serveur : un seul conteneur suffisait. J'en ai fait deux parce que l'exercice le demandait. J'y ai appris à partager un volume et à régler l'ordre de démarrage.",
+            "en": "SQLite is not a server: one container was enough. I made two because the exercise asked for it. I learned how to share a volume and set the start order."
           }
         }
       ],

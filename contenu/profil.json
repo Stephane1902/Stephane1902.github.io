@@ -39,11 +39,6 @@
     "en": "Five years of designing games taught me how to make a system clear. Now I do the same with data.",
     "source": "linkedin.txt, sélection et README YouTube"
   },
-  "chiffres": {
-    "fr": "Cours de mathématiques, bac S spécialité mathématiques, comptabilité chez Mutuelle Médicis : les chiffres me suivent depuis longtemps.",
-    "en": "Maths tutoring, a science diploma with a maths major, accounting at Mutuelle Médicis: numbers have been with me for a long time.",
-    "source": "PROMPT.md, contenu validé et linkedin-competences.txt"
-  },
   "contact": {
     "mail": "stephanemurca@gmail.com",
     "telephone": "07 82 73 08 93",
@@ -123,13 +118,13 @@
     "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt, bénévolat"
   },
   "situation": {
-    "fr": "En alternance chez ChapsVision (QA) depuis octobre 2026. Date d'arrivée et rythme à fixer ensemble",
-    "en": "Work-study at ChapsVision (QA) since October 2026. Start date and schedule to agree on together",
-    "source": "linkedin.txt, publication de rentrée"
+    "fr": "Formation en alternance de 18 mois, depuis octobre 2026, chez ChapsVision (QA). Date d'arrivée à fixer ensemble",
+    "en": "18-month work-study training, since October 2026, at ChapsVision (QA). Start date to agree on together",
+    "source": "linkedin.txt, publications « Admis à la formation » et de rentrée"
   },
   "disponibilite": {
-    "fr": "Ma date d'arrivée et mon rythme se voient ensemble : appelez-moi ou écrivez-moi, je réponds.",
-    "en": "We can agree on my start date and my schedule together: call me or write to me, I will answer.",
-    "source": "Invitation à prendre contact, sans date : elle manque dans les sources (BLOCAGES.md)"
+    "fr": "Formation en alternance de 18 mois, commencée en octobre 2026. Pour la date d'arrivée et le rythme, appelez-moi ou écrivez-moi : on les fixe ensemble.",
+    "en": "18-month work-study training, started in October 2026. For the start date and the schedule, call me or write to me: we will agree on them together.",
+    "source": "linkedin.txt, publication « Admis à la formation »"
   }
 }

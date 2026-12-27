@@ -24,17 +24,17 @@
       },
       "debut": "2026-10",
       "quoi": {
-        "fr": "Data Engineer, expert en ingénierie de données massives et intelligence artificielle",
-        "en": "Data Engineer, expert in big data engineering and artificial intelligence"
+        "fr": "Formation Data Engineer, en alternance",
+        "en": "Data Engineer training, work-study"
       },
       "ou": "Simplon Île-de-France x Wild Code School",
       "nature": {
-        "fr": "Formation, RNCP40167, niveau 7",
-        "en": "Training, RNCP40167, level 7 (master)"
+        "fr": "18 mois, RNCP40167, niveau 7",
+        "en": "18 months, RNCP40167, level 7 (master)"
       },
       "detail": {
-        "fr": "Au programme : Java, Scala, Hadoop, TensorFlow, Keras, machine learning, DataOps, gouvernance des données, RGPD.",
-        "en": "On the programme: Java, Scala, Hadoop, TensorFlow, Keras, machine learning, DataOps, data governance, GDPR."
+        "fr": "Titre préparé : expert en ingénierie de données massives et intelligence artificielle. Au programme : Java, Scala, Hadoop, TensorFlow, Keras, machine learning, DataOps, gouvernance des données, RGPD.",
+        "en": "Diploma: expert in big data engineering and artificial intelligence. On the programme: Java, Scala, Hadoop, TensorFlow, Keras, machine learning, DataOps, data governance, GDPR."
       },
       "source": "PROMPT.md, contenu validé, CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt"
     },

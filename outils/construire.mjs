@@ -55,7 +55,7 @@ export function page(lang) {
   const demo = () => {
     const d = pd.demo, o = d.donnees, date = s => new Date(s + 'T12:00').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short' });
     const ligne = (c, k) => `<tr style="--k:${k}">${c.map(v => `<td${typeof v === 'number' || /€/.test(v) ? ' class="n"' : ''}>${v}</td>`).join('')}</tr>`;
-    const table = (n, h, l, reste) => `<table><caption>${n}</caption><thead><tr>${h.map(v => `<th scope="col">${v}</th>`).join('')}</tr></thead><tbody>${l.map(ligne).join('')}${reste ? `<tr style="--k:${l.length}"><td colspan="${h.length}">${reste}</td></tr>` : ''}</tbody></table>`;
+    const table = (n, h, l, reste) => `<table><caption>${n}</caption><thead><tr>${h.map((v, c) => `<th scope="col"${typeof l[0][c] === 'number' || /€/.test(l[0][c]) ? ' class="n"' : ''}>${v}</th>`).join('')}</tr></thead><tbody>${l.map(ligne).join('')}${reste ? `<tr style="--k:${l.length}"><td colspan="${h.length}">${reste}</td></tr>` : ''}</tbody></table>`;
     const v = o.ventes.find(q => q.id_produit === 'REF004'), pr = o.catalogue.find(q => q.id_produit === v.id_produit), ma = o.magasins.find(q => q.id_magasin === v.id_magasin);
     const max = o.villes[0].ca;
     const vues = {
@@ -70,7 +70,7 @@ export function page(lang) {
   // Réponse d'un projet : un chiffre, un tableau, la méthode et sa limite
   const reponse = r => `<div class="reponse"><div><h4>${x(r.titre)}</h4><p class="gros"><b>${pct(r.valeur)}</b> ${x(r.phrase)}</p><ul>${r.chiffres.map(c => `<li><b>${nb(c.v)}</b> ${x(c.n)}</li>`).join('')}</ul></div>
 <table><caption>${x(r.tableau.nom)}</caption><thead><tr>${r.tableau.colonnes.map(c => `<th scope="col">${x(c)}</th>`).join('')}</tr></thead><tbody>${r.tableau.lignes.map(l => `<tr><th scope="row">${x(l.nom)}</th>${l.v.map(v => `<td${v === Math.max(...l.v) ? ' class="tete1"' : ''} style="--v:${v}"><span>${pct(v)}</span></td>`).join('')}</tr>`).join('')}</tbody></table>
-<p class="methode">${x(r.limite)} ${x(r.methode)} <a href="${r.lien}">${x(r.lien_nom)}</a></p></div>`;
+<p class="methode">${x(r.methode)} ${x(r.limite)} <a href="${r.lien}">${x(r.lien_nom)}</a></p></div>`;
 
   const projetData = q => `<article class="pd ${q.id}" id="${q.id}"><h3>${x(q.nom)} <small>${q.annee}</small></h3><p class="resume">${x(q.resume)}</p>
 <p class="honnete">${x(q.honnete)}${q.honnete.lien ? ` <a href="${q.honnete.lien}">${x(q.honnete.lien_nom)}</a>` : ''}</p>
@@ -134,7 +134,7 @@ ${q.preuves ? `<div class="preuve"><h4>${x(q.preuves.titre)}</h4><p>${x(q.preuve
 <main><canvas id="flamme" aria-hidden="true"></canvas>
 <section class="ouverture" id="ouverture"><div class="incipit">${phrase('etincelle')}<p>${x(D.recit.note)}</p></div>
 <h1><span class="pre">${h1}</span> <span class="fam">${ech(p.nom.famille)}</span></h1>
-<div class="role"><p class="metier">${x(p.metier)}</p><p class="second">${x(p.second)}</p><p class="recherche">${x(p.recherche)}</p><p class="aussi">${x(p.situation)}. ${x(p.aussi)}.</p>
+<div class="role"><p class="metier">${x(p.metier)}</p><p class="second">${x(p.second)}</p><p class="recherche">${x(p.recherche)}</p><p class="aussi">${x(p.situation)}.</p>
 <p class="actions"><a class="bt plein" href="#data">${i('voir_data')}</a><a class="bt vide" href="${base}${p.cv.fichier}" download>${i('cv').replace(/^(\S+ )/, '<span class="long">$1</span>')}</a></p></div>
 <nav class="preuves" aria-label="${i('preuves')}">${pd.projets.slice(0, 2).map(q => `<a href="#${q.id}"><b>${x(q.nom)}</b><span>${q.outils.slice(0, 4).map(ech).join(', ')}</span></a>`).join('')}</nav></section>
 
@@ -146,7 +146,7 @@ ${q.preuves ? `<div class="preuve"><h4>${x(q.preuves.titre)}</h4><p>${x(q.preuve
 <ol class="barres" style="--nb:${G.liste.length}">${G.liste.map((v, k) => `<li style="--h:${(v.v / maxG).toFixed(4)};--k:${k}"><span class="nom">${x(v.nom)}</span><span class="piste" data-v="${v.v}" data-h="${(v.v / maxG).toFixed(4)}"><i class="fut"></i><b>${pct(v.v)}</b></span></li>`).join('')}</ol></div></div></section>
 
 <section class="projets bloc jour" id="data"><div class="fond" aria-hidden="true"></div><h2>${x(re.offrande.titre)}</h2><p class="chapo">${x(re.offrande.intro)}</p>${pd.projets.map(projetData).join('\n')}
-${pd.autres.map(q => `<article class="autre" id="${q.id}"><div><h3>${x(q.nom)}</h3><p>${x(q.texte)}</p></div>${flux(q)}</article>`).join('')}</section>
+${pd.autres.map(q => `<article class="autre" id="${q.id}"><div><p class="rang">${i('autres_code')}</p><h3>${x(q.nom)}</h3><p>${x(q.texte)}</p></div>${flux(q)}</article>`).join('')}</section>
 
 <section class="competences bloc jour" id="competences"><div class="fond" aria-hidden="true"></div><h2>${i('competences')}</h2><p>${i('competences_aide')}</p><div class="groupes">${K.groupes.map(groupe).join('')}</div></section>
 
@@ -154,7 +154,7 @@ ${pd.autres.map(q => `<article class="autre" id="${q.id}"><div><h3>${x(q.nom)}</
 <section class="autres bloc" id="autres"><h2>${i('autres_jeux')}</h2><p>${i('autres_jeux_aide')}</p><ul class="mur">${petits.map(q => `<li><button type="button" data-ouvre="jeu-${q.id}" aria-haspopup="dialog">${image(q.image.fichier, q.image.alt, 'loading="lazy" sizes="(max-width:899px) 44vw, 24rem"')}<b>${x(q.nom)}</b><span>${q.annee}</span></button></li>`).join('')}</ul></section>
 
 <section class="parcours bloc" id="parcours"><h2>${i('parcours')}</h2><ol class="temps">${D.parcours.postes.map(q => `<li><p class="quand">${x(q.quand)}</p><div><h3>${x(q.quoi)}</h3><p class="ouv">${q.ou ? (q.lien ? `<a href="#${q.lien}">${ech(q.ou)}</a>` : ech(q.ou)) + ', ' : ''}${q.ou ? x(q.nature).replace(/^./, c => c.toLowerCase()) : x(q.nature)}</p>${q.detail ? `<p class="detail">${x(q.detail)}</p>` : ''}</div></li>`).join('')}</ol>
-<div class="plus"><div><p class="chiffres">${x(p.chiffres)}</p><p style="margin-top:1rem">${x(D.parcours.courtes)}</p></div><div><h3>${x(D.parcours.certifications.titre)}</h3><ul>${D.parcours.certifications.liste.map(c => `<li>${x(c)}</li>`).join('')}</ul></div></div></section>
+<div class="plus"><div><p class="chiffres">${x(D.parcours.courtes)}</p></div><div><h3>${x(D.parcours.certifications.titre)}</h3><ul>${D.parcours.certifications.liste.map(c => `<li>${x(c)}</li>`).join('')}</ul></div></div></section>
 
 <section class="contact bloc" id="contact">${phrase('eclat')}<h2>${x(re.eclat.titre)}</h2>
 <div class="deux"><div>${paras('eclat')}<p class="recherche">${x(p.recherche)}</p><p class="aussi">${x(p.domaines)}. ${x(p.lieu)}. ${x(p.aussi)}.</p><p class="dispo">${x(p.disponibilite)}</p>

@@ -112,8 +112,8 @@
         }
       ],
       "garde": {
-        "fr": "J'ai documenté un système entier, puis je l'ai équilibré par des phases de test. Je travaille de la même façon sur un pipeline : écrire, tester, ajuster.",
-        "en": "I documented a whole system, then balanced it with test phases. I work the same way on a pipeline: write, test, adjust."
+        "fr": "J'ai documenté un système entier, puis je l'ai équilibré par des phases de test. J'ai gardé l'habitude : mes deux README data expliquent chaque étape, et ce qui a bloqué.",
+        "en": "I documented a whole system, then balanced it with test phases. I kept the habit: my two data READMEs explain each step, and what went wrong."
       },
       "liens": [],
       "source": "https://stephanemurca.myportfolio.com/lead-game-designer-shadowaxe"
