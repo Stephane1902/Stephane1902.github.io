@@ -122,8 +122,8 @@
       "en": "What I can do"
     },
     "competences_aide": {
-      "fr": "Cliquez sur une compétence pour voir où elle m'a servi.",
-      "en": "Click on a skill to see where I used it."
+      "fr": "Choisissez une compétence pour voir où elle m'a servi.",
+      "en": "Pick a skill to see where I used it."
     },
     "utilise": {
       "fr": "Utilisé ici :",
@@ -264,6 +264,14 @@
     "ailleurs": {
       "fr": "En formation et en freelance",
       "en": "In training and as a freelancer"
+    },
+    "dans_youtube": {
+      "fr": "Dans le pipeline YouTube, code public",
+      "en": "In the YouTube pipeline, public code"
+    },
+    "dans_pme": {
+      "fr": "Dans l'analyse des ventes, code public",
+      "en": "In the sales analysis, public code"
     }
   }
 }

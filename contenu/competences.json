@@ -349,8 +349,8 @@
           ],
           "source": "linkedin-competences.txt ; code et README des dépôts data",
           "explication": {
-            "fr": "Le pipeline entier, de l'API aux tables d'analyse.",
-            "en": "The whole pipeline, from the API to the analysis tables."
+            "fr": "L'architecture du tutoriel, reconstruite service par service, de l'API aux tables d'analyse.",
+            "en": "The architecture of the tutorial, rebuilt service by service, from the API to the analysis tables."
           }
         },
         {
