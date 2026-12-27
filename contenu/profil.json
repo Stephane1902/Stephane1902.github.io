@@ -126,8 +126,8 @@
     "source": "PROMPT.md, contenu validé et linkedin.txt, publication de rentrée"
   },
   "disponibilite": {
-    "fr": "Ma formation Simplon se fait en alternance, 18 mois depuis octobre 2026, chez ChapsVision (QA). Pour la date d'arrivée et le rythme, appelez-moi ou écrivez-moi : on les fixe ensemble.",
-    "en": "My Simplon training is a work-study programme: 18 months since October 2026, at ChapsVision (QA). For the start date and the schedule, call me or write to me: we will agree on them together.",
+    "fr": "Ma formation Simplon se fait en alternance, 18 mois depuis octobre 2026, chez ChapsVision (QA). Pour la date d'arrivée et le rythme, appelez-moi ou écrivez-moi, on les fixe ensemble.",
+    "en": "My Simplon training is a work-study programme: 18 months since October 2026, at ChapsVision (QA). For the start date and the schedule, call me or write to me, and we will agree on them together.",
     "source": "linkedin.txt, publications « Admis à la formation » et de rentrée"
   }
 }

@@ -112,8 +112,8 @@
         }
       ],
       "garde": {
-        "fr": "J'ai documenté un système entier, puis je l'ai équilibré par des phases de test. J'ai gardé l'habitude : mes deux README data expliquent chaque étape, et ce qui a bloqué.",
-        "en": "I documented a whole system, then balanced it with test phases. I kept the habit: my two data READMEs explain each step, and what went wrong."
+        "fr": "J'ai documenté un système entier, puis je l'ai équilibré par des phases de test. J'ai gardé l'habitude. Mes deux README data expliquent chaque étape, et ce qui a bloqué.",
+        "en": "I documented a whole system, then balanced it with test phases. I kept the habit. My two data READMEs explain each step, and what went wrong."
       },
       "liens": [],
       "source": "https://stephanemurca.myportfolio.com/lead-game-designer-shadowaxe"
@@ -195,8 +195,8 @@
         }
       ],
       "garde": {
-        "fr": "Six mois à vérifier chaque version avant sa livraison. Dans mon pipeline YouTube, c'est le travail de la Lambda de contrôle, juste avant la couche Gold.",
-        "en": "Six months checking each version before delivery. In my YouTube pipeline, this is the job of the quality Lambda, just before the Gold layer."
+        "fr": "Six mois à vérifier chaque version avant sa livraison. Dans mon projet de ventes, un conteneur entier sert à vérifier la base.",
+        "en": "Six months checking each version before delivery. In my sales project, one whole container is there to check the database."
       },
       "liens": [],
       "source": "https://stephanemurca.myportfolio.com/qa-tester-popscreen-games"
@@ -270,8 +270,8 @@
         }
       ],
       "garde": {
-        "fr": "Les playtests nous ont montré que les joueurs préféraient casser que nettoyer : nous avons changé tout le concept. Depuis, je regarde ce que disent les données avant de défendre mon idée.",
-        "en": "Playtests showed us that players liked breaking things more than cleaning: we changed the whole concept. Since then, I look at what the data says before I defend my idea."
+        "fr": "Les playtests nous ont montré que les joueurs préféraient casser que nettoyer. Nous avons changé tout le concept. Depuis, je regarde ce que disent les données avant de défendre mon idée.",
+        "en": "Playtests showed us that players liked breaking things more than cleaning. We changed the whole concept. Since then, I look at what the data says before I defend my idea."
       },
       "liens": [],
       "source": "https://stephanemurca.myportfolio.com/game-designer-clean-history"

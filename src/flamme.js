@@ -96,14 +96,14 @@ void main(){
   float ch = f4.g/max(f,.001);
   float ar = f4.b/max(f,.001);
   float k = f*mix(.62,1.3,ch)*mix(1.,.68,jour);
-  vec3 a4 = mix(OR, vec3(.975,.79,.47), jour), a5 = mix(BLANC, OR, jour);
+  vec3 a4 = mix(OR, vec3(.985,.83,.53), jour), a5 = mix(BLANC, vec3(1.,.93,.72), jour);
   vec3 a1 = mix(SANG, mix(VIF, CORAIL, .45), jour), a2 = mix(VIF, mix(CORAIL, ABRICOT, .55), jour), a3 = mix(COEUR, mix(ABRICOT, OR, .45), jour);
   a1 = mix(a1, vec3(.24,.16,.216), ar*.9); a2 = mix(a2, LAVANDE, ar); a3 = mix(a3, mix(LAVANDE,BLANC,.45), ar);
   c = mix(c, a1, bande(f,.30));
   c = mix(c, a2, bande(k,.46)*(1.-contour));
   c = mix(c, a3, bande(k,.78)*(1.-contour));
   c = mix(c, a4, bande(k,1.2)*(1.-contour));
-  c = mix(c, a5, bande(k,2.05)*(1.-contour));
+  c = mix(c, a5, bande(k,mix(2.05,1.78,jour))*(1.-contour));
   o = vec4(c,1.);
 }`;
 
@@ -216,11 +216,12 @@ const formes = {
     if (p.a < .5) {
       let c = p.a / .5 * g.somme, k = 0;
       while (k < B.length - 1 && c > B[k].v) { c -= B[k].v; k++; }
-      const b = B[k], u = c / b.v, ep = g.vert ? b.h : b.l, lg = g.vert ? b.l : b.h, tr = (p.i % 3 - 1) * ep * .22;
-      const av = ep * .34 + u * Math.max(0, lg * g.p - ep * .7) + (1 - g.p) * u * (6 + Math.sin(t * 5 + p.i) * 6);
+      const b = B[k], u = c / b.v, ep = g.vert ? b.h : b.l, lg = g.vert ? b.l : b.h, ne = borne(lg * g.p / (ep * .8), .45, 1), tr = (p.i % 3 - 1) * ep * mel(.30, .22, ne);
+      const av = ep * .34 * ne + u * Math.max(0, lg * g.p - ep * .7 * ne) + (1 - g.p) * u * (6 + Math.sin(t * 5 + p.i) * 6);
       o.x = g.vert ? b.x + av : b.x + b.l / 2 + tr; o.y = g.vert ? b.y + b.h / 2 + tr : b.y + b.h - av;
-      o.r = ep * .26; o.et = 1.2; o.an = g.vert ? 0 : Math.PI / 2; o.ch = .35 + u * .75; o.ar = 0;
+      o.r = ep * mel(.14, .26, ne); o.et = 1.2; o.an = g.vert ? 0 : Math.PI / 2; o.ch = .35 + u * .75; o.ar = 0;
       o.po = 1.7 * 3 * ep * Math.max(ep, lg * g.p) / (p.N * .5 * b.v / g.somme * Math.PI * o.r * o.r * 1.15);
+      o.po *= mel(.42, 1, borne((ne - .45) / .55)); o.ch *= mel(.5, 1, borne((ne - .45) / .55));
       // Une fois lues, les barres brûlent et s'envolent en braises
       if (g.br) { const w = (p.b + t * .5) % 1, k = g.br; o.y -= k * w * (g.vert ? 26 : 90); o.x += Math.sin(w * 6 + p.c * 30 + t) * k * w * (g.vert ? 8 : 26); o.r = mel(o.r, (2.5 + p.d * 7) * g.pt * (1 - w * .6), k); o.po = mel(o.po, 1.3, k); o.ch = mel(o.ch, 1.15 - w * 1.1, k); }
       return;
@@ -257,7 +258,7 @@ const formes = {
     const k = w * (a.tab.length - 1), i = Math.min(a.tab.length - 2, k | 0), y = mel(a.tab[i], a.tab[i + 1], k - i), e = 3, l = a.larg(y);
     const x = a.chemin(y), dx = (a.chemin(y + e) - a.chemin(y - e)) / (2 * e);
     const puls = .62 + .38 * Math.sin(y * .011 + t * 1.3) * Math.sin(y * .0043 - t * .5), nx = 1 / Math.hypot(1, dx), ec = (p.c - .5) * l * 1.1 * puls + Math.sin(y * .02 + t * 1.8) * l * .35;
-    o.x = x + ec * nx; o.y = y - ec * nx * dx; o.r = l * puls * .8 + .8; o.et = 2; o.an = Math.atan2(1, dx);
+    o.x = x + ec * nx; o.y = y - ec * nx * dx + (Math.sin(x * .021 + t * .9) + .5 * Math.sin(x * .047 - t * .6)) * Math.min(6, Math.abs(dx) * 1.4); o.r = l * puls * .8 + .8; o.et = 2; o.an = Math.atan2(1, dx);
     o.ch = .35 + p.d * .75; o.ar = 0;
     o.po = 1.35 * 3 * (a.L * (l * 1.6 + 1)) / (p.N * Math.PI * o.r * o.r * 2);
     if (l < 1) o.po = 0;
@@ -296,13 +297,13 @@ function etapes({ W, H, mesures: M }) {
   const xp = m ? W * .5 : W * .71, bas = M.dit.bas - phe.y + 14, sp = m ? Math.min(W * .38, Math.max(70, (H - bas) / 2.08)) : Math.min(H * .35, W * .25), yp = m ? bas + sp * .98 : H * .54;
   const E = [
     { de: 0, a: H * .04, forme: 'flamme', vif: .8, lum: 0, args: s => ({ x: pe.x + pe.l * .60, y: pe.y - s + pe.h * .262, h: m ? Math.min(fs * .95, libre * .86) : fs * .60, l: fs * (m ? .135 : .10), etin: m ? .32 : 1, vit: .55, tors: 0, pen: .16, ch: 1, ech: fs * (m ? .07 : .055) }) },
-    { de: jeu.y - H * (m ? .52 : .24), a: jeu.bas - vh * .95, forme: 'flamme', vif: 1, lum: 0, mince: .75, args: () => m ? { x: W * .56, y: H * .97, h: H * .28, l: H * .062, etin: .55, vit: .36, tors: 0, pen: .04, ch: 1, ech: H * .032 } : { x: W * .75, y: H * .92, h: H * .74, l: H * .135, vit: .34, tors: 0, pen: .05, ch: 1, ech: H * .05 } },
-    { de: doute.y + H * .05, a: doute.y + H * .16, forme: 'flamme', vif: .8, lum: 0, args: () => ({ x: xp, y: m ? H * .95 : H * .9, h: m ? H * .36 : H * .72, l: m ? 17 : H * .045, vit: .36, tors: 1, pen: .05, ch: .85, ech: m ? 7 : 13 }) },
-    { de: doute.bas - vh * (m ? .50 : .70), a: phe.y + H * .06, forme: 'flamme', vif: .7, lum: 0, args: () => ({ x: xp, y: yp + (m ? 20 : 40), h: m ? 46 : 58, l: m ? 12 : 15, vit: .4, tors: 0, pen: .05, ch: .7, ech: 6 }) },
-    { de: phe.y + vh * .36, a: phe.y + vh * .78, forme: 'phenix', vif: .5, lum: .0, eparp: .07, args: () => ({ x: xp, y: yp, s: sp, lx: 1, ouv: m ? .82 : 1, bat: m ? .10 : .15, ech: m ? 5 : 9 }) },
-    { de: phe.y + vh * .98, a: phe.y + vh * .99, forme: 'phenix', vif: .6, lum: .42, eparp: 0, args: () => ({ x: m ? xp : W * .6, y: m ? H * .47 : H * .545, cy: H * .52, s: m ? W * .46 : Math.min(H * .39, W * .34), lx: m ? 1 : 1.25, ouv: m ? 1 : .9, bat: .22, ech: m ? 8 : 13 }) },
-    { de: phe.y + vh * 1.24, a: phe.y + vh * 1.44, forme: 'phenix', vif: .6, lum: 1.12, eparp: 0, args: () => ({ x: W * .5, y: m ? H * .46 : H * .55, cy: H * .47, s: m ? W * .46 : Math.min(H * .40, W * .36), lx: m ? 1 : 1.5, ouv: m ? 1 : .84, bat: .28, ech: m ? 7 : 13 }) },
-    { de: off.y - vh * .10, a: off.bas - vh * .70, forme: 'donnees', vif: .12, lum: 1.12, eparp: .10, serre: .55, args: s => { const y = colleY(s), p = doux(((s - off.y) / vh + .12) / .34); return { g: { ...g, p, br: doux(((s - off.y) / vh - .58) / .08), y: g.y + y, sol: Math.min(g.y + g.larg * .64, haut + zone.h - 96) + y, barres: y ? barres.map(b => ({ ...b, y: b.y + y })) : barres }, cx: W / 2, cy: H * .4, ech: 5 }; } },
+    { de: jeu.y - H * (m ? .52 : .56), a: jeu.bas - vh * .95, forme: 'flamme', vif: 1, lum: 0, mince: .99, args: s => m ? { x: W * .56, y: H * .97, h: H * .28, l: H * .062, etin: .55, vit: .36, tors: 0, pen: .04, ch: 1, ech: H * .032 } : { x: W * .75, y: H * .92, h: Math.min(H * .74, Math.max(H * .2, s * .9)), l: Math.min(H * .135, Math.max(H * .05, s * .165)), etin: mel(.34, 1, doux((s / H - .84) / .14)), vit: .34, tors: 0, pen: .05, ch: 1, ech: H * mel(.028, .05, doux(s / H / .8)) } },
+    { de: doute.y + H * .05, a: doute.y + H * .16, forme: 'flamme', vif: .8, lum: 0, args: () => ({ x: xp, y: m ? H * .95 : H * .9, h: m ? H * .36 : H * .72, l: m ? 17 : H * .045, etin: m ? .38 : 1, vit: .36, tors: 1, pen: .05, ch: .85, ech: m ? 7 : 13 }) },
+    { de: doute.bas - vh * (m ? .50 : .70), a: phe.y + H * .06, forme: 'flamme', vif: .7, lum: 0, args: s => ({ x: xp, y: yp + (m ? 20 + Math.max(0, M.dit.bas - s + 66 - yp - 20) * (1 - doux(((phe.y - s) / H - .18) / .12)) : 40), h: m ? 46 : 58, l: m ? 12 : 15, vit: .4, tors: 0, pen: .05, ch: .7, ech: 6 }) },
+    { de: phe.y + vh * .34, a: phe.y + vh * .72, forme: 'phenix', vif: .5, lum: .0, eparp: .07, args: () => ({ x: xp, y: yp, s: sp, lx: 1, ouv: m ? .82 : 1, bat: m ? .10 : .15, ech: m ? 5 : 9 }) },
+    { de: phe.y + vh * .90, a: phe.y + vh * .91, forme: 'phenix', vif: .6, lum: .42, eparp: 0, args: () => ({ x: m ? xp : W * .6, y: m ? H * .47 : H * .545, cy: H * .52, s: m ? W * .46 : Math.min(H * .39, W * .34), lx: m ? 1 : 1.25, ouv: m ? 1 : .9, bat: .22, ech: m ? 8 : 13 }) },
+    { de: phe.y + vh * 1.12, a: phe.y + vh * 1.26, forme: 'phenix', vif: .6, lum: 1.12, eparp: 0, args: () => ({ x: W * .5, y: m ? H * .46 : H * .55, cy: H * .47, s: m ? W * .46 : Math.min(H * .40, W * .36), lx: m ? 1 : 1.5, ouv: m ? 1 : .84, bat: .28, ech: m ? 7 : 13 }) },
+    { de: off.y - vh * .10, a: off.bas - vh * .70, forme: 'donnees', vif: .12, lum: 1.12, eparp: .10, serre: .55, args: s => { const y = colleY(s), p = doux(((s - off.y) / vh + .12) / .34); return { g: { ...g, p, br: doux(((s - off.y) / vh - .575) / .05), y: g.y + y, sol: Math.min(g.y + g.larg * .64, haut + zone.h - 96) + y, barres: y ? barres.map(b => ({ ...b, y: b.y + y })) : barres }, cx: W / 2, cy: H * .4, ech: 5 }; } },
     { de: data.y - H * .16, a: photo.y - H * 1.0, forme: 'ruban', vif: .7, lum: 1.12, eparp: 0, mince: m ? .7 : .4, cote: true, serre: .3, args: s => ({ H, vit: 1, chemin: y => chemin(y + s), larg: y => suivre(y + s, 2) + foyer(y + s), cx: W / 2, cy: H * .4, ech: m ? 5 : 8 }) },
     { de: Math.min(photo.y - H * .62, M.haut - H * 1.05), a: 1e9, forme: 'eclat', vif: .55, lum: 1.12, chaud: 1, eparp: .02, mince: 1, args: s => m ? { cadre, diag: Math.hypot(photo.l, photo.h), px: photo.x, py: photo.y - s, saut: 17, x: xf, y: photo.bas - s - 4, h: photo.h * .9, l: W * .062, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 11, cx: photo.x + photo.l / 2, cy: photo.y + photo.h / 2 - s } : { cadre, diag: Math.hypot(photo.l, photo.h), px: photo.x, py: photo.y - s, saut: 36, x: xf, y: photo.bas - s - 6, h: photo.h * 1.42, l: W * .046, vit: .2, tors: 0, pen: 0, ch: 1.05, ech: 24, cx: photo.x + photo.l / 2, cy: photo.y + photo.h / 2 - s } },
   ];

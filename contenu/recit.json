@@ -18,12 +18,12 @@
       },
       "texte": [
         {
-          "fr": "De 2020 à 2025, j'ai étudié le Game Design à l'IIM. J'y ai conçu des dizaines de jeux, souvent en équipe : écrire des règles, les tester, puis les corriger jusqu'à ce que tout le monde les comprenne.",
-          "en": "From 2020 to 2025, I studied Game Design at IIM. I designed dozens of games there, often in a team: write rules, test them, then fix them until everyone understands them."
+          "fr": "De 2020 à 2025, j'ai étudié le Game Design à l'IIM. J'y ai conçu des dizaines de jeux, souvent en équipe. Écrire des règles, les tester, puis les corriger jusqu'à ce que tout le monde les comprenne.",
+          "en": "From 2020 to 2025, I studied Game Design at IIM. I designed dozens of games there, often in a team. Write rules, test them, then fix them until everyone understands them."
         },
         {
-          "fr": "Puis deux stages : six mois à chercher des bugs chez PopScreen Games, cinq mois comme Lead Game Designer chez Shadow Studio.",
-          "en": "Then two internships: six months looking for bugs at PopScreen Games, five months as Lead Game Designer at Shadow Studio."
+          "fr": "J'ai aussi fait deux stages, six mois à chercher des bugs chez PopScreen Games et cinq mois comme Lead Game Designer chez Shadow Studio.",
+          "en": "I also did two internships, six months looking for bugs at PopScreen Games and five months as Lead Game Designer at Shadow Studio."
         }
       ],
       "source": "linkedin.txt, publications et expériences ; CV_Murca_Stephane_DataEngineer.pdf"
@@ -56,8 +56,8 @@
       },
       "texte": [
         {
-          "fr": "Cette question m'a mené à la data : comme le Game Design, elle est au centre de l'équipe. Et les chiffres me suivent depuis longtemps : bac S spécialité maths, cours particuliers, comptabilité. J'ai appris SQL, Python et dbt seul, puis monté deux pipelines : l'un avec un tutoriel, l'autre pour le test d'entrée de Simplon. Admis.",
-          "en": "This question led me to data: like Game Design, it is at the centre of the team. And numbers have been with me for a long time: science diploma with a maths major, maths tutoring, accounting. I learned SQL, Python and dbt on my own, then built two pipelines: one with a tutorial, the other for the Simplon entry test. Accepted."
+          "fr": "Cette question m'a mené à la data. Comme le Game Design, elle est au centre de l'équipe. Et les chiffres me suivent depuis longtemps, avec un bac S spécialité maths, des cours particuliers et de la comptabilité. J'ai appris SQL, Python et dbt seul, puis monté deux pipelines, l'un avec un tutoriel, l'autre pour le test d'entrée de Simplon. Admis.",
+          "en": "This question led me to data. Like Game Design, it is at the centre of the team. And numbers have been with me for a long time, with a science diploma (maths major), maths tutoring and accounting. I learned SQL, Python and dbt on my own, then built two pipelines, one with a tutorial, the other for the Simplon entry test. Accepted."
         }
       ],
       "source": "linkedin.txt, sélection et publication « Admis à la formation » ; PROMPT.md, contenu validé ; CLAUDE.md, « Ma conviction »",
@@ -73,8 +73,8 @@
               "en": "Test before you ship"
             },
             "apres": {
-              "fr": "Bloquer les données suspectes",
-              "en": "Stop suspicious data"
+              "fr": "Un conteneur pour vérifier la base",
+              "en": "A container to check the database"
             }
           },
           {
@@ -112,8 +112,8 @@
       },
       "texte": [
         {
-          "fr": "Qu'est-ce qui attire les vues sur YouTube ? Avec les règles de mon pipeline, sur des données publiques : la musique, 74,4 % des vues en tendance au Royaume-Uni.",
-          "en": "What gets the views on YouTube? With the rules of my pipeline, on public data: music, 74.4% of trending views in the United Kingdom."
+          "fr": "Qu'est-ce qui attire les vues sur YouTube ? Au Royaume-Uni, la musique prend 74,4 % des vues en tendance. Règles du pipeline, données publiques.",
+          "en": "What gets the views on YouTube? In the United Kingdom, music takes 74.4% of trending views. Pipeline rules, public data."
         }
       ],
       "source": "linkedin.txt, sélection ; https://github.com/Stephane1902/youtube-trending-data-pipeline-aws, README ; outils/youtube-gold.mjs",
@@ -151,8 +151,8 @@
       },
       "texte": [
         {
-          "fr": "Merci d'avoir lu jusqu'ici. Pour moi, des données claires valent une intention de design claire : toute l'équipe avance mieux. Je cherche une équipe bienveillante, qui aime partager son métier. Je pose des questions, je vérifie, et j'écris ce que j'ai compris.",
-          "en": "Thank you for reading this far. For me, clear data is worth a clear design intention: the whole team moves forward better. I am looking for a kind team that likes to share its craft. I ask questions, I check, and I write down what I understood."
+          "fr": "Merci d'avoir lu jusqu'ici. Un game designer écrit des règles que toute l'équipe comprend. Je veux faire la même chose avec des données. Je cherche une équipe bienveillante, qui aime partager son métier. Je pose des questions, je vérifie, et j'écris ce que j'ai compris.",
+          "en": "Thank you for reading this far. A game designer writes rules that the whole team understands. I want to do the same with data. I am looking for a caring team that likes to share its craft. I ask questions, I check, and I write down what I understood."
         }
       ],
       "source": "linkedin.txt, infos et expérience QA Tester chez PopScreen Games"
