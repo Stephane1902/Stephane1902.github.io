@@ -195,8 +195,8 @@
         }
       ],
       "garde": {
-        "fr": "Six mois à vérifier chaque version avant sa livraison. J'ai gardé ce réflexe dans mon projet de ventes : le pipeline se relance sans jamais compter une vente deux fois.",
-        "en": "Six months checking each version before delivery. I kept this reflex in my sales project: the pipeline can run again and never count a sale twice."
+        "fr": "Six mois à vérifier chaque version avant sa livraison. Dans mon pipeline YouTube, c'est le travail de la Lambda de contrôle, juste avant la couche Gold.",
+        "en": "Six months checking each version before delivery. In my YouTube pipeline, this is the job of the quality Lambda, just before the Gold layer."
       },
       "liens": [],
       "source": "https://stephanemurca.myportfolio.com/qa-tester-popscreen-games"

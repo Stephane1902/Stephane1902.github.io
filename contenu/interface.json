@@ -254,8 +254,8 @@
       "en": "Quality check"
     },
     "porte_t": {
-      "fr": "une règle échoue, tout s'arrête",
-      "en": "one rule fails, everything stops"
+      "fr": "la donnée suspecte s'arrête ici",
+      "en": "suspicious data stops here"
     },
     "dans_code": {
       "fr": "Dans mes deux pipelines, code public",
