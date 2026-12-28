@@ -1,0 +1,360 @@
+{
+ "projets": [
+  {
+   "id": "foxkyu",
+   "slug": "foxkyu",
+   "source": "FOXKYU.pdf, document et prototype de Stéphane ; linkedin.txt, expérience Shimui",
+   "nom": {
+    "fr": "FOXKYU, renards au volley",
+    "en": "FOXKYU, volleyball foxes"
+   },
+   "annee": "2025",
+   "intitule": {
+    "fr": "Prototype Unity 6",
+    "en": "Unity 6 prototype"
+   },
+   "fiche": [
+    {
+     "cle": "genre",
+     "fr": "Sport et action, 2 joueurs",
+     "en": "Sport and action, 2 players"
+    },
+    {
+     "cle": "outils",
+     "fr": "Unity 6",
+     "en": "Unity 6"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Un duel de volley simple à comprendre, entre deux renards.",
+     "en": "A volleyball duel that is easy to understand, between two foxes."
+    },
+    "fait": {
+     "fr": "J'ai écrit le document de design, puis construit un prototype sous Unity 6.",
+     "en": "I wrote the design document, then built a prototype in Unity 6."
+    },
+    "resultat": {
+     "fr": "Un premier terrain jouable, et une boucle claire : se déplacer, réceptionner, tirer.",
+     "en": "A first field to play on, and a clear loop: move, receive, shoot."
+    }
+   },
+   "carte": "renards-duel",
+   "extrait": "renards-prototype",
+   "banniere": "renards-duel",
+   "contenu": [
+    {
+     "type": "titre",
+     "fr": "Le prototype",
+     "en": "The prototype",
+     "neuf": true
+    },
+    {
+     "type": "boucle",
+     "nom": "renards-prototype"
+    },
+    {
+     "type": "texte",
+     "fr": "Le terrain, le filet et le ballon sont en place. Le joueur vise au joystick droit et saute avec les gâchettes.",
+     "en": "The field, the net and the ball are in place. The player aims with the right joystick and jumps with the triggers.",
+     "neuf": true
+    },
+    {
+     "type": "titre",
+     "fr": "Le document de design",
+     "en": "The design document",
+     "neuf": true
+    },
+    {
+     "type": "images",
+     "noms": [
+      "renards-doc-1",
+      "renards-doc-2",
+      "renards-doc-3",
+      "renards-doc-4",
+      "renards-doc-5",
+      "renards-doc-6"
+     ]
+    },
+    {
+     "type": "texte",
+     "fr": "Sans viser, le renard se fait une passe devant le filet : une seconde chance pour smasher.",
+     "en": "Without aiming, the fox passes the ball to itself in front of the net: a second chance to smash.",
+     "neuf": true
+    },
+    {
+     "type": "images",
+     "noms": [
+      "renards-visee",
+      "renards-smash"
+     ]
+    }
+   ],
+   "galerie": [],
+   "liens": []
+  },
+  {
+   "id": "control",
+   "slug": "etude-control",
+   "source": "ControlFTUE1 à 9.jpg, captures annotées par Stéphane ; linkedin.txt, expérience Shimui",
+   "nom": {
+    "fr": "Étude de Control",
+    "en": "Study of Control"
+   },
+   "annee": "2025",
+   "intitule": {
+    "fr": "Level design, FTUE et gameplay",
+    "en": "Level design, FTUE and gameplay"
+   },
+   "fiche": [
+    {
+     "cle": "genre",
+     "fr": "Analyse de jeu",
+     "en": "Game analysis"
+    },
+    {
+     "cle": "equipe",
+     "fr": "Seul",
+     "en": "Alone"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Comprendre comment Control apprend à jouer pendant ses premières minutes.",
+     "en": "Understand how Control teaches the player during its first minutes."
+    },
+    "fait": {
+     "fr": "J'ai annoté 9 captures : lignes de guidage, abris, points d'apparition, rôle des couleurs.",
+     "en": "I annotated 9 screenshots: guiding lines, covers, spawn points, role of the colours."
+    },
+    "resultat": {
+     "fr": "Ce qui guide bien le joueur, et les deux endroits où je me suis perdu.",
+     "en": "What guides the player well, and the two places where I got lost."
+    }
+   },
+   "carte": "control-6",
+   "banniere": "control-6",
+   "contenu": [
+    {
+     "type": "titre",
+     "fr": "Mes notes, image par image",
+     "en": "My notes, picture by picture",
+     "neuf": true
+    },
+    {
+     "type": "images",
+     "noms": [
+      "control-1",
+      "control-2",
+      "control-3",
+      "control-4",
+      "control-5",
+      "control-6",
+      "control-7",
+      "control-8",
+      "control-9"
+     ]
+    }
+   ],
+   "galerie": [],
+   "liens": []
+  },
+  {
+   "id": "one-page",
+   "slug": "one-page-concept",
+   "source": "ancien portfolio, page « game-designer-one-page-concept », textes et médias de Stéphane",
+   "nom": {
+    "fr": "One Page Concept",
+    "en": "One Page Concept"
+   },
+   "annee": {
+    "fr": "2024 à 2025",
+    "en": "2024 to 2025"
+   },
+   "intitule": {
+    "en": "Game Designer [ One Page Concept! ]",
+    "fr": "Game Designer [ One Page Concept! ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "Sans limite de temps",
+     "en": "No time limit"
+    },
+    {
+     "cle": "outils",
+     "fr": "Photoshop",
+     "en": "Photoshop"
+    },
+    {
+     "cle": "equipe",
+     "fr": "Seul",
+     "en": "Alone"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Comprendre pourquoi un jeu m'a marqué, et le dire en une seule page.",
+     "en": "Understand why a game stayed with me, and say it on a single page."
+    },
+    "fait": {
+     "fr": "Pour chaque jeu : le concept, l'USP, ma progression, les points forts et ce qui pourrait être amélioré.",
+     "en": "For each game: the concept, the USP, my progress, the strong points and what could be better."
+    },
+    "resultat": {
+     "fr": "16 analyses, en deux séries.",
+     "en": "16 analyses, in two series."
+    }
+   },
+   "carte": "one-page",
+   "banniere": "one-page",
+   "contenu": [
+    {
+     "type": "titre",
+     "en": "The way I see it!",
+     "fr": "Ma façon de voir !"
+    },
+    {
+     "type": "texte",
+     "en": "Here you can see the games that have had the biggest impact on me. In just one little page, I try to analyse the concept of the game and its USP, report my progress and style on the game in question and, finally, its strong points and what I think could be improved! As a bonus, I'll tell you a few amusing things that I still think about today. xD",
+     "fr": "Vous pouvez voir ici les jeux qui m'ont le plus marqué. En une seule petite page, j'essaie d'analyser le concept du jeu et son USP, je raconte ma progression et mon style sur le jeu en question et, enfin, ses points forts et ce qui, selon moi, pourrait être amélioré ! En bonus, je vous raconte quelques choses amusantes auxquelles je pense encore aujourd'hui. xD"
+    },
+    {
+     "type": "titre",
+     "en": "2025 Series",
+     "fr": "Série 2025"
+    },
+    {
+     "type": "images",
+     "noms": [
+      "one-page-cyberpunk-2077",
+      "one-page-overland",
+      "one-page-sekiro",
+      "one-page-tick-tock-2",
+      "one-page-black-myth-wukong",
+      "one-page-clair-obscur",
+      "one-page-terra-nil",
+      "one-page-sifu"
+     ]
+    },
+    {
+     "type": "titre",
+     "en": "2024 Series",
+     "fr": "Série 2024"
+    },
+    {
+     "type": "images",
+     "noms": [
+      "one-page-hades",
+      "one-page-dead-by-daylight",
+      "one-page-gta",
+      "one-page-elden-ring",
+      "one-page-god-of-war-3",
+      "one-page-prototype-2",
+      "one-page-phasmophobia",
+      "one-page-outlast"
+     ]
+    }
+   ],
+   "galerie": [],
+   "liens": []
+  },
+  {
+   "id": "amv",
+   "slug": "amv",
+   "source": "ancien portfolio, page « video-editor », textes et médias de Stéphane",
+   "nom": {
+    "fr": "Montage vidéo AMV",
+    "en": "AMV video editing"
+   },
+   "annee": "2024",
+   "intitule": {
+    "en": "Video Editor [ AMV ]",
+    "fr": "Monteur vidéo [ AMV ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "Sans limite de temps",
+     "en": "No Time Limits"
+    },
+    {
+     "cle": "equipe",
+     "fr": "Seul",
+     "en": "Alone"
+    },
+    {
+     "cle": "outils",
+     "fr": "Premiere Pro & After Effects",
+     "en": "Premier Pro & After Effects"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "M'essayer à un nouveau format, l'Anime Music Video.",
+     "en": "Try a new format, the Anime Music Video."
+    },
+    "fait": {
+     "fr": "J'ai monté la vidéo sur Premiere Pro, en jouant pour la première fois avec 12 effets.",
+     "en": "I edited the video in Premiere Pro, and played with 12 effects for the first time."
+    },
+    "resultat": {
+     "fr": "Un montage sur l'anime ZOM 100, et un pingouin animé sur Photoshop.",
+     "en": "A video on the anime ZOM 100, and a penguin animated in Photoshop."
+    }
+   },
+   "carte": "amv",
+   "extrait": "amv-zom100-extrait",
+   "banniere": "amv",
+   "contenu": [
+    {
+     "type": "texte",
+     "en": "Anime: ZOM 100: Bucket List of the Dead",
+     "fr": "Anime : ZOM 100: Bucket List of the Dead"
+    },
+    {
+     "type": "texte",
+     "en": "Sound: I Like Me Better (rnbass) - lauv [audio edit] Quitezy",
+     "fr": "Son : I Like Me Better (rnbass) - lauv [audio edit] Quitezy"
+    },
+    {
+     "type": "texte",
+     "en": "I made all the videos for my projects on premiere pro. So I also wanted to try my hand at AMV (Anime Music Video). It's the first time I've played with so many effects, here's the list: Transformation, Lens Warp, Gaussian Blur, Lumetri Colour, Brightness & Contrast, Find Edges, Tints, VR Glow, 4-colour Gradient, Offset, Progressive Wave and of course Opacity 😁",
+     "fr": "J'ai fait toutes les vidéos de mes projets sur Premiere Pro. J'ai donc aussi voulu m'essayer à l'AMV (Anime Music Video). C'est la première fois que je joue avec autant d'effets, en voici la liste : Transformation, Déformation de l'objectif, Flou gaussien, Couleur Lumetri, Luminosité et contraste, Tracé des contours, Teintes, Lueur VR, Dégradé 4 couleurs, Décalage, Onde progressive et bien sûr Opacité"
+    },
+    {
+     "type": "video",
+     "nom": "amv-zom100"
+    },
+    {
+     "type": "texte",
+     "en": "A cute penguin animated on Photoshop (I love it ❤️) ",
+     "fr": "Un pingouin mignon animé sur Photoshop (je l'adore)"
+    },
+    {
+     "type": "boucle",
+     "nom": "amv-pingouin"
+    }
+   ],
+   "galerie": [],
+   "liens": []
+  }
+ ],
+ "lignes": {
+  "source": "linkedin.txt, expérience Shimui",
+  "titre": {
+   "fr": "Et pour mes clients",
+   "en": "And for my clients"
+  },
+  "liste": [
+   {
+    "quand": {
+     "fr": "Depuis 2025",
+     "en": "Since 2025"
+    },
+    "fr": "Cartes de visite, catalogues et sites e-commerce pour des entreprises de produits de beauté.",
+    "en": "Business cards, catalogues and online shops for beauty product companies."
+   }
+  ]
+ }
+}

@@ -1,1439 +1,2124 @@
 {
-  "projets": [
+ "projets": [
+  {
+   "id": "shadowaxe",
+   "slug": "shadowaxe",
+   "source": "ancien portfolio, page « lead-game-designer-shadowaxe », textes et médias de Stéphane",
+   "nom": {
+    "fr": "SHADOWAXE",
+    "en": "SHADOWAXE"
+   },
+   "annee": "2025",
+   "intitule": {
+    "en": "Lead Game Designer [ Minecraft Server ]",
+    "fr": "Lead Game Designer [ Serveur Minecraft ]"
+   },
+   "fiche": [
     {
-      "id": "shadowaxe",
-      "nom": {
-        "fr": "SHADOWAXE",
-        "en": "SHADOWAXE"
-      },
-      "annee": "2025",
-      "grand": true,
-      "image": {
-        "fichier": "shadowaxe",
-        "alt": {
-          "fr": "Visuel du serveur SHADOWAXE : une île flottante dans la brume, sous le titre du projet",
-          "en": "SHADOWAXE server artwork: a floating island in the mist, under the project title"
-        }
-      },
-      "image2": {
-        "fichier": "shadowaxe-schema",
-        "alt": {
-          "fr": "Schéma de gameplay SkyBlock que j'ai dessiné : agriculture, chasse, mine et pêche alimentent un même cycle de pièces et d'expérience",
-          "en": "SkyBlock gameplay diagram I drew: farming, hunting, mining and fishing feed the same loop of coins and experience"
-        }
-      },
-      "intitule": {
-        "en": "Lead Game Designer [ Minecraft Server ]",
-        "fr": "Lead Game Designer [ Serveur Minecraft ]"
-      },
-      "fiche": {
-        "en": "5 Months | Minecraft | Shadow Studio",
-        "fr": "5 mois | Minecraft | Shadow Studio"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "Video presentation",
-          "fr": "Présentation vidéo",
-          "lien": "https://stephanemurca.myportfolio.com/lead-game-designer-shadowaxe"
-        },
-        {
-          "type": "titre",
-          "en": "Skyblock Diagram",
-          "fr": "Schéma du SkyBlock"
-        },
-        {
-          "type": "texte",
-          "en": "Players can farm/hunt/mine/fish to sell their resources for money and gain experience to join adventure mode, accessible from the portal, to improve these different gameplays. ",
-          "fr": "Les joueurs peuvent cultiver, chasser, miner et pêcher pour vendre leurs ressources contre de l'argent et gagner de l'expérience, afin de rejoindre le mode aventure, accessible depuis le portail, et d'améliorer ces différents gameplays."
-        },
-        {
-          "type": "titre",
-          "en": "Chest Cycle - Challenge/Reward",
-          "fr": "Cycle de coffres - Défi/Récompense"
-        },
-        {
-          "type": "texte",
-          "en": "We have implemented quests linked to each gameplay mode to effectively guide players in their early stages. The chest system ensures an attractive flow of rewards for new players, tailored to each player's unique progression.",
-          "fr": "Nous avons mis en place des quêtes liées à chaque mode de jeu pour guider efficacement les joueurs dans leurs premiers pas. Le système de coffres assure un flux attractif de récompenses pour les nouveaux joueurs, adapté à la progression propre à chacun."
-        },
-        {
-          "type": "titre",
-          "en": "UX/UI  Redesign",
-          "fr": "Refonte de l'UX/UI"
-        },
-        {
-          "type": "texte",
-          "en": "I redesigned the entire navigation system, optimising the player's journey. I worked on the hierarchy and order of access to information, while paying attention to the visual aspect and ensuring a consistent layout of the buttons.",
-          "fr": "J'ai repensé tout le système de navigation, en optimisant le parcours du joueur. J'ai travaillé sur la hiérarchie et l'ordre d'accès à l'information, tout en soignant l'aspect visuel et en gardant une disposition cohérente des boutons."
-        },
-        {
-          "type": "texte",
-          "en": "(The prototype view is on the figma link.)",
-          "fr": "(Le prototype est visible sur le lien Figma.)",
-          "lien": "https://stephanemurca.myportfolio.com/lead-game-designer-shadowaxe"
-        },
-        {
-          "type": "titre",
-          "en": "Level Design",
-          "fr": "Level Design"
-        },
-        {
-          "type": "texte",
-          "en": "La première aventure a vu une refonte de son level design pour une meilleure navigation, avec une explication de mes choix dans le document juste en dessous.​​​​​​​",
-          "fr": "La première aventure a vu une refonte de son level design pour une meilleure navigation, avec une explication de mes choix dans le document juste en dessous.",
-          "original": "fr",
-          "traduction_en": "The level design of the first adventure was reworked for better navigation, with an explanation of my choices in the document just below."
-        },
-        {
-          "type": "titre",
-          "en": "Game Artist",
-          "fr": "Game Artist"
-        },
-        {
-          "type": "texte",
-          "en": "Once the LDs of the three adventures were validated, I was able to choose the mob models I wanted to integrate in order to populate each adventure consistently. I then designed the models by assembling, rigging, and animating them (idle, walk, and attack for the basic ones, plus one or two specific animations for the more powerful mobs).",
-          "fr": "Une fois les level designs des trois aventures validés, j'ai pu choisir les modèles de mobs que je voulais intégrer afin de peupler chaque aventure de façon cohérente. J'ai ensuite conçu les modèles en les assemblant, en créant leur squelette et en les animant (repos, marche et attaque pour les plus simples, plus une ou deux animations spécifiques pour les mobs les plus puissants)."
-        },
-        {
-          "type": "titre",
-          "en": "Game Programmer",
-          "fr": "Game Programmer"
-        },
-        {
-          "type": "texte",
-          "en": "Once the mobs and level design were set, I had to configure their spawns and manage their behaviors across the 3 adventures by getting familiar with .YAML and creating it directly on our ShadowAxe server.",
-          "fr": "Une fois les mobs et le level design fixés, j'ai dû configurer leurs apparitions et gérer leurs comportements dans les 3 aventures, en me familiarisant avec le .YAML et en le créant directement sur notre serveur ShadowAxe."
-        },
-        {
-          "type": "texte",
-          "en": "Here’s the only part I can show you 😉, as the spawners remain secret for confidentiality reasons.",
-          "fr": "Voici la seule partie que je peux vous montrer, car les spawners restent secrets pour des raisons de confidentialité."
-        }
-      ],
-      "garde": {
-        "fr": "J'ai documenté un système entier, puis je l'ai équilibré par des phases de test. J'ai gardé l'habitude. Mes deux README data expliquent chaque étape, et ce qui a bloqué.",
-        "en": "I documented a whole system, then balanced it with test phases. I kept the habit. My two data READMEs explain each step, and what went wrong."
-      },
-      "liens": [],
-      "source": "https://stephanemurca.myportfolio.com/lead-game-designer-shadowaxe"
+     "cle": "duree",
+     "fr": "5 mois",
+     "en": "5 Months"
     },
     {
-      "id": "wacky-battles",
-      "nom": {
-        "fr": "Wacky Battles",
-        "en": "Wacky Battles"
-      },
-      "annee": "2023",
-      "grand": true,
-      "image": {
-        "fichier": "wacky-battles",
-        "alt": {
-          "fr": "Concept en une page de Wacky Battles : pitch, piliers, mécaniques et mini-jeux, sur fond violet",
-          "en": "One page concept of Wacky Battles: pitch, pillars, mechanics and mini-games, on a purple background"
-        }
-      },
-      "intitule": {
-        "en": "QA Tester [ Wacky Battles ]",
-        "fr": "QA Tester [ Wacky Battles ]"
-      },
-      "fiche": {
-        "en": "6 Months | Unity & BlueStacks | CCG RPG | PopScreen Games",
-        "fr": "6 mois | Unity & BlueStacks | CCG RPG | PopScreen Games"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "My tasks!",
-          "fr": "Mes missions !"
-        },
-        {
-          "type": "role",
-          "en": "☀ QA Testing ☀",
-          "fr": "Test qualité (QA)"
-        },
-        {
-          "type": "texte",
-          "en": "1 - Write and execute test plans for the game's functionalities to ensure delivery in line with expectations (technical and product quality) 🗒️",
-          "fr": "1 - Rédiger et exécuter des plans de test pour les fonctionnalités du jeu afin de garantir une livraison conforme aux attentes (qualité technique et qualité du produit)."
-        },
-        {
-          "type": "texte",
-          "en": "2 - Writing and executing non-regression test plans linked to the delivery phases.",
-          "fr": "2 - Rédiger et exécuter des plans de test de non-régression liés aux phases de livraison."
-        },
-        {
-          "type": "texte",
-          "en": "3 - Set up and run the appropriate configuration tests. ",
-          "fr": "3 - Mettre en place et exécuter les tests de configuration appropriés."
-        },
-        {
-          "type": "texte",
-          "en": "4 - Write bug reports clearly and rigorously. 💡",
-          "fr": "4 - Rédiger des rapports de bugs avec clarté et rigueur."
-        },
-        {
-          "type": "texte",
-          "en": "5 - Continuously interact with the teams to help them resolve bugs.",
-          "fr": "5 - Échanger en continu avec les équipes pour les aider à résoudre les bugs."
-        },
-        {
-          "type": "texte",
-          "en": "6 - Keeping an open mind to improve processes and collaboration.",
-          "fr": "6 - Garder l'esprit ouvert pour améliorer les processus et la collaboration."
-        },
-        {
-          "type": "texte",
-          "en": "7 - Be a driving force behind proposals to help the whole team deliver the best possible user experience. 🌠​​​​​​​",
-          "fr": "7 - Être force de proposition pour aider toute l'équipe à offrir la meilleure expérience possible aux joueurs."
-        },
-        {
-          "type": "titre",
-          "en": "One Page Concept",
-          "fr": "Concept en une page",
-          "lien": "https://stephanemurca.myportfolio.com/qa-tester-popscreen-games"
-        }
-      ],
-      "garde": {
-        "fr": "Six mois à chercher ce qui casse, avant chaque livraison. Dans mon projet de ventes, j'ai prévu le cas où quelqu'un relance le pipeline. Aucune vente n'est comptée deux fois.",
-        "en": "Six months looking for what breaks, before each delivery. In my sales project, I planned for the case where someone runs the pipeline again. No sale is counted twice."
-      },
-      "liens": [],
-      "source": "https://stephanemurca.myportfolio.com/qa-tester-popscreen-games"
+     "cle": "jeu",
+     "fr": "Minecraft",
+     "en": "Minecraft"
     },
     {
-      "id": "clean-history",
-      "nom": {
-        "fr": "Clean History",
-        "en": "Clean History"
-      },
-      "annee": "2024",
-      "grand": true,
-      "image": {
-        "fichier": "clean-history",
-        "alt": {
-          "fr": "Affiche de Clean History : un Romain en toge devant un trône, mention « Selected at Laval Virtual »",
-          "en": "Clean History poster: a Roman in a toga in front of a throne, with the words “Selected at Laval Virtual”"
-        }
-      },
-      "intitule": {
-        "en": "Game Designer [ Clean History ]",
-        "fr": "Game Designer [ Clean History ]"
-      },
-      "fiche": {
-        "en": "1.5 Year | Unreal & Occulus | VR | In Team [ 14 Persons ]",
-        "fr": "1 an et demi | Unreal & Oculus | VR | En équipe [ 14 personnes ]"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "New Game Concept!",
-          "fr": "Nouveau concept de jeu !"
-        },
-        {
-          "type": "titre",
-          "en": "Clean History: The Last Shift",
-          "fr": "Clean History : The Last Shift"
-        },
-        {
-          "type": "texte",
-          "en": "Fired by your company, you've decided to return to the scenes you've  cleaned  up  in  the  past,  to  destroy  everything  and  take revenge on employers too stingy to pay you your salary.",
-          "fr": "Licencié par votre entreprise, vous avez décidé de retourner sur les scènes que vous avez nettoyées par le passé, pour tout détruire et vous venger d'employeurs trop radins pour vous payer votre salaire."
-        },
-        {
-          "type": "titre",
-          "en": "Why this change?",
-          "fr": "Pourquoi ce changement ?"
-        },
-        {
-          "type": "texte",
-          "en": "Making cleaning understandable and fun, and implementing it into the  gameplay  flow,  took  more  time  than  we  had.  Our  playtest phases  revealed  that  the  player  really  enjoyed  dismembering, breaking and burning. So we completely changed our approach in order to favour the experience, and we applied ourselves to adding interactions,  signs  &  feedbacks,  side  quests,  and  created  the beginnings of a juicy scoring system.",
-          "fr": "Rendre le nettoyage compréhensible et amusant, et l'intégrer au rythme du jeu, demandait plus de temps que nous n'en avions. Nos phases de playtest ont révélé que le joueur aimait vraiment démembrer, casser et brûler. Nous avons donc complètement changé d'approche pour privilégier l'expérience, et nous nous sommes appliqués à ajouter des interactions, des signes et retours, des quêtes secondaires, et nous avons créé les débuts d'un système de score savoureux."
-        },
-        {
-          "type": "titre",
-          "en": "Old Concept",
-          "fr": "Ancien concept",
-          "lien": "https://stephanemurca.myportfolio.com/game-designer-clean-history"
-        },
-        {
-          "type": "titre",
-          "en": "Old Game Overview",
-          "fr": "Aperçu de l'ancien jeu",
-          "lien": "https://stephanemurca.myportfolio.com/game-designer-clean-history"
-        },
-        {
-          "type": "titre",
-          "en": "RCP & CB",
-          "fr": "RCP et CB",
-          "lien": "https://stephanemurca.myportfolio.com/game-designer-clean-history"
-        }
-      ],
-      "garde": {
-        "fr": "Les playtests nous ont montré que les joueurs préféraient casser que nettoyer. Nous avons changé tout le concept. Depuis, je regarde ce que disent les données avant de défendre mon idée.",
-        "en": "Playtests showed us that players liked breaking things more than cleaning. We changed the whole concept. Since then, I look at what the data says before I defend my idea."
-      },
-      "liens": [],
-      "source": "https://stephanemurca.myportfolio.com/game-designer-clean-history"
-    },
-    {
-      "id": "emergence",
-      "nom": {
-        "fr": "The Emergence VR",
-        "en": "The Emergence VR"
-      },
-      "annee": "2024",
-      "grand": false,
-      "image": {
-        "fichier": "emergence",
-        "alt": {
-          "fr": "Panneau de bois « The Emergence VR » sur fond de tuyaux, mention « Selected at Laval Virtual »",
-          "en": "Wooden sign “The Emergence VR” in front of pipes, with the words “Selected at Laval Virtual”"
-        }
-      },
-      "intitule": {
-        "en": "Game Designer [ The Emergence VR ]",
-        "fr": "Game Designer [ The Emergence VR ]"
-      },
-      "fiche": {
-        "en": "3 Weeks | Unreal & Occulus | VR | In Team [ 11 Persons ]",
-        "fr": "3 semaines | Unreal & Oculus | VR | En équipe [ 11 personnes ]"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "Concept",
-          "fr": "Concept"
-        },
-        {
-          "type": "texte",
-          "en": "We had 2 weeks to create a VR game dealing with the phobias or fears that humans can experience. Our team was particularly receptive to thalassophobia, which led us to design the game in a submarine in the process of being submerged. ",
-          "fr": "Nous avions 2 semaines pour créer un jeu VR traitant des phobies ou des peurs que peuvent vivre les humains. Notre équipe était particulièrement sensible à la thalassophobie, ce qui nous a amenés à concevoir le jeu dans un sous-marin en train d'être submergé."
-        },
-        {
-          "type": "texte",
-          "en": "A lot of thought went into how to oppress the player.  It was  a real design  challenge to make it credible and highly immersive. And we succeeded, as we were even lucky enough to be selected to present our game to the  general  public  at  Laval  Virtual!",
-          "fr": "Nous avons beaucoup réfléchi à la façon d'oppresser le joueur. C'était un vrai défi de design de rendre cela crédible et très immersif. Et nous avons réussi, puisque nous avons même eu la chance d'être sélectionnés pour présenter notre jeu au grand public à Laval Virtual !"
-        },
-        {
-          "type": "titre",
-          "en": "My tasks !",
-          "fr": "Mes missions !"
-        },
-        {
-          "type": "role",
-          "en": "☀ Game Designer ☀",
-          "fr": "Game Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Documentation",
-          "fr": "Documentation"
-        },
-        {
-          "type": "texte",
-          "en": "Gameplay",
-          "fr": "Gameplay"
-        },
-        {
-          "type": "texte",
-          "en": "Gamefeel",
-          "fr": "Sensations de jeu"
-        },
-        {
-          "type": "texte",
-          "en": "Signs & Feedbacks",
-          "fr": "Signes et retours au joueur"
-        },
-        {
-          "type": "role",
-          "en": "☀ Level Designer ☀",
-          "fr": "Level Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Conceptions & Schematisations",
-          "fr": "Conceptions et schémas"
-        },
-        {
-          "type": "texte",
-          "en": "Build & Iterations",
-          "fr": "Construction et itérations"
-        },
-        {
-          "type": "role",
-          "en": "☀ QA Testing ☀",
-          "fr": "Test qualité (QA)"
-        },
-        {
-          "type": "texte",
-          "en": "Regression Phase",
-          "fr": "Phase de régression"
-        },
-        {
-          "type": "titre",
-          "en": "Available on itch.io!",
-          "fr": "Disponible sur itch.io !",
-          "lien": "https://tos927.itch.io/the-emergence-vr"
-        },
-        {
-          "type": "titre",
-          "en": "One Page Concept",
-          "fr": "Concept en une page",
-          "lien": "https://stephanemurca.myportfolio.com/game-designer-the-emergence-vr"
-        }
-      ],
-      "liens": [
-        {
-          "url": "https://tos927.itch.io/the-emergence-vr",
-          "nom": "itch.io"
-        }
-      ],
-      "source": "https://stephanemurca.myportfolio.com/game-designer-the-emergence-vr"
-    },
-    {
-      "id": "speat-fighter",
-      "nom": {
-        "fr": "Sp'eat Fighter",
-        "en": "Sp'eat Fighter"
-      },
-      "annee": "2022",
-      "grand": false,
-      "image": {
-        "fichier": "speat-fighter",
-        "alt": {
-          "fr": "Titre rose de Sp'eat Fighter entouré de quatre personnages en gelée colorée",
-          "en": "Pink Sp'eat Fighter title with four colourful jelly characters around it"
-        }
-      },
-      "intitule": {
-        "en": "Game Designer [ Sp'eat Fighter ]",
-        "fr": "Game Designer [ Sp'eat Fighter ]"
-      },
-      "fiche": {
-        "en": "3 Months | Unity | Couch Game | In Team [ 14 persons ]",
-        "fr": "3 mois | Unity | Jeu de canapé | En équipe [ 14 personnes ]"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "Game Concept",
-          "fr": "Concept du jeu"
-        },
-        {
-          "type": "texte",
-          "en": "SP’EAT FIGHTER is a 2D combat couch game playable up to",
-          "fr": "SP’EAT FIGHTER est un jeu de combat 2D de canapé, jouable jusqu'à"
-        },
-        {
-          "type": "texte",
-          "en": "4 players where you play as a jelly that can eat and create platforms as you wish.",
-          "fr": "4 joueurs, où vous incarnez une gelée qui peut manger et créer des plateformes à volonté."
-        },
-        {
-          "type": "texte",
-          "en": "The more you eat, the bigger you get, but be careful, if a player touches you, you will shrink and be easier to kill.",
-          "fr": "Plus vous mangez, plus vous grossissez, mais attention : si un joueur vous touche, vous rétrécissez et vous devenez plus facile à tuer."
-        },
-        {
-          "type": "texte",
-          "en": "Kill everyone to win the game !",
-          "fr": "Éliminez tout le monde pour gagner la partie !"
-        },
-        {
-          "type": "titre",
-          "en": "My tasks",
-          "fr": "Mes missions"
-        },
-        {
-          "type": "role",
-          "en": "☀ Game Designer ☀",
-          "fr": "Game Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Documentation",
-          "fr": "Documentation"
-        },
-        {
-          "type": "texte",
-          "en": "Gameplay",
-          "fr": "Gameplay"
-        },
-        {
-          "type": "texte",
-          "en": "Gamefeel",
-          "fr": "Sensations de jeu"
-        },
-        {
-          "type": "texte",
-          "en": "Signs & Feedbacks",
-          "fr": "Signes et retours au joueur"
-        },
-        {
-          "type": "role",
-          "en": "☀ Level Designer ☀",
-          "fr": "Level Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Conceptions & Schematisations",
-          "fr": "Conceptions et schémas"
-        },
-        {
-          "type": "texte",
-          "en": "Build & Iterations",
-          "fr": "Construction et itérations"
-        },
-        {
-          "type": "role",
-          "en": "☀ QA Testing ☀",
-          "fr": "Test qualité (QA)"
-        },
-        {
-          "type": "texte",
-          "en": "Regression Phase",
-          "fr": "Phase de régression"
-        },
-        {
-          "type": "texte",
-          "en": "Rapport de bug",
-          "fr": "Rapport de bug"
-        },
-        {
-          "type": "role",
-          "en": "☀ Producer ☀",
-          "fr": "Producteur"
-        },
-        {
-          "type": "texte",
-          "en": "Scrum Methodology",
-          "fr": "Méthode Scrum"
-        },
-        {
-          "type": "texte",
-          "en": "Management of the team, tasks & deadlines",
-          "fr": "Gestion de l'équipe, des tâches et des délais"
-        },
-        {
-          "type": "titre",
-          "en": "Available on Itch.io!",
-          "fr": "Disponible sur itch.io !",
-          "lien": "https://stephane-murca.itch.io/speat-fighter"
-        },
-        {
-          "type": "titre",
-          "en": "Rational Game Design Board",
-          "fr": "Tableau de Rational Game Design",
-          "lien": "https://stephanemurca.myportfolio.com/speat-fighter"
-        },
-        {
-          "type": "titre",
-          "en": "Game Overview",
-          "fr": "Aperçu du jeu",
-          "lien": "https://stephanemurca.myportfolio.com/speat-fighter"
-        },
-        {
-          "type": "titre",
-          "en": "Creative Briefs",
-          "fr": "Creative Briefs",
-          "lien": "https://stephanemurca.myportfolio.com/speat-fighter"
-        }
-      ],
-      "liens": [
-        {
-          "url": "https://stephane-murca.itch.io/speat-fighter",
-          "nom": "itch.io"
-        }
-      ],
-      "source": "https://stephanemurca.myportfolio.com/speat-fighter"
-    },
-    {
-      "id": "medic",
-      "nom": {
-        "fr": "MEDIC!",
-        "en": "MEDIC!"
-      },
-      "annee": "2022",
-      "grand": false,
-      "image": {
-        "fichier": "medic",
-        "alt": {
-          "fr": "Titre rouge MEDIC! au-dessus d'un petit soldat médecin masqué, des silhouettes aux yeux rouges derrière lui",
-          "en": "Red MEDIC! title above a small masked army doctor, with red-eyed figures behind him"
-        }
-      },
-      "intitule": {
-        "en": "Game Designer [ MEDIC! ]",
-        "fr": "Game Designer [ MEDIC! ]"
-      },
-      "fiche": {
-        "en": "1 Month | Unity | Mobile Game | In Team [ 9 persons ]",
-        "fr": "1 mois | Unity | Jeu mobile | En équipe [ 9 personnes ]"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "Game Concept",
-          "fr": "Concept du jeu"
-        },
-        {
-          "type": "texte",
-          "en": "MEDIC! is a mobile game where you play as a soldier doctor who must collect a certain number of  pills  to  heal  wounded  soldiers  in  the  different  levels.  ",
-          "fr": "MEDIC! est un jeu mobile dans lequel vous incarnez un soldat médecin qui doit récolter un certain nombre de pilules pour soigner les soldats blessés dans les différents niveaux."
-        },
-        {
-          "type": "texte",
-          "en": "Go through the different rooms of the building  while  taking  cover  from  your enemies.  Collect enough pills to heal the wounded by using the  environment.​​​​​​​",
-          "fr": "Traversez les différentes pièces du bâtiment en vous mettant à l'abri de vos ennemis. Récoltez assez de pilules pour soigner les blessés en utilisant l'environnement."
-        },
-        {
-          "type": "titre",
-          "en": "My tasks",
-          "fr": "Mes missions"
-        },
-        {
-          "type": "role",
-          "en": "☀ Game Designer ☀",
-          "fr": "Game Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Documentation",
-          "fr": "Documentation"
-        },
-        {
-          "type": "texte",
-          "en": "Gameplay",
-          "fr": "Gameplay"
-        },
-        {
-          "type": "texte",
-          "en": "Gamefeel",
-          "fr": "Sensations de jeu"
-        },
-        {
-          "type": "texte",
-          "en": "Signs & Feedbacks",
-          "fr": "Signes et retours au joueur"
-        },
-        {
-          "type": "role",
-          "en": "☀ QA Testing ☀",
-          "fr": "Test qualité (QA)"
-        },
-        {
-          "type": "texte",
-          "en": "Regression Phase",
-          "fr": "Phase de régression"
-        },
-        {
-          "type": "texte",
-          "en": "Rapport de bug",
-          "fr": "Rapport de bug"
-        },
-        {
-          "type": "role",
-          "en": "☀ Level Designer ☀",
-          "fr": "Level Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Conceptions & Schematisations",
-          "fr": "Conceptions et schémas"
-        },
-        {
-          "type": "texte",
-          "en": "Build & Iterations",
-          "fr": "Construction et itérations"
-        },
-        {
-          "type": "role",
-          "en": "☀ UI-UX Designer ☀",
-          "fr": "UI-UX Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Level Map & Menu",
-          "fr": "Carte des niveaux et menu"
-        },
-        {
-          "type": "role",
-          "en": "☀ Producer ☀",
-          "fr": "Producteur"
-        },
-        {
-          "type": "texte",
-          "en": "Scrum Methodology",
-          "fr": "Méthode Scrum"
-        },
-        {
-          "type": "texte",
-          "en": "Management of the team, tasks & deadlines​​​​​​​​​",
-          "fr": "Gestion de l'équipe, des tâches et des délais"
-        },
-        {
-          "type": "titre",
-          "en": "Game Overview",
-          "fr": "Aperçu du jeu",
-          "lien": "https://stephanemurca.myportfolio.com/medic"
-        },
-        {
-          "type": "titre",
-          "en": "MEDIC! Download",
-          "fr": "Télécharger MEDIC!"
-        },
-        {
-          "type": "titre",
-          "en": "Level Design & QA Testing",
-          "fr": "Level Design et test qualité"
-        },
-        {
-          "type": "texte",
-          "en": "After setting our level design intentions and mechanics; I was personally in charge of creating the levels from 11 to 16 (levels with oil and brick walls).  Once our levels were created, I was in charge of testing all the levels to detect  all the major and minor bugs as well as rebuilding some levels.  This work took me a little more than a week and  allowed me to correct almost all the problems we had;  the game became much more fluid and interesting.",
-          "fr": "Après avoir fixé nos intentions de level design et nos mécaniques, j'étais personnellement chargé de créer les niveaux 11 à 16 (niveaux avec de l'huile et des murs de briques). Une fois nos niveaux créés, j'étais chargé de tester tous les niveaux pour détecter tous les bugs majeurs et mineurs, et de reconstruire certains niveaux. Ce travail m'a pris un peu plus d'une semaine et m'a permis de corriger presque tous les problèmes que nous avions ; le jeu est devenu beaucoup plus fluide et intéressant."
-        }
-      ],
-      "garde": {
-        "fr": "J'ai testé chaque niveau, noté chaque bug, puis corrigé. C'est le même réflexe devant une table de données.",
-        "en": "I tested every level, wrote down every bug, then fixed them. I have the same reflex with a data table."
-      },
-      "liens": [],
-      "source": "https://stephanemurca.myportfolio.com/medic"
-    },
-    {
-      "id": "sunseth",
-      "nom": {
-        "fr": "SunSeth",
-        "en": "SunSeth"
-      },
-      "annee": "2022",
-      "grand": false,
-      "image": {
-        "fichier": "sunseth",
-        "alt": {
-          "fr": "Titre SunSeth : un soleil jaune posé sur une lune noire, sur fond corail à hiéroglyphes",
-          "en": "SunSeth title: a yellow sun resting on a black moon, on a coral background with hieroglyphs"
-        }
-      },
-      "intitule": {
-        "en": "Game Designer [ SunSeth ]",
-        "fr": "Game Designer [ SunSeth ]"
-      },
-      "fiche": {
-        "en": "5 Days | Unity | 2D Side Scroller | In Team [ 12 Persons ]",
-        "fr": "5 jours | Unity | 2D à défilement horizontal | En équipe [ 12 personnes ]"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "Game Concept",
-          "fr": "Concept du jeu"
-        },
-        {
-          "type": "texte",
-          "en": "Play as Râ, the Egyptian god of the sun, who travels the world. Fight Seth by day and Apophis by night.",
-          "fr": "Incarnez Râ, le dieu égyptien du soleil, qui parcourt le monde. Combattez Seth le jour et Apophis la nuit."
-        },
-        {
-          "type": "titre",
-          "en": "My Tasks",
-          "fr": "Mes missions"
-        },
-        {
-          "type": "role",
-          "en": "☀ Game Designer ☀",
-          "fr": "Game Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Game Design Document",
-          "fr": "Document de game design"
-        },
-        {
-          "type": "texte",
-          "en": "Gameplay & Gamefeel",
-          "fr": "Gameplay et sensations de jeu"
-        },
-        {
-          "type": "texte",
-          "en": "Signs & Feedbacks",
-          "fr": "Signes et retours au joueur"
-        },
-        {
-          "type": "role",
-          "en": "☀ Narrative Designer ☀",
-          "fr": "Narrative Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Lore",
-          "fr": "Univers"
-        },
-        {
-          "type": "role",
-          "en": "☀ Producer ☀​​​​​​​",
-          "fr": "Producteur"
-        },
-        {
-          "type": "texte",
-          "en": "Management of the team, tasks & deadlines",
-          "fr": "Gestion de l'équipe, des tâches et des délais"
-        },
-        {
-          "type": "titre",
-          "en": "SunSeth Download",
-          "fr": "Télécharger SunSeth",
-          "lien": "https://alex-dlt.itch.io/sunseth"
-        },
-        {
-          "type": "titre",
-          "en": "Alternatif Controller​​​​​​​",
-          "fr": "Manette alternative"
-        },
-        {
-          "type": "texte",
-          "en": "During  the  week,  two  graphic  designers  and  I were  involved  in designing the  game  controller.",
-          "fr": "Pendant la semaine, deux graphistes et moi avons participé à la conception de la manette du jeu."
-        },
-        {
-          "type": "texte",
-          "en": "We  used  folding  paper  with  wire,  plaster  and sand for the entire design.",
-          "fr": "Nous avons utilisé du papier plié avec du fil de fer, du plâtre et du sable pour toute la conception."
-        },
-        {
-          "type": "titre",
-          "en": "Game Overview",
-          "fr": "Aperçu du jeu",
-          "lien": "https://stephanemurca.myportfolio.com/sunseth"
-        }
-      ],
-      "liens": [
-        {
-          "url": "https://alex-dlt.itch.io/sunseth",
-          "nom": "itch.io"
-        }
-      ],
-      "source": "https://stephanemurca.myportfolio.com/sunseth"
-    },
-    {
-      "id": "criptic",
-      "nom": {
-        "fr": "CriptIc",
-        "en": "CriptIc"
-      },
-      "annee": "2022",
-      "grand": false,
-      "image": {
-        "fichier": "criptic",
-        "alt": {
-          "fr": "Titre Cryptic en blanc devant l'entrée sombre d'une crypte",
-          "en": "Cryptic title in white in front of the dark entrance of a crypt"
-        }
-      },
-      "intitule": {
-        "en": "Game Designer [ CriptIc ]",
-        "fr": "Game Designer [ CriptIc ]"
-      },
-      "fiche": {
-        "en": "1 Month and a half | Unreal | FPS | In Team [ 6 persons ]",
-        "fr": "1 mois et demi | Unreal | FPS | En équipe [ 6 personnes ]"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "Game Concept",
-          "fr": "Concept du jeu"
-        },
-        {
-          "type": "texte",
-          "en": "Cryptic is a first-person horror game where you play as John,  a urbex enthusiast, who  falll in an abandoned crypt, little does he  know,  a  monster  is  living  here. ",
-          "fr": "Cryptic est un jeu d'horreur à la première personne où vous incarnez John, un passionné d'urbex, qui tombe dans une crypte abandonnée ; il ignore qu'un monstre y vit."
-        },
-        {
-          "type": "texte",
-          "en": "You have to use your flashlight to go through the crypt, but you can also use it to push away the monster or resolve puzzles.",
-          "fr": "Vous devez utiliser votre lampe torche pour traverser la crypte, mais vous pouvez aussi vous en servir pour repousser le monstre ou résoudre des énigmes."
-        },
-        {
-          "type": "titre",
-          "en": "My Tasks",
-          "fr": "Mes missions"
-        },
-        {
-          "type": "role",
-          "en": "☀ Game Designer ☀",
-          "fr": "Game Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Documentation",
-          "fr": "Documentation"
-        },
-        {
-          "type": "texte",
-          "en": "Gameplay",
-          "fr": "Gameplay"
-        },
-        {
-          "type": "texte",
-          "en": "Gamefeel",
-          "fr": "Sensations de jeu"
-        },
-        {
-          "type": "texte",
-          "en": "Signs & Feedbacks",
-          "fr": "Signes et retours au joueur"
-        },
-        {
-          "type": "role",
-          "en": "☀ Level Designer ☀",
-          "fr": "Level Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Conception",
-          "fr": "Conception"
-        },
-        {
-          "type": "texte",
-          "en": "Build ",
-          "fr": "Construction"
-        },
-        {
-          "type": "texte",
-          "en": "Environment",
-          "fr": "Environnement"
-        },
-        {
-          "type": "role",
-          "en": "☀ Narrative Designer ☀​​​​​​​",
-          "fr": "Narrative Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Lore",
-          "fr": "Univers"
-        },
-        {
-          "type": "texte",
-          "en": "Notes",
-          "fr": "Notes"
-        },
-        {
-          "type": "role",
-          "en": "☀ Producer ☀",
-          "fr": "Producteur"
-        },
-        {
-          "type": "texte",
-          "en": "Scrum Methodology",
-          "fr": "Méthode Scrum"
-        },
-        {
-          "type": "texte",
-          "en": "Management of the team, tasks & deadlines",
-          "fr": "Gestion de l'équipe, des tâches et des délais"
-        },
-        {
-          "type": "titre",
-          "en": "CRYPTIC Download",
-          "fr": "Télécharger CRYPTIC",
-          "lien": "https://ayouub.itch.io/cryptic"
-        },
-        {
-          "type": "titre",
-          "en": "Additionals Informations",
-          "fr": "Informations complémentaires"
-        },
-        {
-          "type": "texte",
-          "en": "As a huge fan of horror games, I really enjoyed making this game. The main part was to make the player feel fear, he is alone in the dark with his flashlight which turn off really fast.   The monster add more tension to the game and forces the player to be premanently on his guard.",
-          "fr": "En grand fan de jeux d'horreur, j'ai vraiment pris plaisir à faire ce jeu. L'essentiel était de faire ressentir la peur au joueur : il est seul dans le noir avec sa lampe torche, qui s'éteint très vite. Le monstre ajoute de la tension au jeu et force le joueur à être en permanence sur ses gardes."
-        },
-        {
-          "type": "titre",
-          "en": "History",
-          "fr": "Histoire"
-        },
-        {
-          "type": "texte",
-          "en": "John, an avid urbex enthusiast, had a bad fall one night in a small abandoned crypt. ",
-          "fr": "John, un fervent passionné d'urbex, a fait une mauvaise chute une nuit dans une petite crypte abandonnée."
-        },
-        {
-          "type": "texte",
-          "en": "Stranded, John will have to solve various riddles to get out but he is not alone.  Only the lamp will be your ally during this fight.",
-          "fr": "Coincé, John devra résoudre diverses énigmes pour sortir, mais il n'est pas seul. Seule la lampe sera votre alliée pendant ce combat."
-        },
-        {
-          "type": "titre",
-          "en": "Game Overview",
-          "fr": "Aperçu du jeu",
-          "lien": "https://stephanemurca.myportfolio.com/cryptic"
-        },
-        {
-          "type": "titre",
-          "en": "Narrative Design",
-          "fr": "Narrative Design"
-        }
-      ],
-      "liens": [
-        {
-          "url": "https://ayouub.itch.io/cryptic",
-          "nom": "itch.io"
-        }
-      ],
-      "source": "https://stephanemurca.myportfolio.com/cryptic"
-    },
-    {
-      "id": "hades",
-      "nom": {
-        "fr": "Hades, concept de monde ouvert",
-        "en": "Hades, open world concept"
-      },
-      "annee": "2024",
-      "grand": false,
-      "image": {
-        "fichier": "hades",
-        "alt": {
-          "fr": "Visuel abstrait : une flamme dessine les chemins d'un monde ouvert",
-          "en": "Abstract picture: a flame draws the paths of an open world"
-        }
-      },
-      "intitule": {
-        "en": "Game & Level Designer [ Hades ]",
-        "fr": "Game & Level Designer [ Hades ]"
-      },
-      "fiche": {
-        "en": "2 Days | Unreal & Docs | TPS | Alone",
-        "fr": "2 jours | Unreal & Docs | TPS | Seul"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "Hadès Open World Concept",
-          "fr": "Concept de monde ouvert pour Hadès"
-        },
-        {
-          "type": "texte",
-          "en": "In 2 weeks, we had to create and justify the transformation of a well-known game into an open world and then produce a first sketch of a block out.",
-          "fr": "En 2 semaines, nous devions imaginer et justifier la transformation d'un jeu connu en monde ouvert, puis produire une première ébauche de block out."
-        },
-        {
-          "type": "titre",
-          "en": "Game Overview",
-          "fr": "Aperçu du jeu",
-          "lien": "https://stephanemurca.myportfolio.com/level-designer-hades"
-        }
-      ],
-      "liens": [],
-      "source": "https://stephanemurca.myportfolio.com/level-designer-hades"
-    },
-    {
-      "id": "cod-bo3",
-      "nom": {
-        "fr": "Carte sous-marine pour COD BO3",
-        "en": "Underwater map for COD BO3"
-      },
-      "annee": "2024",
-      "grand": false,
-      "image": {
-        "fichier": "cod-bo3",
-        "alt": {
-          "fr": "Visuel abstrait : une flamme sous des lignes d'eau, plan d'une carte à trois voies",
-          "en": "Abstract picture: a flame under lines of water, plan of a three-lane map"
-        }
-      },
-      "intitule": {
-        "en": "Level Designer [ COD BO3 ]",
-        "fr": "Level Designer [ COD BO3 ]"
-      },
-      "fiche": {
-        "en": "2 Weeks | Unreal & Lyra | FPS | Alone",
-        "fr": "2 semaines | Unreal & Lyra | FPS | Seul"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "Concept",
-          "fr": "Concept"
-        },
-        {
-          "type": "texte",
-          "en": "We had  2 weeks  to design a map  that could be added to  one  of  the  FPS  licences we hold dear to  our  hearts.  Having  decided  to  make  the map  for the  BO3  opus. ",
-          "fr": "Nous avions 2 semaines pour concevoir une carte qui pourrait être ajoutée à l'une des licences de FPS chères à notre cœur. J'ai décidé de faire la carte pour l'opus BO3."
-        },
-        {
-          "type": "texte",
-          "en": "First of all I  did  a  lot  of  research  on  existing  maps  from  games  released  by  the licence, on Pinterest for more visual references and a nice mix on  miro  for  a  clearer vision of what I was looking for! ",
-          "fr": "J'ai d'abord fait beaucoup de recherches sur les cartes existantes des jeux sortis par la licence, sur Pinterest pour plus de références visuelles, et un bon mélange sur Miro pour une vision plus claire de ce que je cherchais !"
-        },
-        {
-          "type": "texte",
-          "en": "On reflection, a completely underwater map had never been  done  before.  This  was an opportunity to reuse the underwater passage mechanic,  which was rarely used in maps.  So  I  wanted  to  incorporate  it  into  my  level  as  an  important  LD  element.",
-          "fr": "À la réflexion, une carte entièrement sous-marine n'avait jamais été faite. C'était l'occasion de réutiliser la mécanique de passage sous l'eau, rarement utilisée dans les cartes. J'ai donc voulu l'intégrer à mon niveau comme un élément important du level design."
-        },
-        {
-          "type": "texte",
-          "en": "So, after many iterations and presentations of my map, it takes the form I'd imagined!",
-          "fr": "Ainsi, après de nombreuses itérations et présentations de ma carte, elle a pris la forme que j'avais imaginée !"
-        },
-        {
-          "type": "titre",
-          "en": "My Tasks",
-          "fr": "Mes missions"
-        },
-        {
-          "type": "role",
-          "en": "☀ Level Designer ☀",
-          "fr": "Level Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Research & Inspirations",
-          "fr": "Recherches et inspirations"
-        },
-        {
-          "type": "texte",
-          "en": "Conceptions & Schematisations",
-          "fr": "Conceptions et schémas"
-        },
-        {
-          "type": "texte",
-          "en": "Build & Iterations​​​​​​​",
-          "fr": "Construction et itérations"
-        },
-        {
-          "type": "titre",
-          "en": "Level Overview",
-          "fr": "Aperçu du niveau",
-          "lien": "https://stephanemurca.myportfolio.com/level-designer-cod-bo3"
-        }
-      ],
-      "liens": [],
-      "source": "https://stephanemurca.myportfolio.com/level-designer-cod-bo3"
-    },
-    {
-      "id": "tests",
-      "nom": {
-        "fr": "Tests de Game et Level Design",
-        "en": "Game and Level Design tests"
-      },
-      "annee": "2024",
-      "grand": false,
-      "image": {
-        "fichier": "tests",
-        "alt": {
-          "fr": "Organigramme que j'ai construit pour analyser les activités de Stardew Valley, en branches blanches sur fond noir",
-          "en": "Flowchart I built to analyse the activities of Stardew Valley, white branches on black"
-        }
-      },
-      "intitule": {
-        "en": "Game & Level Design [ Tests ]",
-        "fr": "Game & Level Design [ Tests ]"
-      },
-      "fiche": {
-        "en": "5 Days | Slide & Doc | Tests | Alone",
-        "fr": "5 jours | Slide & Doc | Tests | Seul"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "DAY 1",
-          "fr": "JOUR 1"
-        },
-        {
-          "type": "texte",
-          "en": "Given random constraints, we had 2h30 to come up with a clear concept and  explain  it  concisely,  as  well as  being  clear  about  our  intentions.",
-          "fr": "À partir de contraintes tirées au hasard, nous avions 2 h 30 pour trouver un concept clair et l'expliquer de façon concise, tout en étant clairs sur nos intentions."
-        },
-        {
-          "type": "titre",
-          "en": "DAY 2",
-          "fr": "JOUR 2"
-        },
-        {
-          "type": "texte",
-          "en": "I had one day to create a dungeon for Zelda Link of the Past. I needed time to immerse myself in the game and establish  as many rules  and rooms  as possible that  resembled the  dungeons  in the  original game.",
-          "fr": "J'avais une journée pour créer un donjon pour Zelda Link of the Past. Il m'a fallu du temps pour m'immerger dans le jeu et établir autant de règles et de salles que possible, proches des donjons du jeu original."
-        },
-        {
-          "type": "texte",
-          "en": "1",
-          "fr": "1"
-        },
-        {
-          "type": "texte",
-          "en": "2",
-          "fr": "2"
-        },
-        {
-          "type": "titre",
-          "en": "Stardew Valley",
-          "fr": "Stardew Valley"
-        },
-        {
-          "type": "titre",
-          "en": "DAY 3",
-          "fr": "JOUR 3"
-        },
-        {
-          "type": "texte",
-          "en": "I've had a day to answer these 5 questions as best I can. The most complicated exercises were the flowchart on Stardew Valley,  which  required   an   in-depth  knowledge   of  the  game  as  well   as  a  good   overall  vision   of  the  gameplay. ",
-          "fr": "J'ai eu une journée pour répondre de mon mieux à ces 5 questions. L'exercice le plus compliqué était l'organigramme sur Stardew Valley, qui demandait une connaissance approfondie du jeu ainsi qu'une bonne vision d'ensemble du gameplay."
-        },
-        {
-          "type": "texte",
-          "en": "The creation  of a card game,  consisting  solely  of cards  1 to 13,  a pen and  a notebook,  was harder  than expected  and required me to really think about the intention I wanted to convey through this concept.",
-          "fr": "La création d'un jeu de cartes, composé uniquement des cartes 1 à 13, d'un stylo et d'un carnet, a été plus difficile que prévu et m'a obligé à vraiment réfléchir à l'intention que je voulais transmettre à travers ce concept."
-        }
-      ],
-      "garde": {
-        "fr": "Découper un jeu entier en organigramme, c'est déjà modéliser : quelles briques, quels liens, dans quel ordre.",
-        "en": "Breaking a whole game into a flowchart is already modelling: which blocks, which links, in which order."
-      },
-      "liens": [],
-      "source": "https://stephanemurca.myportfolio.com/game-level-design-tests"
-    },
-    {
-      "id": "far-cry",
-      "nom": {
-        "fr": "Niveau Far Cry 5",
-        "en": "Far Cry 5 level"
-      },
-      "annee": "2022",
-      "grand": false,
-      "image": {
-        "fichier": "far-cry",
-        "alt": {
-          "fr": "Mon niveau dans l'éditeur de Far Cry 5 : une forêt de nuit, un camp éclairé par un feu",
-          "en": "My level in the Far Cry 5 editor: a forest at night, a camp lit by a fire"
-        }
-      },
-      "intitule": {
-        "en": "Level Designer [ Far Cry ]",
-        "fr": "Level Designer [ Far Cry ]"
-      },
-      "fiche": {
-        "en": "1 Week | Far Cry 5 Editor | FPS | Alone",
-        "fr": "1 semaine | Éditeur de Far Cry 5 | FPS | Seul"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "My Tasks",
-          "fr": "Mes missions"
-        },
-        {
-          "type": "role",
-          "en": "☀ Level Designer ☀",
-          "fr": "Level Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Conception",
-          "fr": "Conception"
-        },
-        {
-          "type": "texte",
-          "en": "Build ",
-          "fr": "Construction"
-        },
-        {
-          "type": "texte",
-          "en": "Environment",
-          "fr": "Environnement"
-        },
-        {
-          "type": "titre",
-          "en": "Additionals Informations​​​​​​​",
-          "fr": "Informations complémentaires"
-        },
-        {
-          "type": "texte",
-          "en": "This level was created using the Far Cry 5 level editor.  My greatest discovery  was  the environmental  storytelling  expressed  through the atmosphere of the forest, the mood of the night and the fear of ending up like those lifeless bodies hanging from the tree. ",
-          "fr": "Ce niveau a été créé avec l'éditeur de niveaux de Far Cry 5. Ma plus grande découverte a été la narration environnementale, exprimée par l'atmosphère de la forêt, l'ambiance de la nuit et la peur de finir comme ces corps sans vie pendus à l'arbre."
-        },
-        {
-          "type": "texte",
-          "en": "I also wanted  the player  to feel  the gulf  that separates  him from the   enemies;   he's   alone  against  everyone  and  has  to remain discreet if he wants to take down his 2 targets without alerting the whole camp.",
-          "fr": "Je voulais aussi que le joueur ressente le gouffre qui le sépare des ennemis ; il est seul contre tous et doit rester discret s'il veut éliminer ses 2 cibles sans alerter tout le camp."
-        }
-      ],
-      "liens": [],
-      "source": "https://stephanemurca.myportfolio.com/far-cry"
-    },
-    {
-      "id": "portal-2",
-      "nom": {
-        "fr": "Salles de test Portal 2",
-        "en": "Portal 2 test rooms"
-      },
-      "annee": "2021",
-      "grand": false,
-      "image": {
-        "fichier": "portal-2",
-        "alt": {
-          "fr": "Ma salle de test vue dans l'éditeur de Portal 2 : murs blancs, plateformes et émetteurs de laser",
-          "en": "My test room seen in the Portal 2 editor: white walls, platforms and laser emitters"
-        }
-      },
-      "intitule": {
-        "en": "Level Designer [ Portal 2 ]",
-        "fr": "Level Designer [ Portal 2 ]"
-      },
-      "fiche": {
-        "en": "1 Week | Portal 2 Editor | FPS | Alone",
-        "fr": "1 semaine | Éditeur de Portal 2 | FPS | Seul"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "My Tasks",
-          "fr": "Mes missions"
-        },
-        {
-          "type": "role",
-          "en": "☀ Level Designer ☀",
-          "fr": "Level Designer"
-        },
-        {
-          "type": "texte",
-          "en": "Conception",
-          "fr": "Conception"
-        },
-        {
-          "type": "texte",
-          "en": "Build ",
-          "fr": "Construction"
-        },
-        {
-          "type": "titre",
-          "en": "Additionals Informations​​​​​​​",
-          "fr": "Informations complémentaires"
-        },
-        {
-          "type": "texte",
-          "en": "In teams of 4,  we had to create four test rooms based on  the same game ingredient: the laser! We determined the levels of difficulty and then I was in charge of designing level 3. ",
-          "fr": "En équipe de 4, nous devions créer quatre salles de test basées sur le même ingrédient de jeu : le laser ! Nous avons déterminé les niveaux de difficulté, puis j'étais chargé de concevoir le niveau 3."
-        },
-        {
-          "type": "texte",
-          "en": "I also introduce the excursion  funnel for the last level.  The aim is to allow players  to reuse  their  thermal  discouragement  beams  throughout  the room,  using  the  45°  walls  and  the  antigravity  of  the  beams  to  move around.",
-          "fr": "J'introduis aussi l'entonnoir d'excursion pour le dernier niveau. Le but est de permettre aux joueurs de réutiliser leurs rayons thermiques de découragement dans toute la salle, en se servant des murs à 45° et de l'antigravité des faisceaux pour se déplacer."
-        }
-      ],
-      "liens": [],
-      "source": "https://stephanemurca.myportfolio.com/portal"
-    },
-    {
-      "id": "one-page",
-      "nom": {
-        "fr": "One Page Concept",
-        "en": "One Page Concept"
-      },
-      "annee": "2024",
-      "grand": false,
-      "image": {
-        "fichier": "one-page",
-        "alt": {
-          "fr": "Couverture de ma série One Page Concept : un livre bleu et or marqué d'un S",
-          "en": "Cover of my One Page Concept series: a blue and gold book marked with an S"
-        }
-      },
-      "intitule": {
-        "en": "Game Designer [ One Page Concept! ]",
-        "fr": "Game Designer [ One Page Concept! ]"
-      },
-      "fiche": {
-        "en": "No time limit | Photoshop | Alone",
-        "fr": "Sans limite de temps | Photoshop | Seul"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "The way I see it!",
-          "fr": "Ma façon de voir !"
-        },
-        {
-          "type": "texte",
-          "en": "Here you can see the games that have had the biggest impact on me. In just one little page, I try to analyse the concept of the game and its USP, report my progress and style on the game in question and, finally, its strong points and what I think could be improved! As a bonus, I'll tell you a few amusing things that I still think about today. xD",
-          "fr": "Vous pouvez voir ici les jeux qui m'ont le plus marqué. En une seule petite page, j'essaie d'analyser le concept du jeu et son USP, je raconte ma progression et mon style sur le jeu en question et, enfin, ses points forts et ce qui, selon moi, pourrait être amélioré ! En bonus, je vous raconte quelques choses amusantes auxquelles je pense encore aujourd'hui. xD"
-        },
-        {
-          "type": "titre",
-          "en": "2025 Series",
-          "fr": "Série 2025",
-          "lien": "https://stephanemurca.myportfolio.com/game-designer-one-page-concept"
-        },
-        {
-          "type": "titre",
-          "en": "2024 Series",
-          "fr": "Série 2024",
-          "lien": "https://stephanemurca.myportfolio.com/game-designer-one-page-concept"
-        }
-      ],
-      "liens": [],
-      "source": "https://stephanemurca.myportfolio.com/game-designer-one-page-concept"
-    },
-    {
-      "id": "amv",
-      "nom": {
-        "fr": "Montage vidéo AMV",
-        "en": "AMV video editing"
-      },
-      "annee": "2024",
-      "grand": false,
-      "image": {
-        "fichier": "amv",
-        "alt": {
-          "fr": "Couverture « Video Editor | AMV » : une voie ferrée file vers une lumière au bout du tunnel",
-          "en": "Cover “Video Editor | AMV”: a railway runs to a light at the end of a tunnel"
-        }
-      },
-      "intitule": {
-        "en": "Video Editor [ AMV ]",
-        "fr": "Monteur vidéo [ AMV ]"
-      },
-      "fiche": {
-        "en": "No Time Limits | Alone | Premier Pro & After Effects",
-        "fr": "Sans limite de temps | Seul | Premiere Pro & After Effects"
-      },
-      "blocs": [
-        {
-          "type": "titre",
-          "en": "After Effects Discovery",
-          "fr": "Découverte d'After Effects"
-        },
-        {
-          "type": "texte",
-          "en": "I made this video  to highlight the energy  we devote to a project or a passion.  This idea is symbolised here by a flame  that can be seen throughout the montage. Like a discovery or a new interest, this flame begins with intensity, bursts into flame, and drives us to throw ourselves fervently into the unknown.  But,  like our initial enthusiasm,  it is often shaken by doubt,  failure or loss of desire.  And yet,  with a little stubbornness, we manage to overcome these obstacles and follow through on our aspirations. And it is this perseverance, this refusal to give up, that nourishes our pride and gives us deep satisfaction.",
-          "fr": "J'ai fait cette vidéo pour mettre en valeur l'énergie que l'on consacre à un projet ou à une passion. Cette idée est symbolisée ici par une flamme que l'on voit tout au long du montage. Comme une découverte ou un nouvel intérêt, cette flamme commence avec intensité, s'embrase et nous pousse à nous jeter avec ferveur dans l'inconnu. Mais, comme notre enthousiasme de départ, elle est souvent ébranlée par le doute, l'échec ou la perte de désir. Et pourtant, avec un peu d'obstination, nous parvenons à surmonter ces obstacles et à aller au bout de nos aspirations. Et c'est cette persévérance, ce refus d'abandonner, qui nourrit notre fierté et nous donne une profonde satisfaction."
-        },
-        {
-          "type": "texte",
-          "en": "Anime: ZOM 100: Bucket List of the Dead",
-          "fr": "Anime : ZOM 100: Bucket List of the Dead"
-        },
-        {
-          "type": "texte",
-          "en": "Sound: I Like Me Better (rnbass) - lauv [audio edit] Quitezy",
-          "fr": "Son : I Like Me Better (rnbass) - lauv [audio edit] Quitezy"
-        },
-        {
-          "type": "texte",
-          "en": "I made all the videos for my projects on premiere pro. So I also wanted to try my hand at AMV (Anime Music Video). It's the first time I've played with so many effects, here's the list: Transformation, Lens Warp, Gaussian Blur, Lumetri Colour, Brightness & Contrast, Find Edges, Tints, VR Glow, 4-colour Gradient, Offset, Progressive Wave and of course Opacity 😁",
-          "fr": "J'ai fait toutes les vidéos de mes projets sur Premiere Pro. J'ai donc aussi voulu m'essayer à l'AMV (Anime Music Video). C'est la première fois que je joue avec autant d'effets, en voici la liste : Transformation, Déformation de l'objectif, Flou gaussien, Couleur Lumetri, Luminosité et contraste, Tracé des contours, Teintes, Lueur VR, Dégradé 4 couleurs, Décalage, Onde progressive et bien sûr Opacité"
-        },
-        {
-          "type": "texte",
-          "en": "A cute penguin animated on Photoshop (I love it ❤️) ",
-          "fr": "Un pingouin mignon animé sur Photoshop (je l'adore)"
-        }
-      ],
-      "liens": [],
-      "source": "https://stephanemurca.myportfolio.com/video-editor"
+     "cle": "studio",
+     "fr": "Shadow Studio",
+     "en": "Shadow Studio"
     }
-  ]
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Les nouveaux joueurs avaient besoin d'être mieux guidés, dans les menus comme dans les niveaux.",
+     "en": "New players needed better guidance, in the menus and in the levels."
+    },
+    "fait": {
+     "fr": "J'ai repensé les menus et l'aventure 1, créé les quêtes et les coffres, animé les monstres et réglé leur apparition.",
+     "en": "I redesigned the menus and adventure 1, created the quests and chests, animated the monsters and set their spawns."
+    },
+    "resultat": {
+     "fr": "Une navigation refaite, des monstres placés dans les 3 aventures, et un rythme équilibré par des phases de tests.",
+     "en": "A new navigation, monsters placed in the 3 adventures, and a pace balanced with test phases."
+    }
+   },
+   "carte": "shadowaxe-carte",
+   "extrait": "shadowaxe-presentation-extrait",
+   "banniere": "shadowaxe-carte",
+   "contenu": [
+    {
+     "type": "titre",
+     "en": "Video presentation",
+     "fr": "Présentation vidéo"
+    },
+    {
+     "type": "video",
+     "nom": "shadowaxe-presentation"
+    },
+    {
+     "type": "titre",
+     "en": "Skyblock Diagram",
+     "fr": "Schéma du SkyBlock"
+    },
+    {
+     "type": "texte",
+     "en": "Players can farm/hunt/mine/fish to sell their resources for money and gain experience to join adventure mode, accessible from the portal, to improve these different gameplays. ",
+     "fr": "Les joueurs peuvent cultiver, chasser, miner et pêcher pour vendre leurs ressources contre de l'argent et gagner de l'expérience, afin de rejoindre le mode aventure, accessible depuis le portail, et d'améliorer ces différents gameplays."
+    },
+    {
+     "type": "images",
+     "noms": [
+      "shadowaxe-schema"
+     ]
+    },
+    {
+     "type": "titre",
+     "en": "Chest Cycle - Challenge/Reward",
+     "fr": "Cycle de coffres - Défi/Récompense"
+    },
+    {
+     "type": "texte",
+     "en": "We have implemented quests linked to each gameplay mode to effectively guide players in their early stages. The chest system ensures an attractive flow of rewards for new players, tailored to each player's unique progression.",
+     "fr": "Nous avons mis en place des quêtes liées à chaque mode de jeu pour guider efficacement les joueurs dans leurs premiers pas. Le système de coffres assure un flux attractif de récompenses pour les nouveaux joueurs, adapté à la progression propre à chacun."
+    },
+    {
+     "type": "boucle",
+     "nom": "shadowaxe-coffre"
+    },
+    {
+     "type": "images",
+     "noms": [
+      "shadowaxe-cycle"
+     ]
+    },
+    {
+     "type": "titre",
+     "en": "UX/UI  Redesign",
+     "fr": "Refonte de l'UX/UI"
+    },
+    {
+     "type": "texte",
+     "en": "I redesigned the entire navigation system, optimising the player's journey. I worked on the hierarchy and order of access to information, while paying attention to the visual aspect and ensuring a consistent layout of the buttons.",
+     "fr": "J'ai repensé tout le système de navigation, en optimisant le parcours du joueur. J'ai travaillé sur la hiérarchie et l'ordre d'accès à l'information, tout en soignant l'aspect visuel et en gardant une disposition cohérente des boutons."
+    },
+    {
+     "type": "texte",
+     "en": "(The prototype view is on the figma link.)",
+     "fr": "(Le prototype est visible sur le lien Figma.)"
+    },
+    {
+     "type": "doc",
+     "nom": "shadowaxe-figma",
+     "url": "https://embed.figma.com/design/XBgbHP2p7ITQ4j8Js1vDgP/Shadowaxe-UI-UX?node-id=0-1&embed-host=share",
+     "titre": {
+      "fr": "Prototype des menus, sur Figma",
+      "en": "Menu prototype, on Figma"
+     }
+    },
+    {
+     "type": "video",
+     "nom": "shadowaxe-interface"
+    },
+    {
+     "type": "titre",
+     "en": "Level Design",
+     "fr": "Level Design"
+    },
+    {
+     "type": "texte",
+     "en": "La première aventure a vu une refonte de son level design pour une meilleure navigation, avec une explication de mes choix dans le document juste en dessous.​​​​​​​",
+     "fr": "La première aventure a vu une refonte de son level design pour une meilleure navigation, avec une explication de mes choix dans le document juste en dessous.",
+     "original": "fr",
+     "traduction_en": "The level design of the first adventure was reworked for better navigation, with an explanation of my choices in the document just below."
+    },
+    {
+     "type": "doc",
+     "nom": "shadowaxe-doc-niveau",
+     "url": "https://docs.google.com/presentation/d/e/2PACX-1vRTj7_9vSvE_-0m72qpmPsaNd0o_4vcixt81w-D-ZHrmW-6eG79NLGagNRLAIFgJVWgp8FUkxM284Wz/pubembed?start=true&loop=true&delayms=5000",
+     "titre": {
+      "fr": "LD - 1st Adventure",
+      "en": "LD - 1st Adventure"
+     }
+    },
+    {
+     "type": "images",
+     "noms": [
+      "shadowaxe-aventure"
+     ]
+    },
+    {
+     "type": "titre",
+     "en": "Game Artist",
+     "fr": "Game Artist"
+    },
+    {
+     "type": "texte",
+     "en": "Once the LDs of the three adventures were validated, I was able to choose the mob models I wanted to integrate in order to populate each adventure consistently. I then designed the models by assembling, rigging, and animating them (idle, walk, and attack for the basic ones, plus one or two specific animations for the more powerful mobs).",
+     "fr": "Une fois les level designs des trois aventures validés, j'ai pu choisir les modèles de mobs que je voulais intégrer afin de peupler chaque aventure de façon cohérente. J'ai ensuite conçu les modèles en les assemblant, en créant leur squelette et en les animant (repos, marche et attaque pour les plus simples, plus une ou deux animations spécifiques pour les mobs les plus puissants)."
+    },
+    {
+     "type": "video",
+     "nom": "shadowaxe-mobs-1"
+    },
+    {
+     "type": "video",
+     "nom": "shadowaxe-mobs-2"
+    },
+    {
+     "type": "titre",
+     "en": "Game Programmer",
+     "fr": "Game Programmer"
+    },
+    {
+     "type": "texte",
+     "en": "Once the mobs and level design were set, I had to configure their spawns and manage their behaviors across the 3 adventures by getting familiar with .YAML and creating it directly on our ShadowAxe server.",
+     "fr": "Une fois les mobs et le level design fixés, j'ai dû configurer leurs apparitions et gérer leurs comportements dans les 3 aventures, en me familiarisant avec le .YAML et en le créant directement sur notre serveur ShadowAxe."
+    },
+    {
+     "type": "texte",
+     "en": "Here’s the only part I can show you 😉, as the spawners remain secret for confidentiality reasons.",
+     "fr": "Voici la seule partie que je peux vous montrer, car les spawners restent secrets pour des raisons de confidentialité."
+    },
+    {
+     "type": "images",
+     "noms": [
+      "shadowaxe-code"
+     ]
+    }
+   ],
+   "galerie": [
+    "shadowaxe"
+   ],
+   "liens": []
+  },
+  {
+   "id": "clean-history",
+   "slug": "clean-history",
+   "source": "ancien portfolio, page « game-designer-clean-history », textes et médias de Stéphane",
+   "nom": {
+    "fr": "Clean History",
+    "en": "Clean History"
+   },
+   "annee": {
+    "fr": "2024 à 2025",
+    "en": "2024 to 2025"
+   },
+   "intitule": {
+    "en": "Game Designer [ Clean History ]",
+    "fr": "Game Designer [ Clean History ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "1 an et demi",
+     "en": "1.5 Year"
+    },
+    {
+     "cle": "outils",
+     "fr": "Unreal & Oculus",
+     "en": "Unreal & Occulus"
+    },
+    {
+     "cle": "genre",
+     "fr": "VR",
+     "en": "VR"
+    },
+    {
+     "cle": "equipe",
+     "fr": "En équipe [ 14 personnes ]",
+     "en": "In Team [ 14 Persons ]"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Rendre le nettoyage clair et amusant demandait plus de temps que nous n'en avions.",
+     "en": "Making cleaning clear and fun took more time than we had."
+    },
+    "fait": {
+     "fr": "Les playtests ont montré que les joueurs préféraient casser. Nous avons changé tout le concept.",
+     "en": "Playtests showed that players liked breaking things more. We changed the whole concept."
+    },
+    "resultat": {
+     "fr": "Un nouveau jeu, The Last Shift, avec plus d'interactions, de signes et de retours. Clean History a été sélectionné à Laval Virtual.",
+     "en": "A new game, The Last Shift, with more interactions, signs and feedbacks. Clean History was selected at Laval Virtual."
+    }
+   },
+   "carte": "clean-history",
+   "extrait": "clean-history-last-shift-extrait",
+   "banniere": "clean-history",
+   "contenu": [
+    {
+     "type": "titre",
+     "en": "New Game Concept!",
+     "fr": "Nouveau concept de jeu !"
+    },
+    {
+     "type": "titre",
+     "en": "Clean History: The Last Shift",
+     "fr": "Clean History : The Last Shift"
+    },
+    {
+     "type": "texte",
+     "en": "Fired by your company, you've decided to return to the scenes you've  cleaned  up  in  the  past,  to  destroy  everything  and  take revenge on employers too stingy to pay you your salary.",
+     "fr": "Licencié par votre entreprise, vous avez décidé de retourner sur les scènes que vous avez nettoyées par le passé, pour tout détruire et vous venger d'employeurs trop radins pour vous payer votre salaire."
+    },
+    {
+     "type": "video",
+     "nom": "clean-history-last-shift"
+    },
+    {
+     "type": "titre",
+     "en": "Why this change?",
+     "fr": "Pourquoi ce changement ?"
+    },
+    {
+     "type": "texte",
+     "en": "Making cleaning understandable and fun, and implementing it into the  gameplay  flow,  took  more  time  than  we  had.  Our  playtest phases  revealed  that  the  player  really  enjoyed  dismembering, breaking and burning. So we completely changed our approach in order to favour the experience, and we applied ourselves to adding interactions,  signs  &  feedbacks,  side  quests,  and  created  the beginnings of a juicy scoring system.",
+     "fr": "Rendre le nettoyage compréhensible et amusant, et l'intégrer au rythme du jeu, demandait plus de temps que nous n'en avions. Nos phases de playtest ont révélé que le joueur aimait vraiment démembrer, casser et brûler. Nous avons donc complètement changé d'approche pour privilégier l'expérience, et nous nous sommes appliqués à ajouter des interactions, des signes et retours, des quêtes secondaires, et nous avons créé les débuts d'un système de score savoureux."
+    },
+    {
+     "type": "video",
+     "nom": "clean-history-gameplay"
+    },
+    {
+     "type": "titre",
+     "en": "Old Concept",
+     "fr": "Ancien concept"
+    },
+    {
+     "type": "images",
+     "noms": [
+      "clean-history-one-page"
+     ]
+    },
+    {
+     "type": "video",
+     "nom": "clean-history-ancien"
+    },
+    {
+     "type": "titre",
+     "en": "Old Game Overview",
+     "fr": "Aperçu de l'ancien jeu"
+    },
+    {
+     "type": "doc",
+     "nom": "clean-history-doc-apercu",
+     "url": "https://docs.google.com/presentation/d/e/2PACX-1vSrshLO62-v2ZdejJw2G5t0zBwnZoA-z6ujI68oQX7zpNQ7kg4-FxfqN3Mi0rt4I4QrVyyqgDlxp5yT/embed?start=false&loop=true&delayms=5000",
+     "titre": {
+      "fr": "Game Overview",
+      "en": "Game Overview"
+     }
+    },
+    {
+     "type": "titre",
+     "en": "RCP & CB",
+     "fr": "RCP et CB"
+    },
+    {
+     "type": "doc",
+     "nom": "clean-history-doc-rcp",
+     "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQhImZbi8mHh3NvfECv_BJK7tyZA2ZQGpO7rGKs1wvIjz0sY_gLsuyYDRlc366U1bsEhWHKd0q19r0_/pubhtml?widget=true&headers=false",
+     "titre": {
+      "fr": "RCP, Rational Conception Process",
+      "en": "RCP, Rational Conception Process"
+     }
+    },
+    {
+     "type": "doc",
+     "nom": "clean-history-doc-cb",
+     "url": "https://docs.google.com/presentation/d/e/2PACX-1vSaJ0Uv610q2neuhn8IUCbA9UY6vd1DsH6XIU5aE3rOXxn0_-9m-XSFFGJyT0ciE5WxGSOhVx2dO9pd/embed?start=false&loop=true&delayms=5000",
+     "titre": {
+      "fr": "Creative Brief, Body manipulation",
+      "en": "Creative Brief, Body manipulation"
+     }
+    }
+   ],
+   "galerie": [
+    "clean-history-affiche",
+    "clean-history-lieu-1",
+    "clean-history-lieu-2",
+    "clean-history-lieu-3",
+    "clean-history-lieu-4",
+    "clean-history-lieu-5",
+    "clean-history-lieu-6",
+    "clean-history-lieu-7"
+   ],
+   "liens": []
+  },
+  {
+   "id": "emergence",
+   "slug": "the-emergence-vr",
+   "source": "ancien portfolio, page « game-designer-the-emergence-vr », textes et médias de Stéphane",
+   "nom": {
+    "fr": "The Emergence VR",
+    "en": "The Emergence VR"
+   },
+   "annee": "2024",
+   "intitule": {
+    "en": "Game Designer [ The Emergence VR ]",
+    "fr": "Game Designer [ The Emergence VR ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "3 semaines",
+     "en": "3 Weeks"
+    },
+    {
+     "cle": "outils",
+     "fr": "Unreal & Oculus",
+     "en": "Unreal & Occulus"
+    },
+    {
+     "cle": "genre",
+     "fr": "VR",
+     "en": "VR"
+    },
+    {
+     "cle": "equipe",
+     "fr": "En équipe [ 11 personnes ]",
+     "en": "In Team [ 11 Persons ]"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Créer en deux semaines un jeu VR sur une peur humaine.",
+     "en": "Create a VR game about a human fear in two weeks."
+    },
+    "fait": {
+     "fr": "Nous avons choisi la peur des profondeurs, dans un sous-marin en train d'être submergé. J'ai travaillé le gameplay, les niveaux et les tests.",
+     "en": "We chose the fear of deep water, in a submarine that is being flooded. I worked on the gameplay, the levels and the tests."
+    },
+    "resultat": {
+     "fr": "Un jeu présenté au grand public à Laval Virtual, et disponible sur itch.io.",
+     "en": "A game shown to the public at Laval Virtual, and available on itch.io."
+    }
+   },
+   "carte": "emergence",
+   "extrait": "emergence-explications-extrait",
+   "banniere": "emergence",
+   "contenu": [
+    {
+     "type": "video",
+     "nom": "emergence-bande-annonce"
+    },
+    {
+     "type": "titre",
+     "en": "Concept",
+     "fr": "Concept"
+    },
+    {
+     "type": "texte",
+     "en": "We had 2 weeks to create a VR game dealing with the phobias or fears that humans can experience. Our team was particularly receptive to thalassophobia, which led us to design the game in a submarine in the process of being submerged. ",
+     "fr": "Nous avions 2 semaines pour créer un jeu VR traitant des phobies ou des peurs que peuvent vivre les humains. Notre équipe était particulièrement sensible à la thalassophobie, ce qui nous a amenés à concevoir le jeu dans un sous-marin en train d'être submergé."
+    },
+    {
+     "type": "texte",
+     "en": "A lot of thought went into how to oppress the player.  It was  a real design  challenge to make it credible and highly immersive. And we succeeded, as we were even lucky enough to be selected to present our game to the  general  public  at  Laval  Virtual!",
+     "fr": "Nous avons beaucoup réfléchi à la façon d'oppresser le joueur. C'était un vrai défi de design de rendre cela crédible et très immersif. Et nous avons réussi, puisque nous avons même eu la chance d'être sélectionnés pour présenter notre jeu au grand public à Laval Virtual !"
+    },
+    {
+     "type": "video",
+     "nom": "emergence-explications"
+    },
+    {
+     "type": "titre",
+     "en": "My tasks !",
+     "fr": "Mes missions !"
+    },
+    {
+     "type": "role",
+     "en": "☀ Game Designer ☀",
+     "fr": "Game Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Documentation",
+     "fr": "Documentation"
+    },
+    {
+     "type": "texte",
+     "en": "Gameplay",
+     "fr": "Gameplay"
+    },
+    {
+     "type": "texte",
+     "en": "Gamefeel",
+     "fr": "Sensations de jeu"
+    },
+    {
+     "type": "texte",
+     "en": "Signs & Feedbacks",
+     "fr": "Signes et retours au joueur"
+    },
+    {
+     "type": "role",
+     "en": "☀ Level Designer ☀",
+     "fr": "Level Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Conceptions & Schematisations",
+     "fr": "Conceptions et schémas"
+    },
+    {
+     "type": "texte",
+     "en": "Build & Iterations",
+     "fr": "Construction et itérations"
+    },
+    {
+     "type": "role",
+     "en": "☀ QA Testing ☀",
+     "fr": "Test qualité (QA)"
+    },
+    {
+     "type": "texte",
+     "en": "Regression Phase",
+     "fr": "Phase de régression"
+    },
+    {
+     "type": "titre",
+     "en": "Available on itch.io!",
+     "fr": "Disponible sur itch.io !",
+     "lien": "https://tos927.itch.io/the-emergence-vr"
+    },
+    {
+     "type": "titre",
+     "en": "One Page Concept",
+     "fr": "Concept en une page"
+    },
+    {
+     "type": "images",
+     "noms": [
+      "emergence-one-page"
+     ]
+    }
+   ],
+   "galerie": [
+    "emergence"
+   ],
+   "liens": [
+    {
+     "nom": {
+      "fr": "Voir le jeu sur itch.io",
+      "en": "See the game on itch.io"
+     },
+     "url": "https://tos927.itch.io/the-emergence-vr"
+    }
+   ]
+  },
+  {
+   "id": "hades",
+   "slug": "hades",
+   "source": "ancien portfolio, page « level-designer-hades », textes et médias de Stéphane",
+   "nom": {
+    "fr": "Hades, concept de monde ouvert",
+    "en": "Hades, open world concept"
+   },
+   "annee": "2024",
+   "intitule": {
+    "en": "Game & Level Designer [ Hades ]",
+    "fr": "Game & Level Designer [ Hades ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "2 jours",
+     "en": "2 Days"
+    },
+    {
+     "cle": "outils",
+     "fr": "Unreal & Docs",
+     "en": "Unreal & Docs"
+    },
+    {
+     "cle": "genre",
+     "fr": "TPS",
+     "en": "TPS"
+    },
+    {
+     "cle": "equipe",
+     "fr": "Seul",
+     "en": "Alone"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Transformer un jeu connu en monde ouvert, et justifier chaque choix.",
+     "en": "Turn a famous game into an open world, and explain each choice."
+    },
+    "fait": {
+     "fr": "J'ai imaginé le concept, écrit le document, puis construit un premier block out sous Unreal.",
+     "en": "I imagined the concept, wrote the document, then built a first block out in Unreal."
+    },
+    "resultat": {
+     "fr": "Un niveau que l'on peut parcourir de bout en bout, et sa présentation complète.",
+     "en": "A level you can walk through from start to end, and its full presentation."
+    }
+   },
+   "carte": "hades-carte",
+   "extrait": "hades-parcours-extrait",
+   "banniere": "hades-carte",
+   "contenu": [
+    {
+     "type": "video",
+     "nom": "hades-parcours"
+    },
+    {
+     "type": "titre",
+     "en": "Hadès Open World Concept",
+     "fr": "Concept de monde ouvert pour Hadès"
+    },
+    {
+     "type": "texte",
+     "en": "In 2 weeks, we had to create and justify the transformation of a well-known game into an open world and then produce a first sketch of a block out.",
+     "fr": "En 2 semaines, nous devions imaginer et justifier la transformation d'un jeu connu en monde ouvert, puis produire une première ébauche de block out."
+    },
+    {
+     "type": "boucle",
+     "nom": "hades-asphodel"
+    },
+    {
+     "type": "titre",
+     "en": "Game Overview",
+     "fr": "Aperçu du jeu"
+    },
+    {
+     "type": "doc",
+     "nom": "hades-doc",
+     "url": "https://docs.google.com/presentation/d/1yIpIC8r9rgG4wr2Si7Z6D2cDX9nUpQS4HnmARF0LLv8/embed?start=false&loop=false&delayms=5000",
+     "titre": {
+      "fr": "Zagreus Ascension",
+      "en": "Zagreus Ascension"
+     }
+    }
+   ],
+   "galerie": [],
+   "liens": []
+  },
+  {
+   "id": "cod-bo3",
+   "slug": "cod-bo3",
+   "source": "ancien portfolio, page « level-designer-cod-bo3 », textes et médias de Stéphane",
+   "nom": {
+    "fr": "Carte sous-marine pour COD BO3",
+    "en": "Underwater map for COD BO3"
+   },
+   "annee": "2024",
+   "intitule": {
+    "en": "Level Designer [ COD BO3 ]",
+    "fr": "Level Designer [ COD BO3 ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "2 semaines",
+     "en": "2 Weeks"
+    },
+    {
+     "cle": "outils",
+     "fr": "Unreal & Lyra",
+     "en": "Unreal & Lyra"
+    },
+    {
+     "cle": "genre",
+     "fr": "FPS",
+     "en": "FPS"
+    },
+    {
+     "cle": "equipe",
+     "fr": "Seul",
+     "en": "Alone"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Concevoir en deux semaines une carte qui pourrait rejoindre une licence de FPS.",
+     "en": "Design in two weeks a map that could be added to an FPS licence."
+    },
+    "fait": {
+     "fr": "Après des recherches sur les cartes existantes, j'ai imaginé une carte entièrement sous-marine, autour du passage sous l'eau.",
+     "en": "After research on existing maps, I imagined a map that is fully underwater, built around going under the water."
+    },
+    "resultat": {
+     "fr": "Une carte jouable sous Unreal et Lyra, affinée après de nombreuses itérations.",
+     "en": "A playable map in Unreal and Lyra, refined after many iterations."
+    }
+   },
+   "carte": "cod-bo3-carte",
+   "extrait": "cod-bo3-tir-extrait",
+   "banniere": "cod-bo3-carte",
+   "contenu": [
+    {
+     "type": "video",
+     "nom": "cod-bo3-partie"
+    },
+    {
+     "type": "titre",
+     "en": "Concept",
+     "fr": "Concept"
+    },
+    {
+     "type": "texte",
+     "en": "We had  2 weeks  to design a map  that could be added to  one  of  the  FPS  licences we hold dear to  our  hearts.  Having  decided  to  make  the map  for the  BO3  opus. ",
+     "fr": "Nous avions 2 semaines pour concevoir une carte qui pourrait être ajoutée à l'une des licences de FPS chères à notre cœur. J'ai décidé de faire la carte pour l'opus BO3."
+    },
+    {
+     "type": "texte",
+     "en": "First of all I  did  a  lot  of  research  on  existing  maps  from  games  released  by  the licence, on Pinterest for more visual references and a nice mix on  miro  for  a  clearer vision of what I was looking for! ",
+     "fr": "J'ai d'abord fait beaucoup de recherches sur les cartes existantes des jeux sortis par la licence, sur Pinterest pour plus de références visuelles, et un bon mélange sur Miro pour une vision plus claire de ce que je cherchais !"
+    },
+    {
+     "type": "texte",
+     "en": "On reflection, a completely underwater map had never been  done  before.  This  was an opportunity to reuse the underwater passage mechanic,  which was rarely used in maps.  So  I  wanted  to  incorporate  it  into  my  level  as  an  important  LD  element.",
+     "fr": "À la réflexion, une carte entièrement sous-marine n'avait jamais été faite. C'était l'occasion de réutiliser la mécanique de passage sous l'eau, rarement utilisée dans les cartes. J'ai donc voulu l'intégrer à mon niveau comme un élément important du level design."
+    },
+    {
+     "type": "texte",
+     "en": "So, after many iterations and presentations of my map, it takes the form I'd imagined!",
+     "fr": "Ainsi, après de nombreuses itérations et présentations de ma carte, elle a pris la forme que j'avais imaginée !"
+    },
+    {
+     "type": "video",
+     "nom": "cod-bo3-tir"
+    },
+    {
+     "type": "titre",
+     "en": "My Tasks",
+     "fr": "Mes missions"
+    },
+    {
+     "type": "role",
+     "en": "☀ Level Designer ☀",
+     "fr": "Level Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Research & Inspirations",
+     "fr": "Recherches et inspirations"
+    },
+    {
+     "type": "texte",
+     "en": "Conceptions & Schematisations",
+     "fr": "Conceptions et schémas"
+    },
+    {
+     "type": "texte",
+     "en": "Build & Iterations​​​​​​​",
+     "fr": "Construction et itérations"
+    },
+    {
+     "type": "titre",
+     "en": "Level Overview",
+     "fr": "Aperçu du niveau"
+    },
+    {
+     "type": "doc",
+     "nom": "cod-bo3-doc",
+     "url": "https://docs.google.com/presentation/d/e/2PACX-1vStfGKYgaoymSCEhumcPBTz_l-kRbYleFCWcWuQiUUufH3qzWb3NnImD8PDqNIJJQ/embed?start=false&loop=true&delayms=5000",
+     "titre": {
+      "fr": "Underwater, Level Overview",
+      "en": "Underwater, Level Overview"
+     }
+    }
+   ],
+   "galerie": [],
+   "liens": []
+  },
+  {
+   "id": "tests",
+   "slug": "tests-game-level-design",
+   "source": "ancien portfolio, page « game-level-design-tests », textes et médias de Stéphane",
+   "nom": {
+    "fr": "Tests de Game et Level Design",
+    "en": "Game and Level Design tests"
+   },
+   "annee": "2024",
+   "intitule": {
+    "en": "Game & Level Design [ Tests ]",
+    "fr": "Game & Level Design [ Tests ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "5 jours",
+     "en": "5 Days"
+    },
+    {
+     "cle": "outils",
+     "fr": "Slide & Doc",
+     "en": "Slide & Doc"
+    },
+    {
+     "cle": "genre",
+     "fr": "Tests",
+     "en": "Tests"
+    },
+    {
+     "cle": "equipe",
+     "fr": "Seul",
+     "en": "Alone"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Des épreuves en temps limité, chacune avec ses contraintes.",
+     "en": "Timed exercises, each one with its own constraints."
+    },
+    "fait": {
+     "fr": "Un concept de jeu en 2 h 30, un donjon pour Zelda: A Link to the Past en une journée, puis cinq questions en une journée.",
+     "en": "A game concept in 2h30, a dungeon for Zelda: A Link to the Past in one day, then five questions in one day."
+    },
+    "resultat": {
+     "fr": "Deux documents de conception, un organigramme de Stardew Valley et un concept de jeu de cartes.",
+     "en": "Two design documents, a flowchart of Stardew Valley and a card game concept."
+    }
+   },
+   "carte": "tests",
+   "banniere": "tests",
+   "contenu": [
+    {
+     "type": "coupe"
+    },
+    {
+     "type": "doc",
+     "nom": "tests-doc-cartes",
+     "url": "https://docs.google.com/presentation/d/e/2PACX-1vQB6GliN8lhRFdhFQtd9HUweMXAZr6ocuwK6CenmtoFYfRolqz_62_hNEK9WJOknmjTzNX_0g44rgy9/embed?start=false&loop=true&delayms=10000",
+     "titre": {
+      "fr": "Geometric Battles",
+      "en": "Geometric Battles"
+     }
+    },
+    {
+     "type": "titre",
+     "en": "DAY 1",
+     "fr": "JOUR 1"
+    },
+    {
+     "type": "texte",
+     "en": "Given random constraints, we had 2h30 to come up with a clear concept and  explain  it  concisely,  as  well as  being  clear  about  our  intentions.",
+     "fr": "À partir de contraintes tirées au hasard, nous avions 2 h 30 pour trouver un concept clair et l'expliquer de façon concise, tout en étant clairs sur nos intentions."
+    },
+    {
+     "type": "images",
+     "noms": [
+      "tests-cube"
+     ]
+    },
+    {
+     "type": "coupe"
+    },
+    {
+     "type": "doc",
+     "nom": "tests-doc-donjon",
+     "url": "https://docs.google.com/presentation/d/e/2PACX-1vQ6lt2nIEoj1pnkYd32feXH81rTXuOrl57Frg8JHBqp1UOBE-YBnfcURFlQLOT3vfhhiy2_K233txlb/embed?start=false&loop=true&delayms=5000",
+     "titre": {
+      "fr": "LD of the Hyrule Castle Dungeon",
+      "en": "LD of the Hyrule Castle Dungeon"
+     }
+    },
+    {
+     "type": "titre",
+     "en": "DAY 2",
+     "fr": "JOUR 2"
+    },
+    {
+     "type": "texte",
+     "en": "I had one day to create a dungeon for Zelda Link of the Past. I needed time to immerse myself in the game and establish  as many rules  and rooms  as possible that  resembled the  dungeons  in the  original game.",
+     "fr": "J'avais une journée pour créer un donjon pour Zelda Link of the Past. Il m'a fallu du temps pour m'immerger dans le jeu et établir autant de règles et de salles que possible, proches des donjons du jeu original."
+    },
+    {
+     "type": "images",
+     "noms": [
+      "tests-trooper"
+     ]
+    },
+    {
+     "type": "texte",
+     "en": "1",
+     "fr": "1"
+    },
+    {
+     "type": "images",
+     "noms": [
+      "tests-reponses-1"
+     ]
+    },
+    {
+     "type": "texte",
+     "en": "2",
+     "fr": "2"
+    },
+    {
+     "type": "images",
+     "noms": [
+      "tests-reponses-2"
+     ]
+    },
+    {
+     "type": "titre",
+     "en": "Stardew Valley",
+     "fr": "Stardew Valley"
+    },
+    {
+     "type": "images",
+     "noms": [
+      "tests"
+     ]
+    },
+    {
+     "type": "titre",
+     "en": "DAY 3",
+     "fr": "JOUR 3"
+    },
+    {
+     "type": "texte",
+     "en": "I've had a day to answer these 5 questions as best I can. The most complicated exercises were the flowchart on Stardew Valley,  which  required   an   in-depth  knowledge   of  the  game  as  well   as  a  good   overall  vision   of  the  gameplay. ",
+     "fr": "J'ai eu une journée pour répondre de mon mieux à ces 5 questions. L'exercice le plus compliqué était l'organigramme sur Stardew Valley, qui demandait une connaissance approfondie du jeu ainsi qu'une bonne vision d'ensemble du gameplay."
+    },
+    {
+     "type": "texte",
+     "en": "The creation  of a card game,  consisting  solely  of cards  1 to 13,  a pen and  a notebook,  was harder  than expected  and required me to really think about the intention I wanted to convey through this concept.",
+     "fr": "La création d'un jeu de cartes, composé uniquement des cartes 1 à 13, d'un stylo et d'un carnet, a été plus difficile que prévu et m'a obligé à vraiment réfléchir à l'intention que je voulais transmettre à travers ce concept."
+    },
+    {
+     "type": "images",
+     "noms": [
+      "tests-carte"
+     ]
+    }
+   ],
+   "galerie": [],
+   "liens": []
+  },
+  {
+   "id": "wacky-battles",
+   "slug": "wacky-battles",
+   "source": "ancien portfolio, page « qa-tester-popscreen-games », textes et médias de Stéphane",
+   "nom": {
+    "fr": "Wacky Battles",
+    "en": "Wacky Battles"
+   },
+   "annee": "2023",
+   "intitule": {
+    "en": "QA Tester [ Wacky Battles ]",
+    "fr": "QA Tester [ Wacky Battles ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "6 mois",
+     "en": "6 Months"
+    },
+    {
+     "cle": "outils",
+     "fr": "Unity & BlueStacks",
+     "en": "Unity & BlueStacks"
+    },
+    {
+     "cle": "genre",
+     "fr": "CCG RPG",
+     "en": "CCG RPG"
+    },
+    {
+     "cle": "studio",
+     "fr": "PopScreen Games",
+     "en": "PopScreen Games"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Chaque livraison du jeu devait être conforme, en qualité technique comme en qualité de produit.",
+     "en": "Each delivery of the game had to meet expectations, in technical quality and in product quality."
+    },
+    "fait": {
+     "fr": "J'ai écrit et exécuté les plans de test, les tests de non-régression et les tests de configuration.",
+     "en": "I wrote and ran the test plans, the non-regression tests and the configuration tests."
+    },
+    "resultat": {
+     "fr": "Des rapports de bugs clairs et rigoureux, et un échange continu avec l'équipe pour les résoudre.",
+     "en": "Clear and rigorous bug reports, and constant contact with the team to solve them."
+    }
+   },
+   "carte": "wacky-battles",
+   "extrait": "wacky-battles-bande-annonce-extrait",
+   "banniere": "wacky-battles-bande-annonce-attente",
+   "contenu": [
+    {
+     "type": "video",
+     "nom": "wacky-battles-bande-annonce"
+    },
+    {
+     "type": "titre",
+     "en": "My tasks!",
+     "fr": "Mes missions !"
+    },
+    {
+     "type": "role",
+     "en": "☀ QA Testing ☀",
+     "fr": "Test qualité (QA)"
+    },
+    {
+     "type": "texte",
+     "en": "1 - Write and execute test plans for the game's functionalities to ensure delivery in line with expectations (technical and product quality) 🗒️",
+     "fr": "1 - Rédiger et exécuter des plans de test pour les fonctionnalités du jeu afin de garantir une livraison conforme aux attentes (qualité technique et qualité du produit)."
+    },
+    {
+     "type": "texte",
+     "en": "2 - Writing and executing non-regression test plans linked to the delivery phases.",
+     "fr": "2 - Rédiger et exécuter des plans de test de non-régression liés aux phases de livraison."
+    },
+    {
+     "type": "texte",
+     "en": "3 - Set up and run the appropriate configuration tests. ",
+     "fr": "3 - Mettre en place et exécuter les tests de configuration appropriés."
+    },
+    {
+     "type": "texte",
+     "en": "4 - Write bug reports clearly and rigorously. 💡",
+     "fr": "4 - Rédiger des rapports de bugs avec clarté et rigueur."
+    },
+    {
+     "type": "texte",
+     "en": "5 - Continuously interact with the teams to help them resolve bugs.",
+     "fr": "5 - Échanger en continu avec les équipes pour les aider à résoudre les bugs."
+    },
+    {
+     "type": "texte",
+     "en": "6 - Keeping an open mind to improve processes and collaboration.",
+     "fr": "6 - Garder l'esprit ouvert pour améliorer les processus et la collaboration."
+    },
+    {
+     "type": "texte",
+     "en": "7 - Be a driving force behind proposals to help the whole team deliver the best possible user experience. 🌠​​​​​​​",
+     "fr": "7 - Être force de proposition pour aider toute l'équipe à offrir la meilleure expérience possible aux joueurs."
+    },
+    {
+     "type": "images",
+     "noms": [
+      "wacky-battles-maquette"
+     ]
+    },
+    {
+     "type": "titre",
+     "en": "One Page Concept",
+     "fr": "Concept en une page"
+    },
+    {
+     "type": "images",
+     "noms": [
+      "wacky-battles-one-page"
+     ]
+    }
+   ],
+   "galerie": [],
+   "liens": []
+  },
+  {
+   "id": "speat-fighter",
+   "slug": "speat-fighter",
+   "source": "ancien portfolio, page « speat-fighter », textes et médias de Stéphane",
+   "nom": {
+    "fr": "Sp'eat Fighter",
+    "en": "Sp'eat Fighter"
+   },
+   "annee": "2022",
+   "intitule": {
+    "en": "Game Designer [ Sp'eat Fighter ]",
+    "fr": "Game Designer [ Sp'eat Fighter ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "3 mois",
+     "en": "3 Months"
+    },
+    {
+     "cle": "outils",
+     "fr": "Unity",
+     "en": "Unity"
+    },
+    {
+     "cle": "genre",
+     "fr": "Jeu de canapé",
+     "en": "Couch Game"
+    },
+    {
+     "cle": "equipe",
+     "fr": "En équipe [ 14 personnes ]",
+     "en": "In Team [ 14 persons ]"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Un jeu de combat à 4 sur le même canapé, avec une idée forte : manger pour grossir, sans se faire toucher.",
+     "en": "A fighting game for 4 on the same couch, with one strong idea: eat to grow, and do not get hit."
+    },
+    "fait": {
+     "fr": "Dans une équipe de 14, j'ai écrit le design, construit des niveaux, testé le jeu et suivi le planning.",
+     "en": "In a team of 14, I wrote the design, built levels, tested the game and followed the schedule."
+    },
+    "resultat": {
+     "fr": "Un jeu jouable, disponible sur itch.io.",
+     "en": "A playable game, available on itch.io."
+    }
+   },
+   "carte": "speat-fighter",
+   "extrait": "speat-fighter-bande-annonce-extrait",
+   "banniere": "speat-fighter",
+   "contenu": [
+    {
+     "type": "video",
+     "nom": "speat-fighter-bande-annonce"
+    },
+    {
+     "type": "titre",
+     "en": "Game Concept",
+     "fr": "Concept du jeu"
+    },
+    {
+     "type": "texte",
+     "en": "SP’EAT FIGHTER is a 2D combat couch game playable up to",
+     "fr": "SP’EAT FIGHTER est un jeu de combat 2D de canapé, jouable jusqu'à"
+    },
+    {
+     "type": "texte",
+     "en": "4 players where you play as a jelly that can eat and create platforms as you wish.",
+     "fr": "4 joueurs, où vous incarnez une gelée qui peut manger et créer des plateformes à volonté."
+    },
+    {
+     "type": "texte",
+     "en": "The more you eat, the bigger you get, but be careful, if a player touches you, you will shrink and be easier to kill.",
+     "fr": "Plus vous mangez, plus vous grossissez, mais attention : si un joueur vous touche, vous rétrécissez et vous devenez plus facile à tuer."
+    },
+    {
+     "type": "texte",
+     "en": "Kill everyone to win the game !",
+     "fr": "Éliminez tout le monde pour gagner la partie !"
+    },
+    {
+     "type": "images",
+     "noms": [
+      "speat-fighter-affiche"
+     ]
+    },
+    {
+     "type": "titre",
+     "en": "My tasks",
+     "fr": "Mes missions"
+    },
+    {
+     "type": "role",
+     "en": "☀ Game Designer ☀",
+     "fr": "Game Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Documentation",
+     "fr": "Documentation"
+    },
+    {
+     "type": "texte",
+     "en": "Gameplay",
+     "fr": "Gameplay"
+    },
+    {
+     "type": "texte",
+     "en": "Gamefeel",
+     "fr": "Sensations de jeu"
+    },
+    {
+     "type": "texte",
+     "en": "Signs & Feedbacks",
+     "fr": "Signes et retours au joueur"
+    },
+    {
+     "type": "role",
+     "en": "☀ Level Designer ☀",
+     "fr": "Level Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Conceptions & Schematisations",
+     "fr": "Conceptions et schémas"
+    },
+    {
+     "type": "texte",
+     "en": "Build & Iterations",
+     "fr": "Construction et itérations"
+    },
+    {
+     "type": "role",
+     "en": "☀ QA Testing ☀",
+     "fr": "Test qualité (QA)"
+    },
+    {
+     "type": "texte",
+     "en": "Regression Phase",
+     "fr": "Phase de régression"
+    },
+    {
+     "type": "texte",
+     "en": "Rapport de bug",
+     "fr": "Rapport de bug"
+    },
+    {
+     "type": "role",
+     "en": "☀ Producer ☀",
+     "fr": "Producteur"
+    },
+    {
+     "type": "texte",
+     "en": "Scrum Methodology",
+     "fr": "Méthode Scrum"
+    },
+    {
+     "type": "texte",
+     "en": "Management of the team, tasks & deadlines",
+     "fr": "Gestion de l'équipe, des tâches et des délais"
+    },
+    {
+     "type": "titre",
+     "en": "Available on Itch.io!",
+     "fr": "Disponible sur itch.io !",
+     "lien": "https://stephane-murca.itch.io/speat-fighter"
+    },
+    {
+     "type": "titre",
+     "en": "Rational Game Design Board",
+     "fr": "Tableau de Rational Game Design"
+    },
+    {
+     "type": "doc",
+     "nom": "speat-fighter-doc-rgd",
+     "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQKdIfT-oNrGwESNXCMJRCwrFNl18yvp3fzwdQ_Uaw9LI8AOHodpVPQXEKMek7hWC2MYb41Y3-jOF0B/pubhtml",
+     "titre": {
+      "fr": "Rational Game Design Board",
+      "en": "Rational Game Design Board"
+     }
+    },
+    {
+     "type": "titre",
+     "en": "Game Overview",
+     "fr": "Aperçu du jeu"
+    },
+    {
+     "type": "doc",
+     "nom": "speat-fighter-doc-apercu",
+     "url": "https://docs.google.com/presentation/d/e/2PACX-1vSG7dTliW2uyk2VV5dgHLavRL50KHG_eU1jGzJplrX9N5NUQjEaSVxTTVRqiVfujxE_F9wyAKLCqM1k/embed?start=false&loop=true&delayms=5000",
+     "titre": {
+      "fr": "Game Overview",
+      "en": "Game Overview"
+     }
+    },
+    {
+     "type": "titre",
+     "en": "Creative Briefs",
+     "fr": "Creative Briefs"
+    },
+    {
+     "type": "boucle",
+     "nom": "speat-fighter-manger"
+    },
+    {
+     "type": "doc",
+     "nom": "speat-fighter-doc-mouvement",
+     "url": "https://docs.google.com/presentation/d/e/2PACX-1vQhwU7xQMU0KXtosp85iCf6L65dypWSjF0U-29xTmhfv6rqRFOz1jBYBQKbtzjM6_vaETmM0lnSzxhe/embed?start=false&loop=true&delayms=5000",
+     "titre": {
+      "fr": "Creative Brief, Movement",
+      "en": "Creative Brief, Movement"
+     }
+    },
+    {
+     "type": "doc",
+     "nom": "speat-fighter-doc-tir",
+     "url": "https://docs.google.com/presentation/d/e/2PACX-1vTZ8Nn3-9DYjfEhK9hVePAVy-C2bRIUbEwTS_yIU5ph41FyJhcjEzKuYIUh8JMkiSdQyiPG8-3Lh1Dp/embed?start=false&loop=true&delayms=5000",
+     "titre": {
+      "fr": "Creative Brief, Shoot",
+      "en": "Creative Brief, Shoot"
+     }
+    },
+    {
+     "type": "boucle",
+     "nom": "speat-fighter-tirer"
+    }
+   ],
+   "galerie": [
+    "speat-fighter-carte-1",
+    "speat-fighter-carte-2",
+    "speat-fighter-carte-3",
+    "speat-fighter-carte-4"
+   ],
+   "boucles": [
+    "speat-fighter-rebond",
+    "speat-fighter-charge"
+   ],
+   "liens": [
+    {
+     "nom": {
+      "fr": "Voir le jeu sur itch.io",
+      "en": "See the game on itch.io"
+     },
+     "url": "https://stephane-murca.itch.io/speat-fighter"
+    }
+   ]
+  },
+  {
+   "id": "medic",
+   "slug": "medic",
+   "source": "ancien portfolio, page « medic », textes et médias de Stéphane",
+   "nom": {
+    "fr": "MEDIC!",
+    "en": "MEDIC!"
+   },
+   "annee": "2022",
+   "intitule": {
+    "en": "Game Designer [ MEDIC! ]",
+    "fr": "Game Designer [ MEDIC! ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "1 mois",
+     "en": "1 Month"
+    },
+    {
+     "cle": "outils",
+     "fr": "Unity",
+     "en": "Unity"
+    },
+    {
+     "cle": "genre",
+     "fr": "Jeu mobile",
+     "en": "Mobile Game"
+    },
+    {
+     "cle": "equipe",
+     "fr": "En équipe [ 9 personnes ]",
+     "en": "In Team [ 9 persons ]"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Un soldat médecin doit récolter des pilules et soigner les blessés, à l'abri des ennemis.",
+     "en": "An army doctor must collect pills and heal the wounded, while hiding from the enemies."
+    },
+    "fait": {
+     "fr": "J'ai créé les niveaux 11 à 16, testé tous les niveaux et reconstruit certains d'entre eux.",
+     "en": "I created levels 11 to 16, tested every level and rebuilt some of them."
+    },
+    "resultat": {
+     "fr": "Presque tous les problèmes corrigés, et un jeu bien plus fluide.",
+     "en": "Almost all the problems fixed, and a much smoother game."
+    }
+   },
+   "carte": "medic",
+   "extrait": "medic-bande-annonce-extrait",
+   "banniere": "medic",
+   "contenu": [
+    {
+     "type": "video",
+     "nom": "medic-bande-annonce"
+    },
+    {
+     "type": "images",
+     "noms": [
+      "medic-affiche"
+     ]
+    },
+    {
+     "type": "titre",
+     "en": "Game Concept",
+     "fr": "Concept du jeu"
+    },
+    {
+     "type": "texte",
+     "en": "MEDIC! is a mobile game where you play as a soldier doctor who must collect a certain number of  pills  to  heal  wounded  soldiers  in  the  different  levels.  ",
+     "fr": "MEDIC! est un jeu mobile dans lequel vous incarnez un soldat médecin qui doit récolter un certain nombre de pilules pour soigner les soldats blessés dans les différents niveaux."
+    },
+    {
+     "type": "texte",
+     "en": "Go through the different rooms of the building  while  taking  cover  from  your enemies.  Collect enough pills to heal the wounded by using the  environment.​​​​​​​",
+     "fr": "Traversez les différentes pièces du bâtiment en vous mettant à l'abri de vos ennemis. Récoltez assez de pilules pour soigner les blessés en utilisant l'environnement."
+    },
+    {
+     "type": "video",
+     "nom": "medic-tutoriel"
+    },
+    {
+     "type": "titre",
+     "en": "My tasks",
+     "fr": "Mes missions"
+    },
+    {
+     "type": "role",
+     "en": "☀ Game Designer ☀",
+     "fr": "Game Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Documentation",
+     "fr": "Documentation"
+    },
+    {
+     "type": "texte",
+     "en": "Gameplay",
+     "fr": "Gameplay"
+    },
+    {
+     "type": "texte",
+     "en": "Gamefeel",
+     "fr": "Sensations de jeu"
+    },
+    {
+     "type": "texte",
+     "en": "Signs & Feedbacks",
+     "fr": "Signes et retours au joueur"
+    },
+    {
+     "type": "role",
+     "en": "☀ QA Testing ☀",
+     "fr": "Test qualité (QA)"
+    },
+    {
+     "type": "texte",
+     "en": "Regression Phase",
+     "fr": "Phase de régression"
+    },
+    {
+     "type": "texte",
+     "en": "Rapport de bug",
+     "fr": "Rapport de bug"
+    },
+    {
+     "type": "role",
+     "en": "☀ Level Designer ☀",
+     "fr": "Level Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Conceptions & Schematisations",
+     "fr": "Conceptions et schémas"
+    },
+    {
+     "type": "texte",
+     "en": "Build & Iterations",
+     "fr": "Construction et itérations"
+    },
+    {
+     "type": "role",
+     "en": "☀ UI-UX Designer ☀",
+     "fr": "UI-UX Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Level Map & Menu",
+     "fr": "Carte des niveaux et menu"
+    },
+    {
+     "type": "role",
+     "en": "☀ Producer ☀",
+     "fr": "Producteur"
+    },
+    {
+     "type": "texte",
+     "en": "Scrum Methodology",
+     "fr": "Méthode Scrum"
+    },
+    {
+     "type": "texte",
+     "en": "Management of the team, tasks & deadlines​​​​​​​​​",
+     "fr": "Gestion de l'équipe, des tâches et des délais"
+    },
+    {
+     "type": "titre",
+     "en": "Game Overview",
+     "fr": "Aperçu du jeu"
+    },
+    {
+     "type": "doc",
+     "nom": "medic-doc-apercu",
+     "url": "https://docs.google.com/presentation/d/e/2PACX-1vQrBtijwdzwRp_6bjhey7zJ8bNFOj28IzHRMULQCuG_nQMT66aZcOraVtfgYhsOycVS7Qf5PXdgVOrC/embed?start=false&loop=true&delayms=5000",
+     "titre": {
+      "fr": "Game Overview",
+      "en": "Game Overview"
+     }
+    },
+    {
+     "type": "titre",
+     "en": "MEDIC! Download",
+     "fr": "Télécharger MEDIC!"
+    },
+    {
+     "type": "titre",
+     "en": "Level Design & QA Testing",
+     "fr": "Level Design et test qualité"
+    },
+    {
+     "type": "texte",
+     "en": "After setting our level design intentions and mechanics; I was personally in charge of creating the levels from 11 to 16 (levels with oil and brick walls).  Once our levels were created, I was in charge of testing all the levels to detect  all the major and minor bugs as well as rebuilding some levels.  This work took me a little more than a week and  allowed me to correct almost all the problems we had;  the game became much more fluid and interesting.",
+     "fr": "Après avoir fixé nos intentions de level design et nos mécaniques, j'étais personnellement chargé de créer les niveaux 11 à 16 (niveaux avec de l'huile et des murs de briques). Une fois nos niveaux créés, j'étais chargé de tester tous les niveaux pour détecter tous les bugs majeurs et mineurs, et de reconstruire certains niveaux. Ce travail m'a pris un peu plus d'une semaine et m'a permis de corriger presque tous les problèmes que nous avions ; le jeu est devenu beaucoup plus fluide et intéressant."
+    }
+   ],
+   "galerie": [
+    "medic-ecran-01",
+    "medic-ecran-02",
+    "medic-ecran-03",
+    "medic-ecran-04",
+    "medic-ecran-05",
+    "medic-ecran-06",
+    "medic-ecran-07",
+    "medic-ecran-08",
+    "medic-ecran-09",
+    "medic-ecran-10",
+    "medic-ecran-11",
+    "medic-ecran-12",
+    "medic-ecran-13",
+    "medic-ecran-14",
+    "medic-ecran-15",
+    "medic-ecran-16",
+    "medic-ecran-17",
+    "medic-ecran-18",
+    "medic-ecran-19",
+    "medic-ecran-20",
+    "medic-ecran-21",
+    "medic-ecran-22",
+    "medic-ecran-23",
+    "medic-ecran-24",
+    "medic-ecran-25"
+   ],
+   "liens": []
+  },
+  {
+   "id": "sunseth",
+   "slug": "sunseth",
+   "source": "ancien portfolio, page « sunseth », textes et médias de Stéphane",
+   "nom": {
+    "fr": "SunSeth",
+    "en": "SunSeth"
+   },
+   "annee": "2022",
+   "intitule": {
+    "en": "Game Designer [ SunSeth ]",
+    "fr": "Game Designer [ SunSeth ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "5 jours",
+     "en": "5 Days"
+    },
+    {
+     "cle": "outils",
+     "fr": "Unity",
+     "en": "Unity"
+    },
+    {
+     "cle": "genre",
+     "fr": "2D à défilement horizontal",
+     "en": "2D Side Scroller"
+    },
+    {
+     "cle": "equipe",
+     "fr": "En équipe [ 12 personnes ]",
+     "en": "In Team [ 12 Persons ]"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Créer en 5 jours un jeu où Râ affronte Seth le jour et Apophis la nuit.",
+     "en": "Create in 5 days a game where Râ fights Seth by day and Apophis by night."
+    },
+    "fait": {
+     "fr": "J'ai écrit le document de design et l'histoire, suivi l'équipe, et fabriqué la manette avec deux graphistes.",
+     "en": "I wrote the design document and the story, managed the team, and built the controller with two graphic designers."
+    },
+    "resultat": {
+     "fr": "Un jeu disponible sur itch.io, et sa manette en papier, en plâtre et en sable.",
+     "en": "A game available on itch.io, and its controller made of paper, plaster and sand."
+    }
+   },
+   "carte": "sunseth",
+   "extrait": "sunseth-presentation-extrait",
+   "banniere": "sunseth",
+   "contenu": [
+    {
+     "type": "video",
+     "nom": "sunseth-presentation"
+    },
+    {
+     "type": "titre",
+     "en": "Game Concept",
+     "fr": "Concept du jeu"
+    },
+    {
+     "type": "texte",
+     "en": "Play as Râ, the Egyptian god of the sun, who travels the world. Fight Seth by day and Apophis by night.",
+     "fr": "Incarnez Râ, le dieu égyptien du soleil, qui parcourt le monde. Combattez Seth le jour et Apophis la nuit."
+    },
+    {
+     "type": "video",
+     "nom": "sunseth-partie"
+    },
+    {
+     "type": "titre",
+     "en": "My Tasks",
+     "fr": "Mes missions"
+    },
+    {
+     "type": "role",
+     "en": "☀ Game Designer ☀",
+     "fr": "Game Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Game Design Document",
+     "fr": "Document de game design"
+    },
+    {
+     "type": "texte",
+     "en": "Gameplay & Gamefeel",
+     "fr": "Gameplay et sensations de jeu"
+    },
+    {
+     "type": "texte",
+     "en": "Signs & Feedbacks",
+     "fr": "Signes et retours au joueur"
+    },
+    {
+     "type": "role",
+     "en": "☀ Narrative Designer ☀",
+     "fr": "Narrative Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Lore",
+     "fr": "Univers"
+    },
+    {
+     "type": "role",
+     "en": "☀ Producer ☀​​​​​​​",
+     "fr": "Producteur"
+    },
+    {
+     "type": "texte",
+     "en": "Management of the team, tasks & deadlines",
+     "fr": "Gestion de l'équipe, des tâches et des délais"
+    },
+    {
+     "type": "titre",
+     "en": "SunSeth Download",
+     "fr": "Télécharger SunSeth",
+     "lien": "https://alex-dlt.itch.io/sunseth"
+    },
+    {
+     "type": "titre",
+     "en": "Alternatif Controller​​​​​​​",
+     "fr": "Manette alternative"
+    },
+    {
+     "type": "texte",
+     "en": "During  the  week,  two  graphic  designers  and  I were  involved  in designing the  game  controller.",
+     "fr": "Pendant la semaine, deux graphistes et moi avons participé à la conception de la manette du jeu."
+    },
+    {
+     "type": "texte",
+     "en": "We  used  folding  paper  with  wire,  plaster  and sand for the entire design.",
+     "fr": "Nous avons utilisé du papier plié avec du fil de fer, du plâtre et du sable pour toute la conception."
+    },
+    {
+     "type": "boucle",
+     "nom": "sunseth-manette"
+    },
+    {
+     "type": "titre",
+     "en": "Game Overview",
+     "fr": "Aperçu du jeu"
+    },
+    {
+     "type": "doc",
+     "nom": "sunseth-doc-apercu",
+     "url": "https://docs.google.com/presentation/d/e/2PACX-1vSyBPki7ZBW8qnLfy-yBJ7SJBCWnBOnK52CZwAeQ0DnCuVmAIpXd-jdSSg9O4G9aheV3yZjGwVreEx0/embed?start=false&loop=true&delayms=5000",
+     "titre": {
+      "fr": "Game Overview",
+      "en": "Game Overview"
+     }
+    }
+   ],
+   "galerie": [
+    "sunseth-jour",
+    "sunseth-nuit",
+    "sunseth-ihm",
+    "sunseth-concept",
+    "sunseth-affiche"
+   ],
+   "liens": [
+    {
+     "nom": {
+      "fr": "Voir le jeu sur itch.io",
+      "en": "See the game on itch.io"
+     },
+     "url": "https://alex-dlt.itch.io/sunseth"
+    }
+   ]
+  },
+  {
+   "id": "criptic",
+   "slug": "criptic",
+   "source": "ancien portfolio, page « cryptic », textes et médias de Stéphane",
+   "nom": {
+    "fr": "CriptIc",
+    "en": "CriptIc"
+   },
+   "annee": "2022",
+   "intitule": {
+    "en": "Game Designer [ CriptIc ]",
+    "fr": "Game Designer [ CriptIc ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "1 mois et demi",
+     "en": "1 Month and a half"
+    },
+    {
+     "cle": "outils",
+     "fr": "Unreal",
+     "en": "Unreal"
+    },
+    {
+     "cle": "genre",
+     "fr": "FPS",
+     "en": "FPS"
+    },
+    {
+     "cle": "equipe",
+     "fr": "En équipe [ 6 personnes ]",
+     "en": "In Team [ 6 persons ]"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Faire ressentir la peur avec presque rien : le noir, une lampe torche et un monstre.",
+     "en": "Make the player feel fear with almost nothing: the dark, a flashlight and a monster."
+    },
+    "fait": {
+     "fr": "J'ai conçu et construit les niveaux, écrit l'histoire et les notes, et suivi une équipe de 6.",
+     "en": "I designed and built the levels, wrote the story and the notes, and managed a team of 6."
+    },
+    "resultat": {
+     "fr": "Un jeu d'horreur disponible sur itch.io, où la lampe sert à avancer, à résoudre et à se défendre.",
+     "en": "A horror game available on itch.io, where the flashlight helps to move, to solve and to fight back."
+    }
+   },
+   "carte": "criptic",
+   "extrait": "criptic-partie-extrait",
+   "banniere": "criptic",
+   "contenu": [
+    {
+     "type": "video",
+     "nom": "criptic-partie"
+    },
+    {
+     "type": "titre",
+     "en": "Game Concept",
+     "fr": "Concept du jeu"
+    },
+    {
+     "type": "texte",
+     "en": "Cryptic is a first-person horror game where you play as John,  a urbex enthusiast, who  falll in an abandoned crypt, little does he  know,  a  monster  is  living  here. ",
+     "fr": "Cryptic est un jeu d'horreur à la première personne où vous incarnez John, un passionné d'urbex, qui tombe dans une crypte abandonnée ; il ignore qu'un monstre y vit."
+    },
+    {
+     "type": "texte",
+     "en": "You have to use your flashlight to go through the crypt, but you can also use it to push away the monster or resolve puzzles.",
+     "fr": "Vous devez utiliser votre lampe torche pour traverser la crypte, mais vous pouvez aussi vous en servir pour repousser le monstre ou résoudre des énigmes."
+    },
+    {
+     "type": "boucle",
+     "nom": "criptic-boucle-1"
+    },
+    {
+     "type": "titre",
+     "en": "My Tasks",
+     "fr": "Mes missions"
+    },
+    {
+     "type": "role",
+     "en": "☀ Game Designer ☀",
+     "fr": "Game Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Documentation",
+     "fr": "Documentation"
+    },
+    {
+     "type": "texte",
+     "en": "Gameplay",
+     "fr": "Gameplay"
+    },
+    {
+     "type": "texte",
+     "en": "Gamefeel",
+     "fr": "Sensations de jeu"
+    },
+    {
+     "type": "texte",
+     "en": "Signs & Feedbacks",
+     "fr": "Signes et retours au joueur"
+    },
+    {
+     "type": "role",
+     "en": "☀ Level Designer ☀",
+     "fr": "Level Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Conception",
+     "fr": "Conception"
+    },
+    {
+     "type": "texte",
+     "en": "Build ",
+     "fr": "Construction"
+    },
+    {
+     "type": "texte",
+     "en": "Environment",
+     "fr": "Environnement"
+    },
+    {
+     "type": "role",
+     "en": "☀ Narrative Designer ☀​​​​​​​",
+     "fr": "Narrative Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Lore",
+     "fr": "Univers"
+    },
+    {
+     "type": "texte",
+     "en": "Notes",
+     "fr": "Notes"
+    },
+    {
+     "type": "role",
+     "en": "☀ Producer ☀",
+     "fr": "Producteur"
+    },
+    {
+     "type": "texte",
+     "en": "Scrum Methodology",
+     "fr": "Méthode Scrum"
+    },
+    {
+     "type": "texte",
+     "en": "Management of the team, tasks & deadlines",
+     "fr": "Gestion de l'équipe, des tâches et des délais"
+    },
+    {
+     "type": "titre",
+     "en": "CRYPTIC Download",
+     "fr": "Télécharger CRYPTIC",
+     "lien": "https://ayouub.itch.io/cryptic"
+    },
+    {
+     "type": "titre",
+     "en": "Additionals Informations",
+     "fr": "Informations complémentaires"
+    },
+    {
+     "type": "texte",
+     "en": "As a huge fan of horror games, I really enjoyed making this game. The main part was to make the player feel fear, he is alone in the dark with his flashlight which turn off really fast.   The monster add more tension to the game and forces the player to be premanently on his guard.",
+     "fr": "En grand fan de jeux d'horreur, j'ai vraiment pris plaisir à faire ce jeu. L'essentiel était de faire ressentir la peur au joueur : il est seul dans le noir avec sa lampe torche, qui s'éteint très vite. Le monstre ajoute de la tension au jeu et force le joueur à être en permanence sur ses gardes."
+    },
+    {
+     "type": "boucle",
+     "nom": "criptic-boucle-2"
+    },
+    {
+     "type": "titre",
+     "en": "History",
+     "fr": "Histoire"
+    },
+    {
+     "type": "texte",
+     "en": "John, an avid urbex enthusiast, had a bad fall one night in a small abandoned crypt. ",
+     "fr": "John, un fervent passionné d'urbex, a fait une mauvaise chute une nuit dans une petite crypte abandonnée."
+    },
+    {
+     "type": "texte",
+     "en": "Stranded, John will have to solve various riddles to get out but he is not alone.  Only the lamp will be your ally during this fight.",
+     "fr": "Coincé, John devra résoudre diverses énigmes pour sortir, mais il n'est pas seul. Seule la lampe sera votre alliée pendant ce combat."
+    },
+    {
+     "type": "boucle",
+     "nom": "criptic-boucle-3"
+    },
+    {
+     "type": "titre",
+     "en": "Game Overview",
+     "fr": "Aperçu du jeu"
+    },
+    {
+     "type": "doc",
+     "nom": "criptic-doc-apercu",
+     "url": "https://docs.google.com/presentation/d/e/2PACX-1vSrf3QL494uhxCfjrAlX34kRY3pcgcz-sryJQWZnsRI4xNLHqcWm8j11xBsMZlES5dd0LMaosWhMVWy/embed?start=false&loop=true&delayms=5000",
+     "titre": {
+      "fr": "Game Overview",
+      "en": "Game Overview"
+     }
+    },
+    {
+     "type": "titre",
+     "en": "Narrative Design",
+     "fr": "Narrative Design"
+    },
+    {
+     "type": "images",
+     "noms": [
+      "criptic-note-1",
+      "criptic-note-2",
+      "criptic-note-3",
+      "criptic-note-4",
+      "criptic-note-5"
+     ]
+    }
+   ],
+   "galerie": [
+    "criptic-jeu-1",
+    "criptic-jeu-2",
+    "criptic-jeu-3",
+    "criptic-jeu-4",
+    "criptic-jeu-5",
+    "criptic-jeu-6",
+    "criptic-plan",
+    "criptic-monstre"
+   ],
+   "liens": [
+    {
+     "nom": {
+      "fr": "Voir le jeu sur itch.io",
+      "en": "See the game on itch.io"
+     },
+     "url": "https://ayouub.itch.io/cryptic"
+    }
+   ]
+  },
+  {
+   "id": "far-cry",
+   "slug": "far-cry",
+   "source": "ancien portfolio, page « far-cry », textes et médias de Stéphane",
+   "nom": {
+    "fr": "Niveau Far Cry 5",
+    "en": "Far Cry 5 level"
+   },
+   "annee": "2022",
+   "intitule": {
+    "en": "Level Designer [ Far Cry ]",
+    "fr": "Level Designer [ Far Cry ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "1 semaine",
+     "en": "1 Week"
+    },
+    {
+     "cle": "outils",
+     "fr": "Éditeur de Far Cry 5",
+     "en": "Far Cry 5 Editor"
+    },
+    {
+     "cle": "genre",
+     "fr": "FPS",
+     "en": "FPS"
+    },
+    {
+     "cle": "equipe",
+     "fr": "Seul",
+     "en": "Alone"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "Créer une infiltration où le joueur se sent seul contre tous.",
+     "en": "Create a stealth level where the player feels alone against everyone."
+    },
+    "fait": {
+     "fr": "J'ai conçu, construit et mis en ambiance le niveau dans l'éditeur de Far Cry 5.",
+     "en": "I designed, built and dressed the level in the Far Cry 5 editor."
+    },
+    "resultat": {
+     "fr": "Une forêt de nuit et 2 cibles à éliminer sans alerter le camp.",
+     "en": "A forest at night and 2 targets to take down without alerting the camp."
+    }
+   },
+   "carte": "far-cry-partie-attente",
+   "extrait": "far-cry-partie-extrait",
+   "banniere": "far-cry-partie-attente",
+   "contenu": [
+    {
+     "type": "video",
+     "nom": "far-cry-partie"
+    },
+    {
+     "type": "titre",
+     "en": "My Tasks",
+     "fr": "Mes missions"
+    },
+    {
+     "type": "role",
+     "en": "☀ Level Designer ☀",
+     "fr": "Level Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Conception",
+     "fr": "Conception"
+    },
+    {
+     "type": "texte",
+     "en": "Build ",
+     "fr": "Construction"
+    },
+    {
+     "type": "texte",
+     "en": "Environment",
+     "fr": "Environnement"
+    },
+    {
+     "type": "titre",
+     "en": "Additionals Informations​​​​​​​",
+     "fr": "Informations complémentaires"
+    },
+    {
+     "type": "texte",
+     "en": "This level was created using the Far Cry 5 level editor.  My greatest discovery  was  the environmental  storytelling  expressed  through the atmosphere of the forest, the mood of the night and the fear of ending up like those lifeless bodies hanging from the tree. ",
+     "fr": "Ce niveau a été créé avec l'éditeur de niveaux de Far Cry 5. Ma plus grande découverte a été la narration environnementale, exprimée par l'atmosphère de la forêt, l'ambiance de la nuit et la peur de finir comme ces corps sans vie pendus à l'arbre."
+    },
+    {
+     "type": "texte",
+     "en": "I also wanted  the player  to feel  the gulf  that separates  him from the   enemies;   he's   alone  against  everyone  and  has  to remain discreet if he wants to take down his 2 targets without alerting the whole camp.",
+     "fr": "Je voulais aussi que le joueur ressente le gouffre qui le sépare des ennemis ; il est seul contre tous et doit rester discret s'il veut éliminer ses 2 cibles sans alerter tout le camp."
+    },
+    {
+     "type": "boucle",
+     "nom": "far-cry-boucle"
+    }
+   ],
+   "galerie": [],
+   "liens": []
+  },
+  {
+   "id": "portal-2",
+   "slug": "portal-2",
+   "source": "ancien portfolio, page « portal », textes et médias de Stéphane",
+   "nom": {
+    "fr": "Salles de test Portal 2",
+    "en": "Portal 2 test rooms"
+   },
+   "annee": "2021",
+   "intitule": {
+    "en": "Level Designer [ Portal 2 ]",
+    "fr": "Level Designer [ Portal 2 ]"
+   },
+   "fiche": [
+    {
+     "cle": "duree",
+     "fr": "1 semaine",
+     "en": "1 Week"
+    },
+    {
+     "cle": "outils",
+     "fr": "Éditeur de Portal 2",
+     "en": "Portal 2 Editor"
+    },
+    {
+     "cle": "genre",
+     "fr": "FPS",
+     "en": "FPS"
+    },
+    {
+     "cle": "equipe",
+     "fr": "Seul",
+     "en": "Alone"
+    }
+   ],
+   "lignes": {
+    "probleme": {
+     "fr": "À 4, créer quatre salles de test autour d'un même ingrédient de jeu : le laser.",
+     "en": "As a team of 4, create four test rooms around the same ingredient: the laser."
+    },
+    "fait": {
+     "fr": "J'ai conçu le niveau 3, et j'y introduis l'entonnoir d'excursion pour le dernier niveau.",
+     "en": "I designed level 3, where I introduce the excursion funnel for the last level."
+    },
+    "resultat": {
+     "fr": "Une salle où le joueur réutilise ses rayons partout, grâce aux murs à 45° et à l'antigravité.",
+     "en": "A room where players reuse their beams everywhere, thanks to 45° walls and antigravity."
+    }
+   },
+   "carte": "portal-2-partie-attente",
+   "extrait": "portal-2-partie-extrait",
+   "banniere": "portal-2-partie-attente",
+   "contenu": [
+    {
+     "type": "video",
+     "nom": "portal-2-partie"
+    },
+    {
+     "type": "titre",
+     "en": "My Tasks",
+     "fr": "Mes missions"
+    },
+    {
+     "type": "role",
+     "en": "☀ Level Designer ☀",
+     "fr": "Level Designer"
+    },
+    {
+     "type": "texte",
+     "en": "Conception",
+     "fr": "Conception"
+    },
+    {
+     "type": "texte",
+     "en": "Build ",
+     "fr": "Construction"
+    },
+    {
+     "type": "titre",
+     "en": "Additionals Informations​​​​​​​",
+     "fr": "Informations complémentaires"
+    },
+    {
+     "type": "texte",
+     "en": "In teams of 4,  we had to create four test rooms based on  the same game ingredient: the laser! We determined the levels of difficulty and then I was in charge of designing level 3. ",
+     "fr": "En équipe de 4, nous devions créer quatre salles de test basées sur le même ingrédient de jeu : le laser ! Nous avons déterminé les niveaux de difficulté, puis j'étais chargé de concevoir le niveau 3."
+    },
+    {
+     "type": "texte",
+     "en": "I also introduce the excursion  funnel for the last level.  The aim is to allow players  to reuse  their  thermal  discouragement  beams  throughout  the room,  using  the  45°  walls  and  the  antigravity  of  the  beams  to  move around.",
+     "fr": "J'introduis aussi l'entonnoir d'excursion pour le dernier niveau. Le but est de permettre aux joueurs de réutiliser leurs rayons thermiques de découragement dans toute la salle, en se servant des murs à 45° et de l'antigravité des faisceaux pour se déplacer."
+    },
+    {
+     "type": "images",
+     "noms": [
+      "portal-2-chambre"
+     ]
+    },
+    {
+     "type": "boucle",
+     "nom": "portal-2-salle"
+    }
+   ],
+   "galerie": [],
+   "liens": []
+  }
+ ]
 }

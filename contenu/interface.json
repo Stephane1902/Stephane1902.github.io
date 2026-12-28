@@ -1,277 +1,213 @@
 {
-  "source": "Libellés d'interface, sans information sur Stéphane",
-  "textes": {
-    "titre_page": {
-      "fr": "Stéphane Murça, Data Engineer",
-      "en": "Stéphane Murça, Data Engineer"
-    },
-    "description": {
-      "fr": "Portfolio de Stéphane Murça, Data Engineer. Pipelines AWS, Python, SQL, Docker. Recherche un CDD ou un CDI.",
-      "en": "Portfolio of Stéphane Murça, Data Engineer. AWS pipelines, Python, SQL, Docker. Looking for a fixed-term or permanent job."
-    },
-    "aller_contenu": {
-      "fr": "Aller au contenu",
-      "en": "Skip to content"
-    },
-    "menu": {
-      "fr": "Menu",
-      "en": "Menu"
-    },
-    "nav": {
-      "fr": "Navigation principale",
-      "en": "Main navigation"
-    },
-    "nav_data": {
-      "fr": "Projets data",
-      "en": "Data projects"
-    },
-    "nav_competences": {
-      "fr": "Compétences",
-      "en": "Skills"
-    },
-    "nav_jeux": {
-      "fr": "Projets de jeu",
-      "en": "Game projects"
-    },
-    "nav_parcours": {
-      "fr": "Parcours",
-      "en": "Career"
-    },
-    "nav_contact": {
-      "fr": "Contact",
-      "en": "Contact"
-    },
-    "langue": {
-      "fr": "English",
-      "en": "Français"
-    },
-    "langue_aide": {
-      "fr": "Lire ce site en anglais",
-      "en": "Read this site in French"
-    },
-    "voir_data": {
-      "fr": "Voir mes projets data",
-      "en": "See my data projects"
-    },
-    "cv": {
-      "fr": "Télécharger mon CV",
-      "en": "Download my CV"
-    },
-    "cv_court": {
-      "fr": "Mon CV",
-      "en": "My CV"
-    },
-    "cv_note": {
-      "fr": "PDF, en français",
-      "en": "PDF, in French"
-    },
-    "ecrire": {
-      "fr": "M'écrire",
-      "en": "Write to me"
-    },
-    "preuves": {
-      "fr": "Mes deux pipelines",
-      "en": "My two pipelines"
-    },
-    "code": {
-      "fr": "Lire le code sur GitHub",
-      "en": "Read the code on GitHub"
-    },
-    "outils": {
-      "fr": "Outils",
-      "en": "Tools"
-    },
-    "autres_code": {
-      "fr": "Autre projet de code, en duo",
-      "en": "Another code project, as a team of two"
-    },
-    "autres_jeux": {
-      "fr": "Tous les autres projets de jeu",
-      "en": "All the other game projects"
-    },
-    "autres_jeux_aide": {
-      "fr": "Une image ouvre le projet et son texte d'origine.",
-      "en": "Click a picture to open the project and its original text."
-    },
-    "ouvrir": {
-      "fr": "Ouvrir le projet",
-      "en": "Open the project"
-    },
-    "fermer": {
-      "fr": "Fermer",
-      "en": "Close"
-    },
-    "garde": {
-      "fr": "Ce que j'en garde pour la data",
-      "en": "What I keep for data"
-    },
-    "lire_tout": {
-      "fr": "Lire tout le texte",
-      "en": "Read the full text"
-    },
-    "traduction": {
-      "fr": "Traduction",
-      "en": "Translation"
-    },
-    "jouer": {
-      "fr": "Voir sur",
-      "en": "See on"
-    },
-    "competences": {
-      "fr": "Ce que je sais faire",
-      "en": "What I can do"
-    },
-    "competences_aide": {
-      "fr": "Choisissez une compétence pour voir où elle m'a servi.",
-      "en": "Pick a skill to see where I used it."
-    },
-    "utilise": {
-      "fr": "Utilisé ici :",
-      "en": "Used here:"
-    },
-    "parcours": {
-      "fr": "Mon parcours",
-      "en": "My career so far"
-    },
-    "langues": {
-      "fr": "Langues",
-      "en": "Languages"
-    },
-    "loisirs": {
-      "fr": "Quand je ne code pas",
-      "en": "When I'm not coding"
-    },
-    "mail": {
-      "fr": "E-mail",
-      "en": "Email"
-    },
-    "telephone": {
-      "fr": "Téléphone",
-      "en": "Phone"
-    },
-    "pause": {
-      "fr": "Couper l'animation",
-      "en": "Stop the animation"
-    },
-    "reprendre": {
-      "fr": "Relancer l'animation",
-      "en": "Start the animation"
-    },
-    "bronze": {
-      "fr": "Bronze",
-      "en": "Bronze"
-    },
-    "bronze_t": {
-      "fr": "brut",
-      "en": "raw"
-    },
-    "silver": {
-      "fr": "Silver",
-      "en": "Silver"
-    },
-    "silver_t": {
-      "fr": "nettoyé",
-      "en": "clean"
-    },
-    "gold": {
-      "fr": "Gold",
-      "en": "Gold"
-    },
-    "gold_t": {
-      "fr": "prêt à analyser",
-      "en": "ready to analyse"
-    },
-    "t_magasin": {
-      "fr": "magasin",
-      "en": "shop"
-    },
-    "t_produit": {
-      "fr": "produit",
-      "en": "product"
-    },
-    "t_quantite": {
-      "fr": "quantité",
-      "en": "quantity"
-    },
-    "t_date": {
-      "fr": "date",
-      "en": "date"
-    },
-    "t_ville": {
-      "fr": "ville",
-      "en": "city"
-    },
-    "t_prix": {
-      "fr": "prix",
-      "en": "price"
-    },
-    "t_montant": {
-      "fr": "montant",
-      "en": "amount"
-    },
-    "lues": {
-      "fr": "lignes lues",
-      "en": "rows read"
-    },
-    "ajoutees": {
-      "fr": "lignes ajoutées",
-      "en": "rows added"
-    },
-    "ignorees": {
-      "fr": "doublons ignorés",
-      "en": "duplicates ignored"
-    },
-    "relancer": {
-      "fr": "Relancer le pipeline",
-      "en": "Run the pipeline again"
-    },
-    "introuvable": {
-      "fr": "Cette page s'est éteinte",
-      "en": "This page has gone out"
-    },
-    "introuvable_t": {
-      "fr": "L'adresse n'existe pas ou n'existe plus.",
-      "en": "This address does not exist, or not any more."
-    },
-    "accueil": {
-      "fr": "Revenir à l'accueil",
-      "en": "Back to the home page"
-    },
-    "haut": {
-      "fr": "Revenir en haut",
-      "en": "Back to top"
-    },
-    "credits": {
-      "fr": "Flamme dessinée en WebGL, sans bibliothèque. Aucun cookie, aucun traceur.",
-      "en": "Flame drawn in WebGL, with no library. No cookies, no trackers."
-    },
-    "et_autres": {
-      "fr": "et {n} autres",
-      "en": "and {n} more"
-    },
-    "porte": {
-      "fr": "Contrôle qualité",
-      "en": "Quality check"
-    },
-    "porte_t": {
-      "fr": "une règle échoue, tout s'arrête",
-      "en": "one rule fails, everything stops"
-    },
-    "dans_code": {
-      "fr": "Dans mes deux pipelines, code public",
-      "en": "In my two pipelines, public code"
-    },
-    "ailleurs": {
-      "fr": "En formation et en freelance",
-      "en": "In training and as a freelancer"
-    },
-    "dans_youtube": {
-      "fr": "Dans le pipeline YouTube, fait avec un tutoriel",
-      "en": "In the YouTube pipeline, built with a tutorial"
-    },
-    "dans_pme": {
-      "fr": "Dans l'analyse des ventes, code public",
-      "en": "In the sales analysis, public code"
-    }
+ "source": "Libellés d'interface, sans information sur Stéphane",
+ "textes": {
+  "aller_contenu": {
+   "fr": "Aller au contenu",
+   "en": "Skip to content"
+  },
+  "onglets": {
+   "fr": "Onglets du portfolio",
+   "en": "Portfolio tabs"
+  },
+  "langue": {
+   "fr": "EN",
+   "en": "FR"
+  },
+  "langue_aide": {
+   "fr": "Read this page in English",
+   "en": "Lire cette page en français"
+  },
+  "cv": {
+   "fr": "Mon CV",
+   "en": "My CV"
+  },
+  "contacter": {
+   "fr": "Me contacter",
+   "en": "Contact me"
+  },
+  "telecharger": {
+   "fr": "Télécharger mon CV",
+   "en": "Download my CV"
+  },
+  "cv_note": {
+   "fr": "PDF, 1 page",
+   "en": "PDF, 1 page, in French"
+  },
+  "voir_cv": {
+   "fr": "Ouvrir le PDF",
+   "en": "Open the PDF"
+  },
+  "projets_data": {
+   "fr": "Mes projets",
+   "en": "My projects"
+  },
+  "projets_jeu": {
+   "fr": "Mes projets",
+   "en": "My projects"
+  },
+  "projets_autres": {
+   "fr": "Mes créations",
+   "en": "My work"
+  },
+  "parcours": {
+   "fr": "Mon parcours",
+   "en": "My career"
+  },
+  "competences": {
+   "fr": "Mes compétences",
+   "en": "My skills"
+  },
+  "hobbies": {
+   "fr": "Mes hobbies",
+   "en": "My hobbies"
+  },
+  "contact": {
+   "fr": "Contact",
+   "en": "Contact"
+  },
+  "aussi": {
+   "fr": "Aussi",
+   "en": "Also"
+  },
+  "certifications": {
+   "fr": "Certifications",
+   "en": "Certifications"
+  },
+  "mail": {
+   "fr": "E-mail",
+   "en": "Email"
+  },
+  "telephone": {
+   "fr": "Téléphone",
+   "en": "Phone"
+  },
+  "voir_projet": {
+   "fr": "Voir le projet",
+   "en": "See the project"
+  },
+  "probleme": {
+   "fr": "Le problème",
+   "en": "The problem"
+  },
+  "fait": {
+   "fr": "Ce que j'ai fait",
+   "en": "What I did"
+  },
+  "resultat": {
+   "fr": "Le résultat",
+   "en": "The result"
+  },
+  "annee": {
+   "fr": "Année",
+   "en": "Year"
+  },
+  "duree": {
+   "fr": "Durée",
+   "en": "Duration"
+  },
+  "outils": {
+   "fr": "Outils",
+   "en": "Tools"
+  },
+  "equipe": {
+   "fr": "Équipe",
+   "en": "Team"
+  },
+  "role": {
+   "fr": "Mon rôle",
+   "en": "My role"
+  },
+  "genre": {
+   "fr": "Genre",
+   "en": "Genre"
+  },
+  "studio": {
+   "fr": "Studio",
+   "en": "Studio"
+  },
+  "jeu": {
+   "fr": "Jeu",
+   "en": "Game"
+  },
+  "cadre": {
+   "fr": "Cadre",
+   "en": "Context"
+  },
+  "galerie": {
+   "fr": "Galerie",
+   "en": "Gallery"
+  },
+  "liens": {
+   "fr": "Liens",
+   "en": "Links"
+  },
+  "precedent": {
+   "fr": "Projet précédent",
+   "en": "Previous project"
+  },
+  "suivant": {
+   "fr": "Projet suivant",
+   "en": "Next project"
+  },
+  "retour_data": {
+   "fr": "Tous mes projets",
+   "en": "All my projects"
+  },
+  "lire": {
+   "fr": "Lire la vidéo",
+   "en": "Play the video"
+  },
+  "ouvrir_doc": {
+   "fr": "Ouvrir le document ici",
+   "en": "Open the document here"
+  },
+  "agrandir": {
+   "fr": "Agrandir",
+   "en": "Enlarge"
+  },
+  "fermer": {
+   "fr": "Fermer",
+   "en": "Close"
+  },
+  "image_prec": {
+   "fr": "Image précédente",
+   "en": "Previous picture"
+  },
+  "image_suiv": {
+   "fr": "Image suivante",
+   "en": "Next picture"
+  },
+  "pause": {
+   "fr": "Mettre l'animation en pause",
+   "en": "Pause the animation"
+  },
+  "reprendre": {
+   "fr": "Relancer l'animation",
+   "en": "Play the animation"
+  },
+  "traduction": {
+   "fr": "Traduction",
+   "en": "Translation"
+  },
+  "outil_code": {
+   "fr": "Voir le fichier",
+   "en": "See the file"
+  },
+  "perdu": {
+   "fr": "Cette page n'existe pas.",
+   "en": "This page does not exist."
+  },
+  "perdu_aide": {
+   "fr": "Choisissez un onglet pour reprendre votre visite.",
+   "en": "Pick a tab to continue your visit."
+  },
+  "partage_alt": {
+   "fr": "Stéphane Murça",
+   "en": "Stéphane Murça"
+  },
+  "depuis_code": {
+   "fr": "Le code de ce site",
+   "en": "The code of this site"
   }
+ }
 }

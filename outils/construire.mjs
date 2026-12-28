@@ -1,191 +1,182 @@
-// Fabrique les pages HTML à partir de contenu/*.json
-import fs from 'node:fs';
-import path from 'node:path';
-import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+// Fabrique toutes les pages HTML à partir de contenu/*.json : npm run build
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
 
-const ICI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const lire = n => JSON.parse(fs.readFileSync(path.join(ICI, 'contenu', n + '.json'), 'utf8'));
-export const ADRESSE = 'https://stephane1902.github.io';
+const ICI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), lire = f => fs.readFileSync(path.join(ICI, f), 'utf8'), json = n => JSON.parse(lire(`contenu/${n}.json`));
+export const ADRESSE = 'https://stephane1902.github.io', LANGUES = ['fr', 'en'], FICHIERS = { data: 'projets-data', jeu: 'projets-jeu', autres: 'projets-autres' }, DOSSIER = { data: 'data-engineer/', jeu: 'game-designer/', autres: 'others/' };
 
 // Petits outils de texte
 const ech = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const riche = s => ech(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(?<![\p{L}-])\p{Lu}\p{L}+-\p{Lu}\p{L}+(?![\p{L}-])/gu, '<span class="tenu">$&</span>');
-const brut = s => s.replace(/\*\*/g, '');
+const serre = s => s.replace(/(?:[ \u00a0]\u200b*){2,}/g, ' ');
+const version = f => crypto.createHash('sha1').update(lire(f).replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
 
-// Dessins simples des schémas
-const alea = g => () => (g = (g * 16807) % 2147483647) / 2147483647;
-const svg = d => `<svg viewBox="0 0 100 80" aria-hidden="true" focusable="false">${d}</svg>`;
-const R = '#CC0018', C = '#F05C32', A = '#F5A150', O = '#F8D185', P = '#3D2937', L = '#9F85AA';
-const dessins = {
-  source: () => svg(`<path d="M10 14h80v52H10z" fill="#fff" stroke="${P}" stroke-width="3"/><path d="M42 27l22 13-22 13z" fill="${R}"/>`),
-  bronze: () => { const h = alea(7); return svg(Array.from({ length: 26 }, () => `<circle cx="${(8 + h() * 84).toFixed(1)}" cy="${(6 + h() * 68).toFixed(1)}" r="${(1.8 + h() * 5.5).toFixed(1)}" fill="${h() > .5 ? C : R}"/>`).join('')); },
-  silver: () => svg(Array.from({ length: 28 }, (_, i) => `<circle cx="${14 + (i % 7) * 12}" cy="${16 + (i / 7 | 0) * 16}" r="4.4" fill="${L}" stroke="${P}" stroke-width="1.5"/>`).join('')),
-  gold: () => svg([[14, 46], [41, 62], [68, 34]].map(([x, h]) => `<rect x="${x}" y="${72 - h}" width="19" height="${h}" fill="${O}" stroke="${R}" stroke-width="2.5"/>`).join('')),
-  requete: () => svg(`<circle cx="44" cy="34" r="22" fill="none" stroke="${P}" stroke-width="5"/><path d="M60 51l20 20" stroke="${P}" stroke-width="8" stroke-linecap="round"/><path d="M34 40V30M44 40V22M54 40v-7" stroke="${R}" stroke-width="5"/>`),
-  fichiers: () => svg([0, 1, 2].map(i => `<path d="M${10 + i * 26} ${12 + i * 5}h20l8 9v40h-28z" fill="${['#fff', O, A][i]}" stroke="${P}" stroke-width="2.5"/>`).join('')),
-  conteneur: () => svg(`<path d="M8 16h84v48H8z" fill="${A}" stroke="${P}" stroke-width="3"/><path d="M22 16v48M36 16v48M50 16v48M64 16v48M78 16v48" stroke="${P}" stroke-width="2.5"/>`),
-  volume: () => svg(`<path d="M18 20v40c0 14 64 14 64 0V20" fill="${O}" stroke="${P}" stroke-width="3"/><ellipse cx="50" cy="20" rx="32" ry="10" fill="#fff" stroke="${P}" stroke-width="3"/><path d="M18 40c0 14 64 14 64 0" fill="none" stroke="${P}" stroke-width="2.5"/>`),
-  console: () => svg(`<path d="M8 12h84v56H8z" fill="${P}"/><path d="M20 28l12 10-12 10M40 50h22" stroke="${O}" stroke-width="5" fill="none"/>`),
-  fenetre: () => svg(`<path d="M8 12h84v56H8z" fill="#fff" stroke="${P}" stroke-width="3"/><path d="M8 26h84" stroke="${P}" stroke-width="3"/><path d="M20 56h9M35 56h9M50 56h9M65 56h9" stroke="${R}" stroke-width="5"/><path d="M36 48l3-9 3 9M37 45h4" stroke="${R}" stroke-width="2" fill="none"/>`),
-  tableau: () => svg(`<path d="M12 12h76v56H12z" fill="${O}" stroke="${P}" stroke-width="3"/><path d="M12 27h76M12 41h76M12 55h76M38 12v56M63 12v56" stroke="${P}" stroke-width="2.5"/>`),
+// Dessins des étapes d'un projet data, dans une case de 100 x 100
+const alea = g => () => (g = (g * 16807) % 2147483647) / 2147483647, B = '#fff', R = '#e3061f', G = '#8c8c90';
+const carre = (x, y, c, f) => `<path d="M${x} ${y}h${c}v${c}h-${c}z" fill="${f}"/>`;
+export const DESSINS = {
+  source: () => `<path d="M38 14c-16 0-12 14-12 22 0 9-4 14-12 14 8 0 12 5 12 14 0 8-4 22 12 22M62 14c16 0 12 14 12 22 0 9 4 14 12 14-8 0-12 5-12 14 0 8 4 22-12 22" fill="none" stroke="${B}" stroke-width="7"/>${carre(34, 45, 9, R)}${carre(46, 45, 9, R)}${carre(58, 45, 9, R)}`,
+  bronze: () => { const h = alea(11); return Array.from({ length: 34 }, (_, i) => carre((4 + h() * 84).toFixed(1), (4 + h() * 84).toFixed(1), (4 + h() * 9).toFixed(1), i % 4 === 0 ? R : i % 3 ? B : G)).join(''); },
+  silver: () => Array.from({ length: 25 }, (_, i) => carre(8 + (i % 5) * 18, 8 + (i / 5 | 0) * 18, 12, B)).join(''),
+  controle: () => `<path d="M10 10h80v80H10z" fill="none" stroke="${B}" stroke-width="7"/><path d="M28 51l16 17 30-37" fill="none" stroke="${R}" stroke-width="13"/>`,
+  gold: () => [[6, 36], [36, 62], [66, 88]].map(([x, h], i) => `<path d="M${x} ${94 - h}h24v${h}h-24z" fill="${i === 2 ? R : B}"/>`).join(''),
+  requete: () => `<circle cx="42" cy="42" r="29" fill="none" stroke="${B}" stroke-width="8"/><path d="M63 63l28 28" stroke="${R}" stroke-width="13"/>`,
+  fichiers: () => [0, 1, 2].map(i => `<path d="M${6 + i * 22} ${8 + i * 10}h30l12 12v52h-42z" fill="${i === 2 ? B : i ? G : '#55555a'}" stroke="#000" stroke-width="3"/>`).join('') + `<path d="M58 54h26M58 64h26M58 74h16" stroke="${R}" stroke-width="5"/>`,
+  conteneur: () => `<path d="M4 22h92v58H4z" fill="${R}"/><path d="M18 32v38M31 32v38M44 32v38M57 32v38M70 32v38M83 32v38" stroke="${B}" stroke-width="5"/>`,
+  volume: () => `<path d="M14 22v56c0 18 72 18 72 0V22" fill="none" stroke="${B}" stroke-width="7"/><ellipse cx="50" cy="22" rx="36" ry="13" fill="${B}"/><path d="M14 42c0 18 72 18 72 0M14 61c0 18 72 18 72 0" fill="none" stroke="${R}" stroke-width="6"/>`,
+  console: () => `<path d="M6 14h88v72H6z" fill="none" stroke="${B}" stroke-width="7"/><path d="M22 34l17 15-17 15" fill="none" stroke="${R}" stroke-width="9"/><path d="M48 66h28" stroke="${B}" stroke-width="8"/>`,
+  fenetre: () => `<path d="M6 14h88v72H6z" fill="none" stroke="${B}" stroke-width="7"/><path d="M6 32h88" stroke="${B}" stroke-width="7"/><path d="M20 70h12M38 70h12M56 70h12M74 70h8" stroke="${R}" stroke-width="9"/><path d="M22 48h38" stroke="${B}" stroke-width="7"/>`,
+  tableau: () => `<path d="M6 12h88v22H6z" fill="${R}"/><path d="M6 44h40v14H6zM54 44h40v14H54zM6 68h40v14H6zM54 68h40v14H54z" fill="${B}"/>`,
 };
 
-export function page(lang) {
-  const D = Object.fromEntries(['profil', 'recit', 'projets-data', 'projets-jeu', 'parcours', 'competences', 'interface'].map(n => [n, lire(n)]));
-  const tailles = JSON.parse(fs.readFileSync(path.join(ICI, 'images/tailles.json')));
-  const T = o => { const v = typeof o === 'object' ? o[lang] : o; if (v === undefined || v === '') throw new Error('Texte manquant en ' + lang + ' : ' + JSON.stringify(o).slice(0, 90)); return lang === 'fr' ? v.replace(/ ([:;!?»€%])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : v; };
-  const i = k => ech(T(D.interface.textes[k] ?? (() => { throw new Error('Libellé absent : ' + k); })()));
-  const x = o => riche(T(o));
-  const base = lang === 'fr' ? './' : '../', autre = lang === 'fr' ? 'en' : 'fr';
-  const p = D.profil, re = D.recit.etapes, pd = D['projets-data'];
-  const version = f => crypto.createHash('sha1').update(fs.readFileSync(path.join(ICI, f))).digest('hex').slice(0, 8);
-  const eur = n => lang === 'fr' ? n.toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' €' : '€' + n.toLocaleString('en-GB', { minimumFractionDigits: 2 });
-  const nb = n => n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB'), pct = n => n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', { minimumFractionDigits: 1 }) + (lang === 'fr' ? '\u00a0%' : '%');
-  const image = (f, alt, att = '') => { const t = tailles[f]; if (!t) throw new Error('Image absente : ' + f); return `<img src="${base}images/${f}-560.webp" srcset="${base}images/${f}-560.webp 560w, ${base}images/${f}-1120.webp 1120w" width="${t[0]}" height="${t[1]}" alt="${ech(T(alt))}" ${att}>`; };
-  const phrase = k => `<p class="phrase">${x(re[k].phrase)}</p>`;
-  const paras = k => re[k].texte.map(t => `<p>${x(t)}</p>`).join('');
+export function donnees() {
+  const D = Object.fromEntries(['profil', 'parcours', 'competences', 'interface', 'medias'].map(n => [n, json(n)])); D.projets = Object.fromEntries(Object.entries(FICHIERS).map(([k, f]) => [k, json(f)])); D.tailles = JSON.parse(lire('images/tailles.json')); return D;
+}
 
-  // Schémas en HTML : ils passent à la verticale sur mobile
-  const noeud = (d, n, s) => `<li class="noeud">${(dessins[d] || (() => { throw new Error('Dessin inconnu : ' + d + '. Au choix : ' + Object.keys(dessins).join(', ')); }))()}<b>${n}</b><span>${s}</span></li>`;
-  const passe = (o, s) => `<li class="passe"><em>${o}</em>${s}</li>`;
-  const flux = q => `<figure class="flux" role="img" aria-label="${ech(T(q.alt))}"><ol>${q.schema.etapes.map(e => e.passe ? passe(x(e.passe), e.detail ? x(e.detail) : '') : noeud(e.dessin, x(e.nom), x(e.detail))).join('')}</ol><div class="socle">${q.schema.socle.map(o => `<span>${x(o)}</span>`).join('')}</div></figure>`;
+// Outils liés à une langue
+function atelier(D, lang) {
+  const T = o => { const v = o && typeof o === 'object' ? o[lang] : o; if (v === undefined || v === '') throw new Error(`Texte manquant en ${lang} : ${JSON.stringify(o)?.slice(0, 90)}`); return lang === 'fr' ? String(v).replace(/ ([:;!?»€%])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : String(v); };
+  const x = o => riche(T(o)), i = k => ech(T(D.interface.textes[k] ?? (() => { throw new Error('Libellé absent : ' + k); })())), racine = lang === 'fr' ? '/' : '/en/';
+  const alt = n => ech(T(D.medias.alt[n] ?? (() => { throw new Error('Description absente : ' + n); })())), taille = n => D.tailles[n] ?? (() => { throw new Error('Image absente : ' + n); })();
+  const src = (n, w) => `/images/${n}-${w}.webp`, grand = n => src(n, taille(n)[2].at(-1));
+  const image = (n, { sizes = '100vw', att = 'loading="lazy" decoding="async"', deco } = {}) => { const [l, h, w] = taille(n); return `<img src="${src(n, w[0])}"${w[1] ? ` srcset="${w.map(q => `${src(n, q)} ${q}w`).join(', ')}" sizes="${sizes}"` : ''} width="${l}" height="${h}" alt="${deco ? '' : alt(n)}" ${att}>`; };
+  const eur = n => lang === 'fr' ? n.toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + '\u00a0€' : '€' + n.toLocaleString('en-GB', { minimumFractionDigits: 2 }), pct = n => n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', { minimumFractionDigits: 1 }) + (lang === 'fr' ? '\u00a0%' : '%');
+  // Schéma d'un projet data : une étape, un trait, l'étape suivante
+  const flux = q => { const E = q.schema.etapes, l = E.length * 150 - 30; return `<svg class="flux" viewBox="-18 0 ${l + 36} 150" role="img" aria-label="${ech(T(q.schema.alt))}">${E.map((e, k) => { if (!DESSINS[e.dessin]) throw new Error(`Dessin inconnu : ${e.dessin}. Au choix : ${Object.keys(DESSINS).join(', ')}`); return `${k ? `<path d="M${k * 150 - 38} 50h26" stroke="#8c8c90" stroke-width="4"/>` : ''}<g transform="translate(${k * 150 + 10} 0)">${DESSINS[e.dessin]()}<text x="50" y="136">${ech(T(e.nom))}</text></g>`; }).join('')}</svg>`; };
+  const visuel = (q, o) => q.carte ? image(q.carte, o) : flux(q), page = (k, q) => racine + DOSSIER[k] + q.slug + '/';
+  const fleche = '<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
+  return { T, x, i, racine, alt, taille, src, grand, image, eur, pct, flux, visuel, page, fleche };
+}
 
-  // Démonstration : les vraies lignes de ventes.db
-  const demo = () => {
-    const d = pd.demo, o = d.donnees, date = s => new Date(s + 'T12:00').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short' });
-    const ligne = (c, k) => `<tr style="--k:${k}">${c.map(v => `<td${typeof v === 'number' || /€/.test(v) ? ' class="n"' : ''}>${v}</td>`).join('')}</tr>`;
-    const table = (n, h, l, reste) => `<table><caption>${n}</caption><thead><tr>${h.map((v, c) => `<th scope="col"${typeof l[0][c] === 'number' || /€/.test(l[0][c]) ? ' class="n"' : ''}>${v}</th>`).join('')}</tr></thead><tbody>${l.map(ligne).join('')}${reste ? `<tr style="--k:${l.length}"><td colspan="${h.length}">${reste}</td></tr>` : ''}</tbody></table>`;
-    const v = o.ventes.find(q => q.id_produit === 'REF004'), pr = o.catalogue.find(q => q.id_produit === v.id_produit), ma = o.magasins.find(q => q.id_magasin === v.id_magasin);
-    const max = o.villes[0].ca;
-    const vues = {
-      csv: `<div class="tables">${table('ventes.csv', [i('t_date'), i('t_produit'), i('t_magasin'), i('t_quantite')], o.ventes.map(q => [date(q.date_vente), q.id_produit, q.id_magasin, q.quantite]), i('et_autres').replace('{n}', o.nombre - o.ventes.length))}${table('produits.csv', [i('t_produit'), i('t_prix')], o.catalogue.map(q => [q.id_produit, eur(q.prix)]))}${table('magasins.csv', [i('t_magasin'), i('t_ville')], o.magasins.map(q => [q.id_magasin, q.ville]))}</div>`,
-      base: `<div class="lien-vente"><div><small>${i('t_date')}</small><b>${date(v.date_vente)}</b></div><div><small>${i('t_produit')}</small><b>${v.id_produit}</b></div><div><small>${i('t_magasin')}</small><b>${v.id_magasin}</b></div><div><small>${i('t_quantite')}</small><b>${v.quantite}</b></div><div class="trait rien"></div><div class="trait"></div><div class="trait"></div><div class="trait rien"></div><div class="trait rien"></div><div class="joint"><small>${ech(lang === 'fr' ? pr.nom : pr.nom.replace('Produit', 'Product'))}</small><b>${eur(pr.prix)}</b></div><div class="joint"><small>${i('t_ville')}</small><b>${ma.ville}</b></div><div class="trait rien"></div><p class="somme">${v.quantite} × ${eur(pr.prix)} = ${eur(Math.round(v.quantite * pr.prix * 100) / 100)}, ${ma.ville}</p></div>`,
-      relance: `<div><div class="points" aria-hidden="true">${Array.from({ length: o.nombre }, (_, k) => `<i style="--k:${k}"></i>`).join('')}</div><p class="compte"><span><b>${o.nombre}</b>${i('lues')}</span><span><b>0</b>${i('ajoutees')}</span><span><b data-ignorees="${o.nombre}">${o.nombre}</b>${i('ignorees')}</span></p><button type="button" class="bt plein" data-relance>${i('relancer')}</button></div>`,
-      resultat: `<div><ol class="graph">${o.villes.map((q, k) => `<li style="--h:${(q.ca / max * 100).toFixed(1)};--k:${k}">${q.nom}<span>${eur(q.ca)}</span></li>`).join('')}</ol><pre tabindex="0" aria-label="SQL">SELECT m.ville, SUM(v.quantite * p.prix) AS ca_ville\nFROM ventes v JOIN magasins m … JOIN produits p …\nGROUP BY m.ville ORDER BY ca_ville DESC;</pre></div>`,
-    };
-    return `<div class="demo"><header><h4>${x(d.titre)}</h4><p>${x(d.intro)}</p></header><div class="pas" role="tablist" aria-label="${ech(T(d.titre))}">${d.etapes.map((e, k) => `<button type="button" role="tab" id="pas-${e.id}" aria-controls="volet-${e.id}" aria-selected="${!k}"><b>${x(e.nom)}</b>${ech(e.outil)}</button>`).join('')}</div>${d.etapes.map(e => `<div class="volet" role="tabpanel" id="volet-${e.id}" aria-labelledby="pas-${e.id}"><div><h5>${x(e.titre)}</h5><p>${x(e.texte)}</p></div>${vues[e.id]}</div>`).join('')}</div>`;
-  };
-
-  // Réponse d'un projet : un chiffre, un tableau, la méthode et sa limite
-  const reponse = r => `<div class="reponse"><div><h4>${x(r.titre)}</h4><p class="gros">${x(r.phrase)}</p><ul>${r.chiffres.map(c => `<li><b>${nb(c.v)}</b> ${x(c.n)}</li>`).join('')}</ul></div>
-<table><caption>${x(r.tableau.nom)}</caption><thead><tr>${r.tableau.colonnes.map(c => `<th scope="col">${x(c)}</th>`).join('')}</tr></thead><tbody>${r.tableau.lignes.map(l => `<tr><th scope="row">${x(l.nom)}</th>${l.v.map(v => `<td${v === Math.max(...l.v) ? ' class="tete1"' : ''} style="--v:${v}"><span>${pct(v)}</span></td>`).join('')}</tr>`).join('')}</tbody></table>
-<div class="methode"><p>${x(r.methode)}</p><p>${x(r.limite)} <a href="${r.lien}">${x(r.lien_nom)}</a></p></div></div>`;
-
-  const projetData = q => `<article class="pd ${q.id}" id="${q.id}"><h3>${x(q.nom)} <small>${q.annee}</small></h3><p class="resume">${x(q.resume)}</p>
-<p class="honnete">${x(q.honnete)}${q.honnete.lien ? ` <a href="${q.honnete.lien}">${x(q.honnete.lien_nom)}</a>` : ''}</p>
-${q.resultats ? `<ul class="resultats">${q.resultats.map(r => `<li><b>${x(r.v)}</b>${x(r.n)}</li>`).join('')}</ul>` : ''}${pd.demo.projet === q.id ? demo() : ''}${q.reponse ? reponse(q.reponse) : ''}${flux(q)}
-<dl class="recit">${q.recit.map(r => `<div><dt>${x(r.t)}</dt><dd>${x(r.x)}</dd></div>`).join('')}</dl>
-${q.sorties ? `<details class="sorties" open><summary><h4>${x(q.sorties.titre)}</h4></summary><ul>${q.sorties.liste.map(l => `<li><b>${x(l.question)}</b><code>${ech(l.table)}</code><span>${l.colonnes.map(c => `<code>${ech(c)}</code>`).join(' ')}</span></li>`).join('')}</ul></details>` : ''}
-${q.preuves ? `<details class="preuve" open><summary><h4>${x(q.preuves.titre)}</h4></summary><p>${x(q.preuves.aide)}</p><dl>${q.preuves.liste.map(l => `<div><dt><code>${ech(l.code)}</code></dt><dd>${x(l)}</dd></div>`).join('')}</dl><a href="${q.preuves.lien}">${x(q.preuves.lien_nom)}</a></details>` : ''}
-<div class="fin-pd"><p><b>${i('outils')}</b>${lang === 'fr' ? ' ' : ''}: ${q.outils.map(ech).join(', ')}</p><a class="bt plein" href="${q.lien}">${i('code')}</a></div></article>`;
-
-  // Projets de jeu : le texte d'origine garde son ordre exact
-  const fiche = q => `<p class="intit" data-o>${ech(T(q.intitule))}</p><p data-o>${ech(T(q.fiche))}</p>`;
-  // Espaces doublés d'origine : resserrés à l'affichage, les mots ne changent pas
-  const serre = s => s.replace(/(?:[ \u00a0]\u200b*){2,}/g, ' ');
-  const bloc = b => `<p${{ titre: ' class="t"', role: ' class="r"', texte: '' }[b.type]} data-o${lang === 'en' && b.original ? ` lang="${b.original}"` : ''}>${b.lien ? `<a href="${ech(b.lien)}">${ech(serre(T(b)))}</a>` : ech(serre(T(b)))}</p>${lang === 'en' && b.traduction_en ? `<p class="traduit">${i('traduction')}: ${ech(b.traduction_en)}</p>` : ''}`;
-  const texte = (q, coupe) => { const b = q.blocs.map(bloc); return `<div class="texte">${coupe && b.length > coupe + 2 ? b.slice(0, coupe).join('') + `<details><summary>${i('lire_tout')}</summary><div class="suite">${b.slice(coupe).join('')}</div></details>` : b.join('')}</div>`; };
-  const garde = q => q.garde ? `<aside class="garde"><b>${i('garde')}</b>${x(q.garde)}</aside>` : '';
-  const voir = q => q.liens.length ? `<p class="voir">${q.liens.map(l => `<a class="bt vide" href="${ech(l.url)}">${i('jouer')} ${ech(l.nom)}</a>`).join(' ')}</p>` : '';
-  const jeux = D['projets-jeu'].projets, grands = jeux.filter(j => j.grand), petits = jeux.filter(j => !j.grand);
-  const coupes = { shadowaxe: 3, 'wacky-battles': 3, 'clean-history': 3 };
-  const grandJeu = q => `<article class="duo gj" id="${q.id}" data-projet="${q.id}"><div class="ombre">${image(q.image.fichier, q.image.alt, 'loading="lazy" sizes="(max-width:899px) 88vw, 36vw"')}${q.image2 ? image(q.image2.fichier, q.image2.alt, 'loading="lazy" sizes="(max-width:899px) 88vw, 36vw"') : ''}</div><div class="clair jour"><h3>${x(q.nom)}</h3>${fiche(q)}${garde(q)}${texte(q, coupes[q.id] || 4)}${voir(q)}</div></article>`;
-  const fenetre = q => `<dialog id="jeu-${q.id}" class="jour" data-projet="${q.id}" aria-labelledby="t-${q.id}"><div class="haut"><h3 id="t-${q.id}">${x(q.nom)}</h3><button type="button" data-ferme>${i('fermer')}</button></div><div class="corps">${image(q.image.fichier, q.image.alt, 'loading="lazy" sizes="(max-width:899px) 88vw, 56rem"')}${fiche(q)}${garde(q)}${texte(q)}${voir(q)}</div></dialog>`;
-
-  // Compétences
-  const K = D.competences;
-  const lieu = l => { if (!K.lieux[l]) throw new Error('Lieu inconnu : ' + l); return K.ancres[l] ? `<a href="#${K.ancres[l]}">${x(K.lieux[l])}</a>` : x(K.lieux[l]); };
-  // Dans les groupes data, ce qui se lit dans mon code public passe devant
-  const publique = c => c.ou.some(l => l === 'youtube' || l === 'pme');
-  const rang = c => !publique(c) ? 'ailleurs' : c.ou.includes('youtube') && c.ou.includes('pme') ? 'dans_code' : c.ou.includes('youtube') ? 'dans_youtube' : 'dans_pme';
-  const rangs = g => g.ouvert ? ['dans_code', 'dans_youtube', 'dans_pme', 'ailleurs'].map(r => [r, g.liste.filter(c => rang(c) === r)]).filter(r => r[1].length) : [['', g.liste]];
-  const groupe = g => `<details class="groupe" id="c-${g.id}"${g.ouvert ? ' open' : ''}><summary>${x(g.nom)}</summary><div class="dedans">${rangs(g).map(([t, l]) => `${t ? `<p class="rang">${i(t)}</p>` : ''}<div class="puces">${l.map(c => `<button type="button" aria-pressed="false">${x(c.nom)}</button><template>${c.explication ? x(c.explication) + ' ' : ''}${i('utilise')} ${c.ou.map(lieu).join(', ')}</template>`).join('')}</div>`).join('')}<p class="ou" aria-live="polite"></p></div></details>`;
-
-  const chemin = l => l === 'fr' ? '/' : '/en/';
-  const liensNav = `<a href="#data">${i('nav_data')}</a><a href="#competences">${i('nav_competences')}</a><a href="#jeux">${i('nav_jeux')}</a><a href="#parcours">${i('nav_parcours')}</a><a href="#contact">${i('nav_contact')}</a>`;
-  const css = fs.readFileSync(path.join(ICI, 'src/style.css'), 'utf8').replace(/\/\*[^]*?\*\//g, '').replace(/@\//g, base).replace(/\s*\n\s*/g, '').trim();
-  const jsonld = { '@context': 'https://schema.org', '@type': 'Person', name: `${p.nom.prenom} ${p.nom.famille}`, jobTitle: T(p.metier), url: ADRESSE + '/', email: 'mailto:' + p.contact.mail, sameAs: [p.contact.linkedin, p.contact.github] };
-  const G = pd.graphique, maxG = Math.max(...G.liste.map(v => v.v));
-  const h1 = p.nom.prenom.replace('é', '<span class="e">é</span>');
-
+// Cadre commun à toutes les pages
+function gabarit(D, lang, { onglet, chemin, titre, description, corps, partage, jsonld, projet, sansIndex }) {
+  const A = atelier(D, lang), { T, x, i, racine } = A, O = D.profil.onglets, autre = lang === 'fr' ? 'en' : 'fr', url = l => (l === 'fr' ? '/' : '/en/') + chemin;
+  const css = lire('src/style.css').replace(/\r\n/g, '\n').replace(/\/\*[^]*?\*\//g, '').replace(/\s*\n\s*/g, '').trim(), abs = u => ADRESSE + u;
   return `<!doctype html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${i('titre_page')}</title>
-<meta name="description" content="${i('description')}">
-<link rel="canonical" href="${ADRESSE}${chemin(lang)}">
-<link rel="alternate" hreflang="fr" href="${ADRESSE}/"><link rel="alternate" hreflang="en" href="${ADRESSE}/en/"><link rel="alternate" hreflang="x-default" href="${ADRESSE}/">
-<meta property="og:type" content="website"><meta property="og:title" content="${i('titre_page')}"><meta property="og:description" content="${ech(brut(T(p.recherche)))}"><meta property="og:url" content="${ADRESSE}${chemin(lang)}"><meta property="og:image" content="${ADRESSE}/images/partage-${lang}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_GB'}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B0B0B">
-<link rel="icon" href="${base}images/icone.svg" type="image/svg+xml">
-<link rel="preload" href="${base}polices/alegreya-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${base}polices/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+<title>${ech(titre)}</title>
+<meta name="description" content="${ech(description)}">
+${sansIndex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${abs(url(lang))}">
+<link rel="alternate" hreflang="fr" href="${abs(url('fr'))}"><link rel="alternate" hreflang="en" href="${abs(url('en'))}"><link rel="alternate" hreflang="x-default" href="${abs(url('fr'))}">`}
+<meta property="og:type" content="${projet ? 'article' : 'profile'}"><meta property="og:title" content="${ech(titre)}"><meta property="og:description" content="${ech(description)}"><meta property="og:url" content="${abs(url(lang))}"><meta property="og:image" content="${abs(partage)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_GB'}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/icone.svg" type="image/svg+xml">
+<link rel="preload" href="/polices/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
-<script type="application/ld+json">${JSON.stringify(jsonld)}</script>
-<script type="module" src="${base}src/page.js?v=${version('src/page.js')}${version('src/flamme.js')}"></script>
-</head>
-<body>
-<a class="saut" href="#data">${i('aller_contenu')}</a>
-<header class="barre"><a class="qui" href="#ouverture"><b>${ech(p.nom.prenom)} ${ech(p.nom.famille)}</b><span>${x(p.recherche_courte)}</span></a>
-<nav class="liens" aria-label="${i('nav')}">${liensNav}</nav>
-<button type="button" class="pause" aria-pressed="false" aria-label="${i('pause')}" title="${i('pause')}" data-couper="${i('pause')}" data-reprendre="${i('reprendre')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg></button>
-<a class="langue" href="${lang === 'fr' ? './en/' : '../'}" hreflang="${autre}" lang="${autre}" title="${i('langue_aide')}" aria-label="${autre.toUpperCase()}, ${i('langue')}">${autre.toUpperCase()}</a>
-<a class="cvb" href="${base}${p.cv.fichier}" download>${i('cv_court')}</a>
-<details class="menu"><summary>${i('menu')}</summary><nav class="liens" aria-label="${i('nav')}">${liensNav}<button type="button" class="pause" aria-pressed="false" aria-label="${i('pause')}" data-couper="${i('pause')}" data-reprendre="${i('reprendre')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg><span>${i('pause')}</span></button></nav></details></header>
-<main><canvas id="flamme" aria-hidden="true"></canvas>
-<section class="ouverture" id="ouverture"><div class="incipit">${phrase('etincelle')}<p>${x(D.recit.note)}</p></div>
-<h1><span class="pre">${h1}</span> <span class="fam">${ech(p.nom.famille)}</span></h1>
-<div class="role"><p class="metier">${x(p.metier)}</p><p class="second">${x(p.second)}</p><p class="recherche">${x(p.recherche)}</p><p class="aussi">${x(p.situation)}.</p>
-<p class="actions"><a class="bt plein" href="#data">${i('voir_data')}</a><a class="bt vide" href="${base}${p.cv.fichier}" download>${i('cv').replace(/^(\S+ )/, '<span class="long">$1</span>')}</a></p></div>
-<nav class="preuves" aria-label="${i('preuves')}">${pd.projets.slice(0, 2).map(q => `<a href="#${q.id}"><b>${x(q.nom)}</b><span>${q.outils.slice(0, 4).map(ech).join(', ')}</span></a>`).join('')}</nav></section>
-
-<section class="scene s-jeu" id="jeu"><div class="colle"><div class="dit">${phrase('jeu')}<h2>${x(re.jeu.titre)}</h2>${paras('jeu')}</div></div></section>
-<section class="scene s-doute" id="doute"><div class="colle"><div class="dit">${phrase('doute')}<h2>${x(re.doute.titre)}</h2>${paras('doute')}</div></div></section>
-<section class="scene s-phenix" id="phenix"><div class="colle"><div class="dit">${phrase('phenix')}<h2>${x(re.phenix.titre)}</h2>${paras('phenix')}<div class="ponts"><h3>${x(re.phenix.ponts.titre)}</h3><ul>${re.phenix.ponts.liste.map(o => `<li><span>${x(o.avant)}</span><b>${x(o.apres)}</b></li>`).join('')}</ul></div></div></div></section>
-<section class="scene s-offrande jour" id="offrande"><div class="fond" aria-hidden="true"></div><div class="colle"><div class="dit">${phrase('offrande')}<div>${paras('offrande')}</div></div>
-<div class="scenedata"><p class="couche">${i('bronze')}<small>${i('bronze_t')}</small></p><p class="couche">${i('silver')}<small>${i('silver_t')}</small></p><p class="porte">${i('porte')}<small>${i('porte_t')}</small></p><p class="couche legende">${i('gold')}<small>${x(G.titre)}<span>, ${x(G.sous)}</span></small></p>
-<ol class="barres" style="--nb:${G.liste.length}">${G.liste.map((v, k) => `<li style="--h:${(v.v / maxG).toFixed(4)};--k:${k}"><span class="nom">${x(v.nom)}</span><span class="piste" data-v="${v.v}" data-h="${(v.v / maxG).toFixed(4)}"><i class="fut"></i><b>${pct(v.v)}</b></span></li>`).join('')}</ol></div></div></section>
-
-<section class="projets bloc jour" id="data"><div class="fond" aria-hidden="true"></div><h2>${x(re.offrande.titre)}</h2><p class="chapo">${x(re.offrande.intro)}</p>${pd.projets.map(projetData).join('\n')}
-${pd.autres.map(q => `<article class="autre" id="${q.id}"><div><p class="rang">${i('autres_code')}</p><h3>${x(q.nom)}</h3><p>${x(q.texte)}</p></div>${flux(q)}</article>`).join('')}</section>
-
-<section class="competences bloc jour" id="competences"><div class="fond" aria-hidden="true"></div><h2>${i('competences')}</h2><p>${i('competences_aide')}</p><div class="groupes">${K.groupes.map(groupe).join('')}</div></section>
-
-<section class="moitie" id="jeux"><div class="fond" aria-hidden="true"></div><div class="duo tete"><div class="ombre">${phrase('union')}</div><div class="clair jour"><h2>${x(re.union.titre)}</h2>${paras('union')}</div></div>${grands.map(grandJeu).join('\n')}</section>
-<section class="autres bloc" id="autres"><h2>${i('autres_jeux')}</h2><p>${i('autres_jeux_aide')}</p><ul class="mur">${petits.map(q => `<li><button type="button" data-ouvre="jeu-${q.id}" aria-haspopup="dialog">${image(q.image.fichier, q.image.alt, 'loading="lazy" sizes="(max-width:899px) 44vw, 24rem"')}<b>${x(q.nom)}</b><span>${q.annee}</span></button></li>`).join('')}</ul></section>
-
-<section class="parcours bloc" id="parcours"><h2>${i('parcours')}</h2><ol class="temps">${D.parcours.postes.map(q => `<li><p class="quand">${x(q.quand)}</p><div><h3>${x(q.quoi)}</h3><p class="ouv">${q.ou ? (q.lien ? `<a href="#${q.lien}">${ech(q.ou)}</a>` : ech(q.ou)) + ', ' : ''}${q.ou ? x(q.nature).replace(/^./, c => c.toLowerCase()) : x(q.nature)}</p>${q.detail ? `<p class="detail">${x(q.detail)}</p>` : ''}</div></li>`).join('')}</ol>
-<div class="plus"><div><p class="chiffres">${x(D.parcours.courtes)}</p></div><div><h3>${x(D.parcours.certifications.titre)}</h3><ul>${D.parcours.certifications.liste.map(c => `<li>${x(c)}</li>`).join('')}</ul></div></div></section>
-
-<section class="contact bloc" id="contact">${phrase('eclat')}<h2>${x(re.eclat.titre)}</h2>
-<div class="deux"><div>${paras('eclat')}<p class="recherche">${x(p.recherche)}</p><p class="aussi">${x(p.domaines)}. ${x(p.lieu)}. ${x(p.aussi)}.</p><p class="dispo">${x(p.disponibilite)}</p>
-<div class="moyens"><a href="mailto:${p.contact.mail}"><span>${i('mail')}</span><b>${p.contact.mail}</b></a><a href="tel:${p.contact.telephone_lien}"><span>${i('telephone')}</span><b>${x(p.contact.telephone)}</b></a><a href="${p.contact.linkedin}"><span>LinkedIn</span><b>in/mstephane</b></a><a href="${p.contact.github}"><span>GitHub</span><b>Stephane1902</b></a><a href="${base}${p.cv.fichier}" download><span>${i('cv_court')}</span><b>${i('cv')} <small>${i('cv_note')}</small></b></a></div></div>
-<div class="portrait">${image(p.photo.fichier, p.photo.alt, 'loading="lazy" sizes="24rem"').replaceAll('-560', '-360').replaceAll('-1120', '-720').replace('560w', '360w').replace('1120w', '720w')}</div></div>
-<div class="vie"><div><h3>${i('langues')}</h3><ul>${p.langues.liste.map(([a, b]) => `<li>${x(a)}, ${typeof b === 'string' ? b : x(b)}</li>`).join('')}</ul></div><div><h3>${i('loisirs')}</h3><ul>${p.loisirs.liste.map(l => `<li>${x(l)}</li>`).join('')}</ul></div></div></section>
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/src/page.js?v=${version('src/page.js')}" data-scene="/src/scene.js?v=${version('src/scene.js')}"></script>
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
+<body data-onglet="${onglet}"${projet ? ' class="page-projet"' : ''}>
+<a class="saut" href="#contenu">${i('aller_contenu')}</a>
+<header class="barre"><nav aria-label="${i('onglets')}">${Object.entries(O).map(([k, o]) => `<a class="onglet o-${k}" href="${racine + o.adresse}"${k === onglet ? ` aria-current="${projet ? 'true' : 'page'}"` : ''}><span>${x(o.nom)}</span></a>`).join('')}</nav><a class="langue" href="${url(autre)}" hreflang="${autre}" lang="${autre}" aria-label="${i('langue')}, ${i('langue_aide')}">${i('langue')}</a></header>
+<main id="contenu" tabindex="-1">
+${corps}
 </main>
-<footer><p>${i('credits')}</p><a href="#ouverture">${i('haut')}</a></footer>
-${petits.map(fenetre).join('\n')}
+<dialog class="loupe" aria-label="${i('agrandir')}"><div class="haut-l"><span class="compte"></span><button type="button">${i('fermer')}</button></div><img alt=""><div class="bas"><button type="button" data-sens="-1" aria-label="${i('image_prec')}">${A.fleche}</button><p></p><button type="button" data-sens="1" aria-label="${i('image_suiv')}">${A.fleche}</button></div></dialog>
 </body>
 </html>
 `;
 }
 
-// Page 404, dans les deux langues
-function perdue() {
-  const t = lire('interface').textes, b = l => `<div lang="${l}"><h1>${ech(t.introuvable[l])}</h1><p>${ech(t.introuvable_t[l])}</p><p><a href="/${l === 'en' ? 'en/' : ''}">${ech(t.accueil[l])}</a></p></div>`;
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${ech(t.introuvable.fr)}</title><meta name="robots" content="noindex"><link rel="icon" href="/images/icone.svg"><style>@font-face{font-family:Alegreya;font-weight:800;src:url(/polices/alegreya-800.woff2)}body{margin:0;min-height:100vh;display:grid;align-content:center;gap:3rem;padding:2rem 8vw;background:#0B0B0B;color:#F8EEE6;font:1.125rem/1.6 system-ui,sans-serif}h1{font:800 clamp(2.4rem,7vw,5rem)/1 Alegreya,Georgia,serif;margin:0}a{color:#F8D185}</style></head><body>${b('fr')}${b('en')}</body></html>\n`;
+// Contact, présent au bas de chaque onglet et de chaque projet
+function contact(D, lang, onglet) {
+  const { x, T, i } = atelier(D, lang), p = D.profil, c = p.contact, o = p.onglets[onglet], l = (u, n, v) => `<li><a href="${u}"><small>${n}</small><b>${v}</b></a></li>`, court = u => ech(u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''));
+  return `<section class="contact" id="contact" aria-labelledby="t-contact"><div class="cote"><h2 id="t-contact">${i('contact')}</h2><p class="rech">${x(o.recherche)}</p><p>${x(p.lieu)}</p></div><ul>${l('mailto:' + c.mail, i('mail'), ech(c.mail))}${l('tel:' + c.telephone_lien, i('telephone'), x(c.telephone))}${l(c.linkedin, 'LinkedIn', court(c.linkedin))}${l(c.github, 'GitHub', court(c.github))}${onglet === 'jeu' ? l(c.itch, 'itch.io', court(c.itch)) : ''}</ul></section>`;
 }
 
-export function fabriquer() {
-  return {
-    'index.html': page('fr'), 'en/index.html': page('en'), '404.html': perdue(),
-    'robots.txt': `User-agent: *\nAllow: /\nSitemap: ${ADRESSE}/sitemap.xml\n`,
-    'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/en/'].map(u => `<url><loc>${ADRESSE}${u}</loc></url>`).join('')}</urlset>\n`,
+// Page d'un onglet
+function pageOnglet(D, lang, k) {
+  const A = atelier(D, lang), { T, x, i, image, visuel, page, fleche, racine } = A, p = D.profil, o = p.onglets[k], P = D.projets[k].projets, nom = `${p.nom.prenom} ${p.nom.famille}`;
+  const genre = q => { const g = k === 'jeu' && q.fiche.find(f => ['genre', 'jeu'].includes(f.cle)); return g?.cle === 'jeu' ? T(q.intitule).match(/\[ ?(.*?) ?\]/)[1].replace(/^S/, 's') : g && !T(q.nom).includes(T(g)) && T(g); };
+  const carte = (q, n, classe = '') => { const l = page(k, q); return `<a class="carte ${classe}" href="${l}" data-projet="${q.id}"${q.extrait ? ` data-extrait="/videos/${q.extrait}.mp4"` : ''}><span class="vue">${visuel(q, classe === 'apercu' ? { sizes: '(max-width:760px) 100vw, 30vw', att: n ? '' : 'fetchpriority="high"' } : { sizes: n < 2 ? '(max-width:760px) 100vw, 50vw' : '(max-width:760px) 100vw, 33vw' })}</span><span class="mots"><b>${x(q.nom)}</b><small>${ech([serre(T(q.intitule)).replace(/ ?\[.*\]$/, ''), genre(q), T(q.annee)].filter(Boolean).join(', '))}</small>${k === 'data' && !classe ? `<em>${x(q.lignes.fait)}</em>` : ''}<i>${i('voir_projet')} ${fleche}</i></span></a>`; };
+  const cv = o.cv, pdf = '/' + p.cv.fichier, versCv = cv ? '#cv' : pdf;
+  const ouverture = `<section class="ouverture" aria-label="${ech(nom)}">
+${o.banderole ? `<div class="bande">${image(o.banderole + '-attente', { sizes: '40vw', att: 'decoding="async"', deco: true })}<video muted loop playsinline preload="none" data-banderole="/videos/${o.banderole}.mp4" tabindex="-1" aria-hidden="true"></video><p>${x(o.legende)}</p></div>` : ''}<div class="toile" aria-hidden="true"></div><div class="cadre"></div>
+<div class="txt"><div class="qui"><span class="photo"><img src="/images/portrait-545.webp" srcset="/images/portrait-545.webp 545w, /images/portrait-1090.webp 1090w" sizes="230px" width="1090" height="1020" alt="${ech(T(p.photo.alt))}" fetchpriority="high"></span><p class="nom">${ech(p.nom.prenom)} <span>${ech(p.nom.famille)}</span></p></div>
+<h1>${o.grand.map(m => `<span class="l"><span>${x(m)}</span></span>`).join(' ')}</h1>
+<p class="rech">${x(o.recherche)}</p><p class="phrase">${x(o.phrase)}</p><p class="boutons"><a class="bt plein" href="${versCv}">${i('cv')}</a><a class="bt" href="#contact">${i('contacter')}</a></p></div>
+<ul class="preuves">${o.preuves.map(q => `<li><b>${x(q.mot)}</b><span>${x(q)}</span></li>`).join('')}</ul>
+<div class="apercus">${o.vedettes.map((id, n) => carte(P.find(q => q.id === id) ?? (() => { throw new Error('Projet vedette absent : ' + id); })(), n, 'apercu')).join('')}</div>
+<button type="button" class="pause" data-pause aria-label="${i('pause')}" data-autre="${i('reprendre')}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="p2" d="M8 5l11 7-11 7z"/></svg></button></section>`;
+  const lignes = cv && `<section class="cv" id="cv" aria-labelledby="t-cv"><div><h2 id="t-cv">${x(cv.titre)}</h2><dl>${cv.lignes.map(l => `<div data-vu><dt>${x(l.t)}</dt><dd>${x(l.x)}</dd></div>`).join('')}</dl>${k === 'data' ? `<p class="boutons"><a class="bt plein" href="${pdf}" download>${i('telecharger')}</a><a class="bt" href="${pdf}">${i('voir_cv')}</a> <small>${i('cv_note')}</small></p>` : ''}</div>${k === 'data' ? `<a class="papier" href="${pdf}" data-vu>${image('cv-data-engineer', { sizes: '(max-width:760px) 80vw, 420px' })}</a>` : `<div class="papier laval" data-vu>${['clean-history-affiche', 'emergence'].map(n => image(n, { sizes: '(max-width:760px) 90vw, 40vw' })).join('')}</div>`}</section>`;
+  const projets = `<section class="projets n${Math.min(P.length, 6)}" id="projets" aria-labelledby="t-projets"><h2 id="t-projets">${i('projets_' + k)}</h2><div class="grille">${P.map((q, n) => `<div data-vu style="--k:${n % 4}">${carte(q, n)}</div>`).join('')}</div>${D.projets[k].lignes ? `<div class="simple" data-vu><h3>${x(D.projets[k].lignes.titre)}</h3>${D.projets[k].lignes.liste.map(l => `<p><b>${x(l.quand)}</b> ${x(l)}</p>`).join('')}</div>` : ''}</section>`;
+  const mur = k === 'autres' ? `<section class="mur" aria-labelledby="t-mur"><h2 id="t-mur">${i('galerie')}</h2>${galerie(A, P.flatMap(q => q.contenu.filter(b => b.type === 'images').flatMap(b => b.noms)).filter((_, n) => n % 2 === 0))}</section>` : '';
+  const poste = q => { const fort = q.detaille.includes(k), li = q.lien && D.projets.jeu.projets.find(g => g.id === q.lien); return `<li class="${fort ? 'fort' : 'court'}" data-vu><span class="quand">${x(q.quand)}</span><div><h3>${x(q.quoi)}${q.ou ? `<span>${ech(q.ou)}${fort ? ', ' + ech(T(q.nature)[0].toLowerCase() + T(q.nature).slice(1)) : ''}</span>` : ''}</h3>${fort ? `${q.detail ? `<p>${x(q.detail)}</p>` : ''}${li ? `<p><a class="lien" href="${page('jeu', li)}">${i('voir_projet')} ${ech(T(li.nom))}</a></p>` : ''}` : ''}</div></li>`; };
+  const parcours = k !== 'autres' && `<section class="parcours" id="parcours" aria-labelledby="t-parcours"><h2 id="t-parcours">${i('parcours')}</h2><ol>${D.parcours.postes.map(poste).join('')}</ol><div class="plus" data-vu><p>${x(D.parcours.courtes)}</p><p><b>${i('certifications')}${lang === 'fr' ? '\u00a0' : ''}:</b> ${D.parcours.certifications.liste.map(x).join(' ; ')}.</p></div></section>`;
+  const K = D.competences, groupe = (id, n) => { const g = K.groupes.find(q => q.id === id) ?? (() => { throw new Error('Groupe inconnu : ' + id); })(); return `<div class="groupe${n < K.fort ? ' fort' : ''}" data-vu><h3>${x(g.nom)}</h3><ul>${g.liste.map(c => `<li>${x(c.nom)}</li>`).join('')}</ul></div>`; };
+  const savoir = k !== 'autres' && `<section class="savoir" id="competences" aria-labelledby="t-savoir"><h2 id="t-savoir">${i('competences')}</h2><div class="groupes">${K.ordre[k].map(groupe).join('')}</div><h2 class="h">${i('hobbies')}</h2><ul class="hobbies">${p.hobbies.liste.filter(h => !h.seul || h.seul === k).map(h => `<li data-vu><b>${x(h.nom)}</b>${x(h)}</li>`).join('')}</ul></section>`;
+  const jsonld = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: nom, jobTitle: T(p.onglets[k === 'jeu' ? 'jeu' : 'data'].nom), url: ADRESSE + racine + o.adresse, image: ADRESSE + `/images/partage-${k}-${lang}.png`, email: 'mailto:' + p.contact.mail, sameAs: [p.contact.linkedin, p.contact.github, p.contact.itch] } };
+  return gabarit(D, lang, { onglet: k, chemin: o.adresse, titre: T(o.titre), description: T(o.description), partage: `/images/partage-${k}-${lang}.png`, jsonld, corps: [ouverture, lignes, projets, mur, parcours, savoir, contact(D, lang, k), pied(D, lang)].filter(Boolean).join('\n') });
+}
+const pied = (D, lang) => { const { i } = atelier(D, lang); return `<footer class="pied"><p>${ech(D.profil.nom.prenom)} ${ech(D.profil.nom.famille)}</p><a href="${D.profil.contact.github}/Stephane1902.github.io">${i('depuis_code')}</a></footer>`; };
+
+// Images en rangées égales : la place de chacune suit sa forme
+const zoom = ({ alt, taille, grand, image, i }, n, sizes) => { const [l, h] = taille(n); return `<a class="zoom" href="${grand(n)}" data-zoom data-l="${l}" data-h="${h}" style="--f:${(l / h).toFixed(3)}">${image(n, { sizes })}</a>`; };
+const galerie = (A, noms) => `<div class="galerie${noms.every(n => A.taille(n)[1] > A.taille(n)[0]) ? ' hautes' : ''}">${noms.map(n => zoom(A, n, '(max-width:760px) 50vw, 33vw')).join('')}</div>`;
+
+// Page d'un projet
+function pageProjet(D, lang, k, q) {
+  const A = atelier(D, lang), { T, x, i, image, taille, alt, flux, page, fleche, eur, pct, grand } = A, P = D.projets[k].projets, n = P.indexOf(q), voisin = d => P[(n + d + P.length) % P.length];
+  const large = '(max-width:760px) 100vw, 62vw', media = {
+    video: b => { const f = b.nom + '-attente', av1 = fs.existsSync(path.join(ICI, `videos/${b.nom}.av1.mp4`)), [l, h] = taille(f); return `<figure class="film${h > l ? ' haut' : ''}" style="--f:${(l / h).toFixed(3)}"><a href="/videos/${b.nom}.mp4" data-video${av1 ? ` data-av1="/videos/${b.nom}.av1.mp4"` : ''} aria-label="${i('lire')}${lang === 'fr' ? '\u00a0' : ''}: ${alt(f)}">${image(f, { sizes: large })}<span class="lire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>${i('lire')}</span></a><figcaption>${alt(f)}</figcaption></figure>`; },
+    boucle: b => { const f = b.nom + '-attente', [l, h] = taille(f); return `<figure class="boucle" style="--f:${(l / h).toFixed(3)};--l:${l}px"><video src="/videos/${b.nom}.mp4" poster="${grand(f)}" width="${l}" height="${h}" muted loop playsinline preload="none" data-boucle aria-label="${alt(f)}"></video><button type="button" class="pause" data-pause-video aria-label="${i('pause')}" data-autre="${i('reprendre')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="p2" d="M8 5l11 7-11 7z"/></svg></button><figcaption>${alt(f)}</figcaption></figure>`; },
+    images: b => b.noms.length > 2 ? galerie(A, b.noms) : b.noms.map(m => { const [l, h] = taille(m); return `<figure class="image${h > l ? ' haut' : ''}" style="--f:${(l / h).toFixed(3)};--l:${l}px">${zoom(A, m, large)}</figure>`; }).join(''),
+    doc: b => `<figure class="doc"><a href="${ech(b.url)}" data-doc${/spreadsheets/.test(b.url) ? ' data-tableur' : ''} aria-label="${i('ouvrir_doc')}${lang === 'fr' ? '\u00a0' : ''}: ${x(b.titre)}">${image(b.nom, { sizes: large })}<span class="lire">${i('ouvrir_doc')} ${fleche}</span></a><figcaption>${x(b.titre)}</figcaption></figure>`,
   };
+  const orig = b => b.neuf ? '' : ' data-o', langue = b => lang === 'en' && b.original ? ` lang="${b.original}"` : '';
+  const textes = {
+    titre: b => `<h2${orig(b)}${langue(b)}>${b.lien ? `<a class="lien" href="${ech(b.lien)}">${ech(serre(T(b)))}</a>` : ech(serre(T(b)))}</h2>`,
+    texte: b => `<p${orig(b)}${langue(b)}>${b.neuf || k === 'data' ? x(b) : ech(serre(T(b)))}</p>${lang === 'en' && b.traduction_en ? `<p class="traduit"><b>${i('traduction')}:</b> ${ech(b.traduction_en)}</p>` : ''}`,
+    mention: b => `<p class="mention">${x(b)} <a class="lien" href="${b.lien}">${x(b.lien_nom)}</a></p>`,
+    etapes: b => `<ol class="etapes">${b.liste.map(e => `<li><b>${x(e.nom)}</b>${x(e)}</li>`).join('')}</ol>`,
+    code: b => `<figure class="code"><figcaption><b>${ech(b.fichier)}</b><a class="lien" href="${b.lien}">${i('outil_code')}</a></figcaption><pre tabindex="0" role="region" aria-label="${ech(b.fichier)}, ${ech(b.langage)}"><code>${ech(b.texte)}</code></pre><p>${x(b)}</p></figure>`,
+    regles: b => `<dl class="regles">${b.liste.map(l => `<div><dt><code>${ech(l.code)}</code></dt><dd>${x(l)}</dd></div>`).join('')}</dl>`,
+    tables: b => `<ul class="tables">${b.liste.map(l => `<li><b>${x(l.question)}</b><code>${ech(l.table)}</code><span>${l.colonnes.map(c => `<code>${ech(c)}</code>`).join(' ')}</span></li>`).join('')}</ul>`,
+    parts: b => `<table class="parts"><caption>${x(b.nom)}</caption><thead><tr>${b.colonnes.map(c => `<th scope="col">${x(c)}</th>`).join('')}</tr></thead><tbody>${b.lignes.map(l => `<tr><th scope="row">${x(l.nom)}</th>${l.v.map(v => `<td${v === Math.max(...l.v) ? ' class="premier"' : ''} style="--v:${v}"><span>${pct(v)}</span></td>`).join('')}</tr>`).join('')}</tbody></table><p class="petit">${x(b.note)} <a class="lien" href="${b.lien}">${x(b.lien_nom)}</a></p>`,
+    barres: b => { const m = Math.max(...b.liste.map(q => q.v)); return `<figure class="barres"><figcaption>${x(b.nom)}</figcaption><ol>${b.liste.map(q => `<li style="--v:${(q.v / m * 100).toFixed(1)}"><b>${x(q.nom)}</b><span>${eur(q.v)}</span></li>`).join('')}</ol></figure>`; },
+  };
+  // Un chapitre : un titre à gauche, ses textes et médias à droite, dans l'ordre d'origine
+  const chapitres = []; for (const b of q.contenu) { const d = chapitres.at(-1); if (b.type === 'coupe') chapitres.push({ avant: [], titres: [], reste: [] }); else if (b.type === 'titre' && d?.avant && !d.titres.length) d.titres.push(b); else if (b.type === 'titre') chapitres.push({ titres: [b], reste: [] }); else if (d?.avant && !d.titres.length) d.avant.push(b); else (d || (chapitres.push({ titres: [], reste: [] }), chapitres.at(-1))).reste.push(b); }
+  const suite = L => { let h = ''; for (let n = 0; n < L.length;) { const b = L[n]; if (b.type === 'role') { h += '<div class="roles">'; while (L[n]?.type === 'role') { h += `<div><p class="r" data-o>${ech(serre(T(L[n++])))}</p>`; while (L[n]?.type === 'texte') h += textes.texte(L[n++]); h += '</div>'; } h += '</div>'; } else if (media[b.type]) { const M = []; while (media[L[n]?.type]) M.push(L[n++]); const seul = M.length === 1 && (M[0].noms?.length || 1) !== 2; h += seul ? media[M[0].type](M[0]) : `<div class="paire">${M.map(m => media[m.type](m)).join('')}</div>`; } else { if (!textes[b.type]) throw new Error('Bloc inconnu : ' + b.type); h += textes[b.type](b); n++; } } return h; };
+  const corps = chapitres.map(c => c.titres.length ? `<section class="chap${c.reste.length ? '' : ' nu'}" data-vu>${c.avant ? `<div class="avant">${suite(c.avant)}</div>` : ''}${c.titres.map(textes.titre).join('')}<div>${suite(c.reste)}</div></section>` : `<section class="chap plein">${suite(c.reste)}</section>`).join('\n');
+  const boucles = (q.boucles || []).map(nom => media.boucle({ nom })).join(''), bord = q.banniere;
+  const v = (q2, d) => `<a class="${d}" href="${page(k, q2)}" data-projet="${q2.id}"><span class="vue">${A.visuel(q2, { sizes: '50vw' })}</span><span class="mots"><small>${i(d)}</small><b>${x(q2.nom)}</b></span></a>`;
+  const html = `<article class="projet" data-projet="${q.id}">
+<div class="bandeau${bord ? '' : ' trace'}" data-banniere>${bord ? image(bord, { sizes: '100vw', att: 'fetchpriority="high"' }) : flux(q)}</div>
+<header class="tete"><h1>${x(q.nom)}</h1><p class="intitule"${k === 'data' || q.contenu.some(b => b.neuf) ? '' : ' data-o'}>${ech(T(q.intitule))}</p></header>
+<dl class="fiche"><div><dt>${i('annee')}</dt><dd>${ech(T(q.annee))}</dd></div>${q.fiche.map(f => `<div><dt>${i(f.cle)}</dt><dd${k === 'data' || q.contenu.some(b => b.neuf) ? '' : ' data-o'}>${ech(T(f))}</dd></div>`).join('')}</dl>
+<dl class="trois">${['probleme', 'fait', 'resultat'].map((c, m) => `<div data-vu style="--k:${m}"><dt>${i(c)}</dt><dd>${x(q.lignes[c])}</dd></div>`).join('')}</dl>
+<div class="contenu">${corps}</div>
+${q.galerie.length || boucles ? `<section class="gal" aria-labelledby="t-gal"><h2 id="t-gal">${i('galerie')}</h2>${galerie(A, q.galerie)}${boucles ? `<div class="paire">${boucles}</div>` : ''}</section>` : ''}
+${q.liens.length ? `<section class="liens" aria-labelledby="t-liens"><h2 id="t-liens">${i('liens')}</h2><p class="boutons">${q.liens.map((l, m) => `<a class="bt${m ? '' : ' plein'}" href="${ech(l.url)}">${x(l.nom)}</a>`).join('')}</p></section>` : ''}
+</article>
+<nav class="voisins" aria-label="${i('retour_data')}">${v(voisin(-1), 'precedent')}${v(voisin(1), 'suivant')}</nav>
+${contact(D, lang, k)}
+${pied(D, lang)}`;
+  return gabarit(D, lang, { onglet: k, chemin: DOSSIER[k] + q.slug + '/', titre: `${T(q.nom)}, ${D.profil.nom.prenom} ${D.profil.nom.famille}`, description: T(q.lignes.probleme) + ' ' + T(q.lignes.fait), partage: `/images/partage-${k}-${lang}.png`, projet: true, corps: html });
+}
+
+// Page introuvable : trois onglets, une phrase
+const perdue = (D, lang) => { const { i } = atelier(D, lang); return gabarit(D, lang, { onglet: 'data', chemin: '', titre: '404, Stéphane Murça', description: T404(D, lang), partage: `/images/partage-data-${lang}.png`, projet: true, sansIndex: true, corps: `<section class="perdu"><h1>404</h1><p class="rech">${i('perdu')}</p><p>${i('perdu_aide')}</p></section>` }); };
+const T404 = (D, lang) => D.interface.textes.perdu[lang];
+
+export function fabriquer() {
+  const D = donnees(), F = {}, adresses = [];
+  for (const lang of LANGUES) for (const k of Object.keys(FICHIERS)) {
+    const pre = lang === 'fr' ? '' : 'en/', o = D.profil.onglets[k]; F[pre + o.adresse + 'index.html'] = pageOnglet(D, lang, k); adresses.push([lang, o.adresse]);
+    for (const q of D.projets[k].projets) { F[pre + DOSSIER[k] + q.slug + '/index.html'] = pageProjet(D, lang, k, q); adresses.push([lang, DOSSIER[k] + q.slug + '/']); }
+  }
+  F['404.html'] = perdue(D, 'fr');
+  const u = (l, c) => ADRESSE + (l === 'fr' ? '/' : '/en/') + c;
+  F['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${adresses.map(([l, c]) => `<url><loc>${u(l, c)}</loc>${LANGUES.map(m => `<xhtml:link rel="alternate" hreflang="${m}" href="${u(m, c)}"/>`).join('')}</url>`).join('\n')}\n</urlset>\n`;
+  F['robots.txt'] = `User-agent: *\nAllow: /\nSitemap: ${ADRESSE}/sitemap.xml\n`;
+  return F;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  for (const [f, c] of Object.entries(fabriquer())) { fs.mkdirSync(path.dirname(path.join(ICI, f)), { recursive: true }); fs.writeFileSync(path.join(ICI, f), c); console.log(f, (c.length / 1024).toFixed(1) + ' Ko'); }
+  const F = fabriquer(); for (const [f, c] of Object.entries(F)) { const d = path.join(ICI, f); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, c); }
+  // Retire les pages d'un projet qui n'existe plus
+  for (const r of ['', 'en/']) for (const d of Object.values(DOSSIER)) { const b = path.join(ICI, r + d); if (fs.existsSync(b)) for (const s of fs.readdirSync(b, { withFileTypes: true })) if (s.isDirectory() && !F[r + d + s.name + '/index.html']) { fs.unlinkSync(path.join(b, s.name, 'index.html')); fs.rmdirSync(path.join(b, s.name)); } }
+  console.log(`${Object.keys(F).length} fichiers fabriqués, ${Object.keys(F).filter(f => f.endsWith('.html')).length} pages`);
 }

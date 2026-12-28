@@ -1,1106 +1,1124 @@
 {
-  "lieux": {
-    "youtube": {
-      "fr": "Pipeline YouTube",
-      "en": "YouTube pipeline",
-      "source": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws"
-    },
-    "pme": {
-      "fr": "Analyse des ventes",
-      "en": "Sales analysis",
-      "source": "https://github.com/Stephane1902/analyse-ventes-pme"
-    },
-    "openclassrooms": {
-      "fr": "OpenClassrooms",
-      "en": "OpenClassrooms",
-      "source": "PROMPT.md section 5, linkedin.txt"
-    },
-    "shimui": {
-      "fr": "Shimui, en me formant à la data",
-      "en": "Shimui, while training in data",
-      "source": "linkedin.txt, expérience Shimui « Transition Data Engineer »"
-    },
-    "iim": {
-      "fr": "IIM",
-      "en": "IIM",
-      "source": "PROMPT.md section 5, linkedin.txt"
-    },
-    "shadow": {
-      "fr": "Shadow Studio",
-      "en": "Shadow Studio",
-      "source": "PROMPT.md section 5, linkedin.txt"
-    },
-    "popscreen": {
-      "fr": "PopScreen Games",
-      "en": "PopScreen Games",
-      "source": "PROMPT.md section 5, linkedin.txt"
-    },
-    "chapsvision": {
-      "fr": "ChapsVision",
-      "en": "ChapsVision",
-      "source": "PROMPT.md section 5, linkedin.txt"
-    },
-    "pendu": {
-      "fr": "Jeu du pendu",
-      "en": "Hangman game",
-      "source": "PROMPT.md section 5, linkedin.txt"
-    },
-    "equipe": {
-      "fr": "Projets d'équipe à l'IIM",
-      "en": "Team projects at IIM",
-      "source": "PROMPT.md section 5, linkedin.txt"
-    },
-    "dt": {
-      "fr": "Certificat Design Thinking",
-      "en": "Design Thinking certificate",
-      "source": "PROMPT.md section 5, linkedin.txt"
-    },
-    "maths": {
-      "fr": "Cours particuliers de mathématiques",
-      "en": "Private maths lessons",
-      "source": "PROMPT.md section 5, linkedin.txt"
-    },
-    "jardin": {
-      "fr": "Jardinier indépendant",
-      "en": "Independent gardener",
-      "source": "PROMPT.md section 5, linkedin.txt"
-    },
-    "medicis": {
-      "fr": "Mutuelle Médicis",
-      "en": "Mutuelle Médicis",
-      "source": "PROMPT.md section 5, linkedin.txt"
-    }
+ "lieux": {
+  "youtube": {
+   "fr": "Pipeline YouTube",
+   "en": "YouTube pipeline",
+   "source": "https://github.com/Stephane1902/youtube-trending-data-pipeline-aws"
   },
-  "ancres": {
-    "youtube": "youtube",
-    "pme": "pme",
-    "shadow": "shadowaxe",
-    "popscreen": "wacky-battles",
-    "pendu": "pendu"
+  "pme": {
+   "fr": "Analyse des ventes",
+   "en": "Sales analysis",
+   "source": "https://github.com/Stephane1902/analyse-ventes-pme"
   },
-  "groupes": [
+  "openclassrooms": {
+   "fr": "OpenClassrooms",
+   "en": "OpenClassrooms",
+   "source": "PROMPT.md section 5, linkedin.txt"
+  },
+  "shimui": {
+   "fr": "Shimui, en me formant à la data",
+   "en": "Shimui, while training in data",
+   "source": "linkedin.txt, expérience Shimui « Transition Data Engineer »"
+  },
+  "iim": {
+   "fr": "IIM",
+   "en": "IIM",
+   "source": "PROMPT.md section 5, linkedin.txt"
+  },
+  "shadow": {
+   "fr": "Shadow Studio",
+   "en": "Shadow Studio",
+   "source": "PROMPT.md section 5, linkedin.txt"
+  },
+  "popscreen": {
+   "fr": "PopScreen Games",
+   "en": "PopScreen Games",
+   "source": "PROMPT.md section 5, linkedin.txt"
+  },
+  "chapsvision": {
+   "fr": "ChapsVision",
+   "en": "ChapsVision",
+   "source": "PROMPT.md section 5, linkedin.txt"
+  },
+  "pendu": {
+   "fr": "Jeu du pendu",
+   "en": "Hangman game",
+   "source": "PROMPT.md section 5, linkedin.txt"
+  },
+  "equipe": {
+   "fr": "Projets d'équipe à l'IIM",
+   "en": "Team projects at IIM",
+   "source": "PROMPT.md section 5, linkedin.txt"
+  },
+  "dt": {
+   "fr": "Certificat Design Thinking",
+   "en": "Design Thinking certificate",
+   "source": "PROMPT.md section 5, linkedin.txt"
+  },
+  "maths": {
+   "fr": "Cours particuliers de mathématiques",
+   "en": "Private maths lessons",
+   "source": "PROMPT.md section 5, linkedin.txt"
+  },
+  "jardin": {
+   "fr": "Jardinier indépendant",
+   "en": "Independent gardener",
+   "source": "PROMPT.md section 5, linkedin.txt"
+  },
+  "medicis": {
+   "fr": "Mutuelle Médicis",
+   "en": "Mutuelle Médicis",
+   "source": "PROMPT.md section 5, linkedin.txt"
+  }
+ },
+ "groupes": [
+  {
+   "id": "data",
+   "ouvert": true,
+   "nom": {
+    "fr": "Data",
+    "en": "Data"
+   },
+   "liste": [
     {
-      "id": "data",
-      "ouvert": true,
-      "nom": {
-        "fr": "Data",
-        "en": "Data"
-      },
-      "liste": [
-        {
-          "nom": {
-            "fr": "Python",
-            "en": "Python"
-          },
-          "ou": [
-            "youtube",
-            "pme",
-            "pendu",
-            "openclassrooms"
-          ],
-          "source": "linkedin-competences.txt ; code et README des dépôts data",
-          "explication": {
-            "fr": "Trois scripts pour le projet de ventes. Trois Lambda et deux jobs Glue avec le tutoriel YouTube.",
-            "en": "Three scripts for the sales project. Three Lambdas and two Glue jobs with the YouTube tutorial."
-          }
-        },
-        {
-          "nom": {
-            "fr": "SQL",
-            "en": "SQL"
-          },
-          "ou": [
-            "pme",
-            "youtube",
-            "openclassrooms"
-          ],
-          "source": "linkedin-competences.txt ; code et README des dépôts data",
-          "explication": {
-            "fr": "Trois requêtes avec jointures et agrégations sur les ventes, et deux certificats.",
-            "en": "Three queries with joins and aggregations on the sales, and two certificates."
-          }
-        },
-        {
-          "nom": {
-            "fr": "ETL",
-            "en": "ETL"
-          },
-          "ou": [
-            "youtube",
-            "pme"
-          ],
-          "source": "linkedin-competences.txt ; code et README des dépôts data",
-          "explication": {
-            "fr": "Deux chaînes complètes : extraire, transformer, charger.",
-            "en": "Two complete chains: extract, transform, load."
-          }
-        },
-        {
-          "nom": {
-            "fr": "Contrôle qualité des données",
-            "en": "Data quality checks"
-          },
-          "ou": [
-            "youtube"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
-          "explication": {
-            "fr": "Cinq règles qui arrêtent le pipeline avant la couche Gold.",
-            "en": "Five rules that stop the pipeline before the Gold layer."
-          }
-        },
-        {
-          "nom": {
-            "fr": "Modélisation relationnelle",
-            "en": "Relational modelling"
-          },
-          "ou": [
-            "pme",
-            "openclassrooms",
-            "shimui"
-          ],
-          "source": "linkedin-competences.txt ; code et README des dépôts data",
-          "explication": {
-            "fr": "Trois tables reliées par leurs identifiants, et une quatrième pour les résultats.",
-            "en": "Three tables linked by their ids, and a fourth one for the results."
-          }
-        },
-        {
-          "nom": {
-            "fr": "Lac de données",
-            "en": "Data lake"
-          },
-          "ou": [
-            "youtube",
-            "shimui"
-          ],
-          "source": "linkedin-competences.txt ; code et README des dépôts data",
-          "explication": {
-            "fr": "Trois couches dans S3 : Bronze, Silver, Gold.",
-            "en": "Three layers in S3: Bronze, Silver, Gold."
-          }
-        },
-        {
-          "nom": {
-            "fr": "API REST",
-            "en": "REST API"
-          },
-          "ou": [
-            "youtube",
-            "shimui"
-          ],
-          "source": "linkedin-competences.txt ; code et README des dépôts data",
-          "explication": {
-            "fr": "Appels à l'API YouTube Data v3 depuis une Lambda.",
-            "en": "Calls to the YouTube Data API v3 from a Lambda."
-          }
-        }
-      ],
-      "source": "PROMPT.md section 5"
+     "nom": {
+      "fr": "Python",
+      "en": "Python"
+     },
+     "ou": [
+      "youtube",
+      "pme",
+      "pendu",
+      "openclassrooms"
+     ],
+     "source": "linkedin-competences.txt ; code et README des dépôts data",
+     "explication": {
+      "fr": "Trois scripts pour le projet de ventes. Trois Lambda et deux jobs Glue avec le tutoriel YouTube.",
+      "en": "Three scripts for the sales project. Three Lambdas and two Glue jobs with the YouTube tutorial."
+     }
     },
     {
-      "id": "cloud",
-      "ouvert": true,
-      "nom": {
-        "fr": "Cloud",
-        "en": "Cloud"
-      },
-      "liste": [
-        {
-          "nom": {
-            "fr": "AWS Lambda",
-            "en": "AWS Lambda"
-          },
-          "ou": [
-            "youtube"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
-          "explication": {
-            "fr": "Trois fonctions : récupérer, convertir, contrôler.",
-            "en": "Three functions: collect, convert, check."
-          }
-        },
-        {
-          "nom": {
-            "fr": "AWS S3",
-            "en": "AWS S3"
-          },
-          "ou": [
-            "youtube"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
-          "explication": {
-            "fr": "Un espace par couche, au format Parquet après nettoyage.",
-            "en": "One bucket per layer, in Parquet format after cleaning."
-          }
-        },
-        {
-          "nom": {
-            "fr": "AWS Glue",
-            "en": "AWS Glue"
-          },
-          "ou": [
-            "youtube"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
-          "explication": {
-            "fr": "Deux jobs : Bronze vers Silver, puis Silver vers Gold.",
-            "en": "Two jobs: Bronze to Silver, then Silver to Gold."
-          }
-        },
-        {
-          "nom": {
-            "fr": "AWS Glue Crawler",
-            "en": "AWS Glue Crawler"
-          },
-          "ou": [
-            "youtube"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
-        },
-        {
-          "nom": {
-            "fr": "Amazon Athena",
-            "en": "Amazon Athena"
-          },
-          "ou": [
-            "youtube"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
-          "explication": {
-            "fr": "Lecture des tables Silver et Gold en SQL.",
-            "en": "Reading the Silver and Gold tables in SQL."
-          }
-        },
-        {
-          "nom": {
-            "fr": "AWS Step Functions",
-            "en": "AWS Step Functions"
-          },
-          "ou": [
-            "youtube"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
-          "explication": {
-            "fr": "Enchaîne les étapes, relance en cas d'erreur, prévient en cas d'échec.",
-            "en": "Runs the steps in order, tries again after an error, warns after a failure."
-          }
-        },
-        {
-          "nom": {
-            "fr": "Amazon SNS",
-            "en": "Amazon SNS"
-          },
-          "ou": [
-            "youtube"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
-          "explication": {
-            "fr": "Une alerte part quand une règle de qualité échoue.",
-            "en": "An alert is sent when a quality rule fails."
-          }
-        },
-        {
-          "nom": {
-            "fr": "AWS IAM",
-            "en": "AWS IAM"
-          },
-          "ou": [
-            "youtube"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
-          "explication": {
-            "fr": "Les droits d'accès entre les services.",
-            "en": "The access rights between the services."
-          }
-        },
-        {
-          "nom": {
-            "fr": "Amazon CloudWatch",
-            "en": "Amazon CloudWatch"
-          },
-          "ou": [
-            "youtube"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
-        },
-        {
-          "nom": {
-            "fr": "PySpark",
-            "en": "PySpark"
-          },
-          "ou": [
-            "youtube"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
-          "explication": {
-            "fr": "Nettoyage, déduplication et agrégations dans les deux jobs Glue.",
-            "en": "Cleaning, deduplication and aggregations in the two Glue jobs."
-          }
-        },
-        {
-          "nom": {
-            "fr": "Architecture cloud",
-            "en": "Cloud architecture"
-          },
-          "ou": [
-            "youtube",
-            "shimui"
-          ],
-          "source": "linkedin-competences.txt ; code et README des dépôts data",
-          "explication": {
-            "fr": "L'architecture du tutoriel, reconstruite service par service, de l'API aux tables d'analyse.",
-            "en": "The architecture of the tutorial, rebuilt service by service, from the API to the analysis tables."
-          }
-        },
-        {
-          "nom": {
-            "fr": "Microservices",
-            "en": "Microservices"
-          },
-          "ou": [
-            "youtube",
-            "shimui"
-          ],
-          "source": "linkedin-competences.txt ; code et README des dépôts data",
-          "explication": {
-            "fr": "Trois Lambda indépendantes, une seule tâche chacune.",
-            "en": "Three independent Lambdas, one task each."
-          }
-        }
-      ],
-      "source": "PROMPT.md section 5"
+     "nom": {
+      "fr": "SQL",
+      "en": "SQL"
+     },
+     "ou": [
+      "pme",
+      "youtube",
+      "openclassrooms"
+     ],
+     "source": "linkedin-competences.txt ; code et README des dépôts data",
+     "explication": {
+      "fr": "Trois requêtes avec jointures et agrégations sur les ventes, et deux certificats.",
+      "en": "Three queries with joins and aggregations on the sales, and two certificates."
+     }
     },
     {
-      "id": "bases",
-      "ouvert": true,
-      "nom": {
-        "fr": "Bases et outils",
-        "en": "Databases and tools"
-      },
-      "liste": [
-        {
-          "nom": {
-            "fr": "SQLite",
-            "en": "SQLite"
-          },
-          "ou": [
-            "pme",
-            "openclassrooms"
-          ],
-          "source": "linkedin-competences.txt ; code et README des dépôts data",
-          "explication": {
-            "fr": "La base des ventes, dans un volume Docker partagé.",
-            "en": "The sales database, in a shared Docker volume."
-          }
-        },
-        {
-          "nom": {
-            "fr": "MySQL",
-            "en": "MySQL"
-          },
-          "ou": [
-            "openclassrooms"
-          ],
-          "source": "linkedin-competences.txt",
-          "explication": {
-            "fr": "Certificat « Implémentez vos bases de données relationnelles avec SQL ».",
-            "en": "Certificate in relational databases with SQL."
-          }
-        },
-        {
-          "nom": {
-            "fr": "Snowflake",
-            "en": "Snowflake"
-          },
-          "ou": [
-            "shimui"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "dbt",
-            "en": "dbt"
-          },
-          "ou": [
-            "openclassrooms",
-            "shimui"
-          ],
-          "source": "linkedin-competences.txt",
-          "explication": {
-            "fr": "Certificat « Initiez-vous à dbt Cloud pour la transformation de données ».",
-            "en": "Certificate in dbt Cloud for data transformation."
-          }
-        },
-        {
-          "nom": {
-            "fr": "Docker",
-            "en": "Docker"
-          },
-          "ou": [
-            "pme"
-          ],
-          "source": "linkedin-competences.txt ; code et README des dépôts data",
-          "explication": {
-            "fr": "Une image construite pour le script, une autre pour vérifier la base.",
-            "en": "One image built for the script, another one to check the database."
-          }
-        },
-        {
-          "nom": {
-            "fr": "Docker Compose",
-            "en": "Docker Compose"
-          },
-          "ou": [
-            "pme"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README PME ; code et README des dépôts data",
-          "explication": {
-            "fr": "Deux services, un volume, un ordre de démarrage.",
-            "en": "Two services, one volume, one start order."
-          }
-        },
-        {
-          "nom": {
-            "fr": "Linux (WSL2)",
-            "en": "Linux (WSL2)"
-          },
-          "ou": [
-            "pme"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README PME ; code et README des dépôts data",
-          "explication": {
-            "fr": "Le système qui fait tourner Docker sur mon PC.",
-            "en": "The system that runs Docker on my PC."
-          }
-        },
-        {
-          "nom": {
-            "fr": "Git",
-            "en": "Git"
-          },
-          "ou": [
-            "youtube",
-            "pme"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README PME"
-        },
-        {
-          "nom": {
-            "fr": "GitHub",
-            "en": "GitHub"
-          },
-          "ou": [
-            "youtube",
-            "pme",
-            "pendu"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et README PME"
-        }
-      ],
-      "source": "PROMPT.md section 5"
+     "nom": {
+      "fr": "ETL",
+      "en": "ETL"
+     },
+     "ou": [
+      "youtube",
+      "pme"
+     ],
+     "source": "linkedin-competences.txt ; code et README des dépôts data",
+     "explication": {
+      "fr": "Deux chaînes complètes : extraire, transformer, charger.",
+      "en": "Two complete chains: extract, transform, load."
+     }
     },
     {
-      "id": "dev",
-      "nom": {
-        "fr": "Développement",
-        "en": "Development"
-      },
-      "liste": [
-        {
-          "nom": {
-            "fr": "HTML5",
-            "en": "HTML5"
-          },
-          "ou": [
-            "iim",
-            "pendu"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "CSS",
-            "en": "CSS"
-          },
-          "ou": [
-            "iim",
-            "pendu"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "JavaScript",
-            "en": "JavaScript"
-          },
-          "ou": [
-            "iim",
-            "pendu"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "jQuery",
-            "en": "jQuery"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "PHP",
-            "en": "PHP"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "C#",
-            "en": "C#"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Blueprint",
-            "en": "Blueprint"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "YAML",
-            "en": "YAML"
-          },
-          "ou": [
-            "shadow",
-            "pme"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt"
-        }
-      ],
-      "source": "PROMPT.md section 5"
+     "nom": {
+      "fr": "Contrôle qualité des données",
+      "en": "Data quality checks"
+     },
+     "ou": [
+      "youtube"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+     "explication": {
+      "fr": "Cinq règles qui arrêtent le pipeline avant la couche Gold.",
+      "en": "Five rules that stop the pipeline before the Gold layer."
+     }
     },
     {
-      "id": "qualite",
-      "nom": {
-        "fr": "Qualité",
-        "en": "Quality"
-      },
-      "liste": [
-        {
-          "nom": {
-            "fr": "Assurance qualité",
-            "en": "Quality assurance"
-          },
-          "ou": [
-            "popscreen",
-            "chapsvision"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Plans de test",
-            "en": "Test plans"
-          },
-          "ou": [
-            "popscreen"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf"
-        },
-        {
-          "nom": {
-            "fr": "Non-régression",
-            "en": "Non-regression"
-          },
-          "ou": [
-            "popscreen"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf"
-        },
-        {
-          "nom": {
-            "fr": "Rapports de bugs",
-            "en": "Bug reports"
-          },
-          "ou": [
-            "popscreen"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf"
-        },
-        {
-          "nom": {
-            "fr": "Jira",
-            "en": "Jira"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt"
-        },
-        {
-          "nom": {
-            "fr": "Mantis",
-            "en": "Mantis"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt"
-        }
-      ],
-      "source": "PROMPT.md section 5"
+     "nom": {
+      "fr": "Modélisation relationnelle",
+      "en": "Relational modelling"
+     },
+     "ou": [
+      "pme",
+      "openclassrooms",
+      "shimui"
+     ],
+     "source": "linkedin-competences.txt ; code et README des dépôts data",
+     "explication": {
+      "fr": "Trois tables reliées par leurs identifiants, et une quatrième pour les résultats.",
+      "en": "Three tables linked by their ids, and a fourth one for the results."
+     }
     },
     {
-      "id": "conception",
-      "nom": {
-        "fr": "Conception de jeu",
-        "en": "Game design"
-      },
-      "liste": [
-        {
-          "nom": {
-            "fr": "Game Design",
-            "en": "Game Design"
-          },
-          "ou": [
-            "iim",
-            "shadow"
-          ],
-          "explication": {
-            "fr": "Écrire les règles qui rendent un jeu clair et plaisant.",
-            "en": "Write the rules that make a game clear and fun."
-          },
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Level Design",
-            "en": "Level Design"
-          },
-          "ou": [
-            "iim",
-            "shadow"
-          ],
-          "explication": {
-            "fr": "Dessiner les lieux et le chemin du joueur.",
-            "en": "Draw the places and the path of the player."
-          },
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Pitch",
-            "en": "Pitch"
-          },
-          "ou": [
-            "iim"
-          ],
-          "explication": {
-            "fr": "Présenter un jeu en quelques phrases.",
-            "en": "Present a game in a few sentences."
-          },
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "USP",
-            "en": "USP"
-          },
-          "ou": [
-            "iim"
-          ],
-          "explication": {
-            "fr": "Ce qui rend un jeu unique face aux autres.",
-            "en": "What makes a game unique."
-          },
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "3C",
-            "en": "3C"
-          },
-          "ou": [
-            "iim"
-          ],
-          "explication": {
-            "fr": "Personnage, caméra, contrôles : la base des sensations.",
-            "en": "Character, camera, controls: the base of how a game feels."
-          },
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Core Pillars",
-            "en": "Core Pillars"
-          },
-          "ou": [
-            "iim"
-          ],
-          "explication": {
-            "fr": "Les trois ou quatre idées que tout le jeu doit respecter.",
-            "en": "The three or four ideas the whole game must follow."
-          },
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Game Feel",
-            "en": "Game Feel"
-          },
-          "ou": [
-            "iim"
-          ],
-          "explication": {
-            "fr": "Le plaisir ressenti à chaque action.",
-            "en": "The pleasure felt with each action."
-          },
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Juiciness",
-            "en": "Juiciness"
-          },
-          "ou": [
-            "iim"
-          ],
-          "explication": {
-            "fr": "Des réactions généreuses, visuelles et sonores, à chaque geste.",
-            "en": "Rich reactions, in image and sound, to each move."
-          },
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Affordance",
-            "en": "Affordance"
-          },
-          "ou": [
-            "iim"
-          ],
-          "explication": {
-            "fr": "Un objet qui montre tout seul comment s'en servir.",
-            "en": "An object that shows by itself how to use it."
-          },
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Signs & Feedbacks",
-            "en": "Signs & Feedbacks"
-          },
-          "ou": [
-            "iim"
-          ],
-          "explication": {
-            "fr": "Annoncer une action, puis en montrer le résultat.",
-            "en": "Announce an action, then show its result."
-          },
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Challenge & Reward",
-            "en": "Challenge & Reward"
-          },
-          "ou": [
-            "iim",
-            "shadow"
-          ],
-          "explication": {
-            "fr": "Doser l'effort demandé et la récompense.",
-            "en": "Balance the effort and the reward."
-          },
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Rational Conception Process",
-            "en": "Rational Conception Process"
-          },
-          "ou": [
-            "iim"
-          ],
-          "explication": {
-            "fr": "Concevoir avec méthode, en mesurant la difficulté.",
-            "en": "Design with a method, by measuring difficulty."
-          },
-          "source": "linkedin-competences.txt"
-        }
-      ],
-      "source": "PROMPT.md section 5"
+     "nom": {
+      "fr": "Lac de données",
+      "en": "Data lake"
+     },
+     "ou": [
+      "youtube",
+      "shimui"
+     ],
+     "source": "linkedin-competences.txt ; code et README des dépôts data",
+     "explication": {
+      "fr": "Trois couches dans S3 : Bronze, Silver, Gold.",
+      "en": "Three layers in S3: Bronze, Silver, Gold."
+     }
     },
     {
-      "id": "moteurs",
-      "nom": {
-        "fr": "Moteurs et 3D",
-        "en": "Engines and 3D"
-      },
-      "liste": [
-        {
-          "nom": {
-            "fr": "Unity",
-            "en": "Unity"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Unreal Engine",
-            "en": "Unreal Engine"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Blender",
-            "en": "Blender"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "3ds Max",
-            "en": "3ds Max"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Blockbench",
-            "en": "Blockbench"
-          },
-          "ou": [
-            "shadow"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Model Engine",
-            "en": "Model Engine"
-          },
-          "ou": [
-            "shadow"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "MythicMobs",
-            "en": "MythicMobs"
-          },
-          "ou": [
-            "shadow"
-          ],
-          "source": "linkedin-competences.txt"
-        }
-      ],
-      "source": "PROMPT.md section 5"
-    },
-    {
-      "id": "design",
-      "nom": {
-        "fr": "Design et image",
-        "en": "Design and image"
-      },
-      "liste": [
-        {
-          "nom": {
-            "fr": "UI",
-            "en": "UI"
-          },
-          "ou": [
-            "iim",
-            "shadow"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "UX",
-            "en": "UX"
-          },
-          "ou": [
-            "iim",
-            "shadow"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "UIX",
-            "en": "UIX"
-          },
-          "ou": [
-            "shadow"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Figma",
-            "en": "Figma"
-          },
-          "ou": [
-            "shimui",
-            "shadow"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Photoshop",
-            "en": "Photoshop"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Illustrator",
-            "en": "Illustrator"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "InDesign",
-            "en": "InDesign"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Premiere Pro",
-            "en": "Premiere Pro"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "After Effects",
-            "en": "After Effects"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Montage vidéo",
-            "en": "Video editing"
-          },
-          "ou": [
-            "iim"
-          ],
-          "source": "linkedin-competences.txt"
-        }
-      ],
-      "source": "PROMPT.md section 5"
-    },
-    {
-      "id": "humain",
-      "nom": {
-        "fr": "Humain",
-        "en": "People"
-      },
-      "liste": [
-        {
-          "nom": {
-            "fr": "Travail d'équipe",
-            "en": "Teamwork"
-          },
-          "ou": [
-            "equipe",
-            "dt"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Pédagogie",
-            "en": "Teaching"
-          },
-          "ou": [
-            "maths"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Relation client",
-            "en": "Client relations"
-          },
-          "ou": [
-            "jardin"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Comptabilité",
-            "en": "Accounting"
-          },
-          "ou": [
-            "medicis"
-          ],
-          "source": "linkedin-competences.txt"
-        },
-        {
-          "nom": {
-            "fr": "Gestion de projet",
-            "en": "Project management"
-          },
-          "ou": [
-            "shadow",
-            "equipe"
-          ],
-          "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt"
-        }
-      ],
-      "source": "PROMPT.md section 5"
+     "nom": {
+      "fr": "API REST",
+      "en": "REST API"
+     },
+     "ou": [
+      "youtube",
+      "shimui"
+     ],
+     "source": "linkedin-competences.txt ; code et README des dépôts data",
+     "explication": {
+      "fr": "Appels à l'API YouTube Data v3 depuis une Lambda.",
+      "en": "Calls to the YouTube Data API v3 from a Lambda."
+     }
     }
+   ],
+   "source": "PROMPT.md section 5"
+  },
+  {
+   "id": "cloud",
+   "ouvert": true,
+   "nom": {
+    "fr": "Cloud",
+    "en": "Cloud"
+   },
+   "liste": [
+    {
+     "nom": {
+      "fr": "AWS Lambda",
+      "en": "AWS Lambda"
+     },
+     "ou": [
+      "youtube"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+     "explication": {
+      "fr": "Trois fonctions : récupérer, convertir, contrôler.",
+      "en": "Three functions: collect, convert, check."
+     }
+    },
+    {
+     "nom": {
+      "fr": "AWS S3",
+      "en": "AWS S3"
+     },
+     "ou": [
+      "youtube"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+     "explication": {
+      "fr": "Un espace par couche, au format Parquet après nettoyage.",
+      "en": "One bucket per layer, in Parquet format after cleaning."
+     }
+    },
+    {
+     "nom": {
+      "fr": "AWS Glue",
+      "en": "AWS Glue"
+     },
+     "ou": [
+      "youtube"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+     "explication": {
+      "fr": "Deux jobs : Bronze vers Silver, puis Silver vers Gold.",
+      "en": "Two jobs: Bronze to Silver, then Silver to Gold."
+     }
+    },
+    {
+     "nom": {
+      "fr": "AWS Glue Crawler",
+      "en": "AWS Glue Crawler"
+     },
+     "ou": [
+      "youtube"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
+    },
+    {
+     "nom": {
+      "fr": "Amazon Athena",
+      "en": "Amazon Athena"
+     },
+     "ou": [
+      "youtube"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+     "explication": {
+      "fr": "Lecture des tables Silver et Gold en SQL.",
+      "en": "Reading the Silver and Gold tables in SQL."
+     }
+    },
+    {
+     "nom": {
+      "fr": "AWS Step Functions",
+      "en": "AWS Step Functions"
+     },
+     "ou": [
+      "youtube"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+     "explication": {
+      "fr": "Enchaîne les étapes, relance en cas d'erreur, prévient en cas d'échec.",
+      "en": "Runs the steps in order, tries again after an error, warns after a failure."
+     }
+    },
+    {
+     "nom": {
+      "fr": "Amazon SNS",
+      "en": "Amazon SNS"
+     },
+     "ou": [
+      "youtube"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+     "explication": {
+      "fr": "Une alerte part quand une règle de qualité échoue.",
+      "en": "An alert is sent when a quality rule fails."
+     }
+    },
+    {
+     "nom": {
+      "fr": "AWS IAM",
+      "en": "AWS IAM"
+     },
+     "ou": [
+      "youtube"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+     "explication": {
+      "fr": "Les droits d'accès entre les services.",
+      "en": "The access rights between the services."
+     }
+    },
+    {
+     "nom": {
+      "fr": "Amazon CloudWatch",
+      "en": "Amazon CloudWatch"
+     },
+     "ou": [
+      "youtube"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube"
+    },
+    {
+     "nom": {
+      "fr": "PySpark",
+      "en": "PySpark"
+     },
+     "ou": [
+      "youtube"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README YouTube ; code et README des dépôts data",
+     "explication": {
+      "fr": "Nettoyage, déduplication et agrégations dans les deux jobs Glue.",
+      "en": "Cleaning, deduplication and aggregations in the two Glue jobs."
+     }
+    },
+    {
+     "nom": {
+      "fr": "Architecture cloud",
+      "en": "Cloud architecture"
+     },
+     "ou": [
+      "youtube",
+      "shimui"
+     ],
+     "source": "linkedin-competences.txt ; code et README des dépôts data",
+     "explication": {
+      "fr": "L'architecture du tutoriel, reconstruite service par service, de l'API aux tables d'analyse.",
+      "en": "The architecture of the tutorial, rebuilt service by service, from the API to the analysis tables."
+     }
+    },
+    {
+     "nom": {
+      "fr": "Microservices",
+      "en": "Microservices"
+     },
+     "ou": [
+      "youtube",
+      "shimui"
+     ],
+     "source": "linkedin-competences.txt ; code et README des dépôts data",
+     "explication": {
+      "fr": "Trois Lambda indépendantes, une seule tâche chacune.",
+      "en": "Three independent Lambdas, one task each."
+     }
+    }
+   ],
+   "source": "PROMPT.md section 5"
+  },
+  {
+   "id": "bases",
+   "ouvert": true,
+   "nom": {
+    "fr": "Bases et outils",
+    "en": "Databases and tools"
+   },
+   "liste": [
+    {
+     "nom": {
+      "fr": "SQLite",
+      "en": "SQLite"
+     },
+     "ou": [
+      "pme",
+      "openclassrooms"
+     ],
+     "source": "linkedin-competences.txt ; code et README des dépôts data",
+     "explication": {
+      "fr": "La base des ventes, dans un volume Docker partagé.",
+      "en": "The sales database, in a shared Docker volume."
+     }
+    },
+    {
+     "nom": {
+      "fr": "MySQL",
+      "en": "MySQL"
+     },
+     "ou": [
+      "openclassrooms"
+     ],
+     "source": "linkedin-competences.txt",
+     "explication": {
+      "fr": "Certificat « Implémentez vos bases de données relationnelles avec SQL ».",
+      "en": "Certificate in relational databases with SQL."
+     }
+    },
+    {
+     "nom": {
+      "fr": "Snowflake",
+      "en": "Snowflake"
+     },
+     "ou": [
+      "shimui"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "dbt",
+      "en": "dbt"
+     },
+     "ou": [
+      "openclassrooms",
+      "shimui"
+     ],
+     "source": "linkedin-competences.txt",
+     "explication": {
+      "fr": "Certificat « Initiez-vous à dbt Cloud pour la transformation de données ».",
+      "en": "Certificate in dbt Cloud for data transformation."
+     }
+    },
+    {
+     "nom": {
+      "fr": "Docker",
+      "en": "Docker"
+     },
+     "ou": [
+      "pme"
+     ],
+     "source": "linkedin-competences.txt ; code et README des dépôts data",
+     "explication": {
+      "fr": "Une image construite pour le script, une autre pour vérifier la base.",
+      "en": "One image built for the script, another one to check the database."
+     }
+    },
+    {
+     "nom": {
+      "fr": "Docker Compose",
+      "en": "Docker Compose"
+     },
+     "ou": [
+      "pme"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README PME ; code et README des dépôts data",
+     "explication": {
+      "fr": "Deux services, un volume, un ordre de démarrage.",
+      "en": "Two services, one volume, one start order."
+     }
+    },
+    {
+     "nom": {
+      "fr": "Linux (WSL2)",
+      "en": "Linux (WSL2)"
+     },
+     "ou": [
+      "pme"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README PME ; code et README des dépôts data",
+     "explication": {
+      "fr": "Le système qui fait tourner Docker sur mon PC.",
+      "en": "The system that runs Docker on my PC."
+     }
+    },
+    {
+     "nom": {
+      "fr": "Git",
+      "en": "Git"
+     },
+     "ou": [
+      "youtube",
+      "pme"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README PME"
+    },
+    {
+     "nom": {
+      "fr": "GitHub",
+      "en": "GitHub"
+     },
+     "ou": [
+      "youtube",
+      "pme",
+      "pendu"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et README PME"
+    }
+   ],
+   "source": "PROMPT.md section 5"
+  },
+  {
+   "id": "dev",
+   "nom": {
+    "fr": "Développement",
+    "en": "Development"
+   },
+   "liste": [
+    {
+     "nom": {
+      "fr": "HTML5",
+      "en": "HTML5"
+     },
+     "ou": [
+      "iim",
+      "pendu"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "CSS",
+      "en": "CSS"
+     },
+     "ou": [
+      "iim",
+      "pendu"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "JavaScript",
+      "en": "JavaScript"
+     },
+     "ou": [
+      "iim",
+      "pendu"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "jQuery",
+      "en": "jQuery"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "PHP",
+      "en": "PHP"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "C#",
+      "en": "C#"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Blueprint",
+      "en": "Blueprint"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "YAML",
+      "en": "YAML"
+     },
+     "ou": [
+      "shadow",
+      "pme"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt"
+    }
+   ],
+   "source": "PROMPT.md section 5"
+  },
+  {
+   "id": "qualite",
+   "nom": {
+    "fr": "Qualité",
+    "en": "Quality"
+   },
+   "liste": [
+    {
+     "nom": {
+      "fr": "Assurance qualité",
+      "en": "Quality assurance"
+     },
+     "ou": [
+      "popscreen",
+      "chapsvision"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Plans de test",
+      "en": "Test plans"
+     },
+     "ou": [
+      "popscreen"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf"
+    },
+    {
+     "nom": {
+      "fr": "Non-régression",
+      "en": "Non-regression"
+     },
+     "ou": [
+      "popscreen"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf"
+    },
+    {
+     "nom": {
+      "fr": "Rapports de bugs",
+      "en": "Bug reports"
+     },
+     "ou": [
+      "popscreen"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf"
+    },
+    {
+     "nom": {
+      "fr": "Jira",
+      "en": "Jira"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt"
+    },
+    {
+     "nom": {
+      "fr": "Mantis",
+      "en": "Mantis"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt"
+    }
+   ],
+   "source": "PROMPT.md section 5"
+  },
+  {
+   "id": "conception",
+   "nom": {
+    "fr": "Conception de jeu",
+    "en": "Game design"
+   },
+   "liste": [
+    {
+     "nom": {
+      "fr": "Game Design",
+      "en": "Game Design"
+     },
+     "ou": [
+      "iim",
+      "shadow"
+     ],
+     "explication": {
+      "fr": "Écrire les règles qui rendent un jeu clair et plaisant.",
+      "en": "Write the rules that make a game clear and fun."
+     },
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Level Design",
+      "en": "Level Design"
+     },
+     "ou": [
+      "iim",
+      "shadow"
+     ],
+     "explication": {
+      "fr": "Dessiner les lieux et le chemin du joueur.",
+      "en": "Draw the places and the path of the player."
+     },
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Pitch",
+      "en": "Pitch"
+     },
+     "ou": [
+      "iim"
+     ],
+     "explication": {
+      "fr": "Présenter un jeu en quelques phrases.",
+      "en": "Present a game in a few sentences."
+     },
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "USP",
+      "en": "USP"
+     },
+     "ou": [
+      "iim"
+     ],
+     "explication": {
+      "fr": "Ce qui rend un jeu unique face aux autres.",
+      "en": "What makes a game unique."
+     },
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "3C",
+      "en": "3C"
+     },
+     "ou": [
+      "iim"
+     ],
+     "explication": {
+      "fr": "Personnage, caméra, contrôles : la base des sensations.",
+      "en": "Character, camera, controls: the base of how a game feels."
+     },
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Core Pillars",
+      "en": "Core Pillars"
+     },
+     "ou": [
+      "iim"
+     ],
+     "explication": {
+      "fr": "Les trois ou quatre idées que tout le jeu doit respecter.",
+      "en": "The three or four ideas the whole game must follow."
+     },
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Game Feel",
+      "en": "Game Feel"
+     },
+     "ou": [
+      "iim"
+     ],
+     "explication": {
+      "fr": "Le plaisir ressenti à chaque action.",
+      "en": "The pleasure felt with each action."
+     },
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Juiciness",
+      "en": "Juiciness"
+     },
+     "ou": [
+      "iim"
+     ],
+     "explication": {
+      "fr": "Des réactions généreuses, visuelles et sonores, à chaque geste.",
+      "en": "Rich reactions, in image and sound, to each move."
+     },
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Affordance",
+      "en": "Affordance"
+     },
+     "ou": [
+      "iim"
+     ],
+     "explication": {
+      "fr": "Un objet qui montre tout seul comment s'en servir.",
+      "en": "An object that shows by itself how to use it."
+     },
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Signs & Feedbacks",
+      "en": "Signs & Feedbacks"
+     },
+     "ou": [
+      "iim"
+     ],
+     "explication": {
+      "fr": "Annoncer une action, puis en montrer le résultat.",
+      "en": "Announce an action, then show its result."
+     },
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Challenge & Reward",
+      "en": "Challenge & Reward"
+     },
+     "ou": [
+      "iim",
+      "shadow"
+     ],
+     "explication": {
+      "fr": "Doser l'effort demandé et la récompense.",
+      "en": "Balance the effort and the reward."
+     },
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Rational Conception Process",
+      "en": "Rational Conception Process"
+     },
+     "ou": [
+      "iim"
+     ],
+     "explication": {
+      "fr": "Concevoir avec méthode, en mesurant la difficulté.",
+      "en": "Design with a method, by measuring difficulty."
+     },
+     "source": "linkedin-competences.txt"
+    }
+   ],
+   "source": "PROMPT.md section 5"
+  },
+  {
+   "id": "moteurs",
+   "nom": {
+    "fr": "Moteurs et 3D",
+    "en": "Engines and 3D"
+   },
+   "liste": [
+    {
+     "nom": {
+      "fr": "Unity",
+      "en": "Unity"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Unreal Engine",
+      "en": "Unreal Engine"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Blender",
+      "en": "Blender"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "3ds Max",
+      "en": "3ds Max"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Blockbench",
+      "en": "Blockbench"
+     },
+     "ou": [
+      "shadow"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Model Engine",
+      "en": "Model Engine"
+     },
+     "ou": [
+      "shadow"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "MythicMobs",
+      "en": "MythicMobs"
+     },
+     "ou": [
+      "shadow"
+     ],
+     "source": "linkedin-competences.txt"
+    }
+   ],
+   "source": "PROMPT.md section 5"
+  },
+  {
+   "id": "design",
+   "nom": {
+    "fr": "Design et image",
+    "en": "Design and image"
+   },
+   "liste": [
+    {
+     "nom": {
+      "fr": "UI",
+      "en": "UI"
+     },
+     "ou": [
+      "iim",
+      "shadow"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "UX",
+      "en": "UX"
+     },
+     "ou": [
+      "iim",
+      "shadow"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "UIX",
+      "en": "UIX"
+     },
+     "ou": [
+      "shadow"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Figma",
+      "en": "Figma"
+     },
+     "ou": [
+      "shimui",
+      "shadow"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Photoshop",
+      "en": "Photoshop"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Illustrator",
+      "en": "Illustrator"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "InDesign",
+      "en": "InDesign"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Premiere Pro",
+      "en": "Premiere Pro"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "After Effects",
+      "en": "After Effects"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Montage vidéo",
+      "en": "Video editing"
+     },
+     "ou": [
+      "iim"
+     ],
+     "source": "linkedin-competences.txt"
+    }
+   ],
+   "source": "PROMPT.md section 5"
+  },
+  {
+   "id": "humain",
+   "nom": {
+    "fr": "Humain",
+    "en": "People"
+   },
+   "liste": [
+    {
+     "nom": {
+      "fr": "Travail d'équipe",
+      "en": "Teamwork"
+     },
+     "ou": [
+      "equipe",
+      "dt"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Pédagogie",
+      "en": "Teaching"
+     },
+     "ou": [
+      "maths"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Relation client",
+      "en": "Client relations"
+     },
+     "ou": [
+      "jardin"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Comptabilité",
+      "en": "Accounting"
+     },
+     "ou": [
+      "medicis"
+     ],
+     "source": "linkedin-competences.txt"
+    },
+    {
+     "nom": {
+      "fr": "Gestion de projet",
+      "en": "Project management"
+     },
+     "ou": [
+      "shadow",
+      "equipe"
+     ],
+     "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt"
+    }
+   ],
+   "source": "PROMPT.md section 5"
+  }
+ ],
+ "ordre": {
+  "data": [
+   "data",
+   "cloud",
+   "bases",
+   "dev",
+   "qualite",
+   "humain",
+   "design",
+   "conception",
+   "moteurs"
+  ],
+  "jeu": [
+   "conception",
+   "moteurs",
+   "design",
+   "qualite",
+   "dev",
+   "humain",
+   "data",
+   "cloud",
+   "bases"
   ]
+ },
+ "fort": 4
 }

@@ -1,175 +1,198 @@
 {
-  "postes": [
-    {
-      "quand": {
-        "fr": "Depuis octobre 2026",
-        "en": "Since October 2026"
-      },
-      "debut": "2026-10",
-      "quoi": {
-        "fr": "QA Engineer « Gouvernement & IA »",
-        "en": "QA Engineer “Government & AI”"
-      },
-      "ou": "ChapsVision",
-      "nature": {
-        "fr": "Alternance, pendant ma formation chez Simplon",
-        "en": "Work-study, during my training at Simplon"
-      },
-      "source": "PROMPT.md, contenu validé et linkedin.txt, publication de rentrée"
-    },
-    {
-      "quand": {
-        "fr": "2026 à 2028",
-        "en": "2026 to 2028"
-      },
-      "debut": "2026-10",
-      "quoi": {
-        "fr": "Formation Data Engineer, en alternance",
-        "en": "Data Engineer training, work-study"
-      },
-      "ou": "Simplon Île-de-France x Wild Code School",
-      "nature": {
-        "fr": "18 mois, RNCP40167, niveau 7",
-        "en": "18 months, RNCP40167, level 7 (master)"
-      },
-      "detail": {
-        "fr": "Titre préparé : expert en ingénierie de données massives et intelligence artificielle. Au programme : Java, Scala, Hadoop, TensorFlow, Keras, machine learning, DataOps, gouvernance des données, RGPD.",
-        "en": "Diploma: expert in big data engineering and artificial intelligence. On the programme: Java, Scala, Hadoop, TensorFlow, Keras, machine learning, DataOps, data governance, GDPR."
-      },
-      "source": "PROMPT.md, contenu validé, CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt"
-    },
-    {
-      "quand": {
-        "fr": "Depuis juillet 2025",
-        "en": "Since July 2025"
-      },
-      "debut": "2025-07",
-      "quoi": {
-        "fr": "Designer et développeur, en transition vers la data",
-        "en": "Designer and developer, moving towards data"
-      },
-      "ou": "Shimui",
-      "nature": {
-        "fr": "Freelance",
-        "en": "Freelance"
-      },
-      "detail": {
-        "fr": "Cartes de visite, catalogues et sites e-commerce pour des entreprises de beauté. En parallèle, je me forme à SQL, Python et dbt, puis je construis le pipeline YouTube.",
-        "en": "Business cards, catalogues and online shops for beauty companies. At the same time, I study SQL, Python and dbt, then I build the YouTube pipeline."
-      },
-      "source": "PROMPT.md, contenu validé et linkedin.txt, expérience Shimui"
-    },
-    {
-      "quand": {
-        "fr": "Janvier à juin 2025",
-        "en": "January to June 2025"
-      },
-      "debut": "2025-01",
-      "quoi": {
-        "fr": "Lead Game Designer",
-        "en": "Lead Game Designer"
-      },
-      "ou": "Shadow Studio",
-      "nature": {
-        "fr": "Stage de 5 mois",
-        "en": "5-month internship"
-      },
-      "detail": {
-        "fr": "Le serveur Minecraft SHADOWAXE : systèmes de jeu, navigation, niveaux et tests.",
-        "en": "The SHADOWAXE Minecraft server: game systems, navigation, levels and tests."
-      },
-      "lien": "shadowaxe",
-      "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt"
-    },
-    {
-      "quand": {
-        "fr": "2023",
-        "en": "2023"
-      },
-      "debut": "2023",
-      "quoi": {
-        "fr": "QA Tester",
-        "en": "QA Tester"
-      },
-      "ou": "PopScreen Games",
-      "nature": {
-        "fr": "Stage de 6 mois",
-        "en": "6-month internship"
-      },
-      "detail": {
-        "fr": "Plans de test, non-régression et rapports de bugs sur Wacky Battles.",
-        "en": "Test plans, non-regression and bug reports on Wacky Battles."
-      },
-      "lien": "wacky-battles",
-      "source": "CV_Murca_Stephane_DataEngineer.pdf"
-    },
-    {
-      "quand": {
-        "fr": "2020 à 2025",
-        "en": "2020 to 2025"
-      },
-      "debut": "2020",
-      "quoi": {
-        "fr": "Bachelor puis Mastère Game Design",
-        "en": "Bachelor's then master's degree in Game Design"
-      },
-      "ou": "IIM Digital School",
-      "nature": {
-        "fr": "Formation",
-        "en": "Training"
-      },
-      "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt"
-    },
-    {
-      "quand": {
-        "fr": "Avant 2020",
-        "en": "Before 2020"
-      },
-      "debut": "2019",
-      "quoi": {
-        "fr": "Bac S, spécialité mathématiques",
-        "en": "Science diploma, maths major"
-      },
-      "ou": "",
-      "nature": {
-        "fr": "Lycée",
-        "en": "High school"
-      },
-      "source": "PROMPT.md, contenu validé"
-    }
-  ],
-  "courtes": {
-    "fr": "Expériences courtes : assistant-comptable chez Mutuelle Médicis, professeur particulier de mathématiques, jardinier.",
-    "en": "Short jobs: accounting assistant at Mutuelle Médicis, private maths tutor, gardener.",
-    "source": "PROMPT.md, contenu validé et linkedin-competences.txt"
+ "postes": [
+  {
+   "quand": {
+    "fr": "Depuis octobre 2026",
+    "en": "Since October 2026"
+   },
+   "debut": "2026-10",
+   "quoi": {
+    "fr": "QA Engineer « Gouvernement & IA »",
+    "en": "QA Engineer “Government & AI”"
+   },
+   "ou": "ChapsVision",
+   "nature": {
+    "fr": "Alternance, pendant ma formation chez Simplon",
+    "en": "Work-study, during my training at Simplon"
+   },
+   "source": "consignes de Stéphane, linkedin.txt, publication de rentrée",
+   "detaille": [
+    "data"
+   ]
   },
-  "certifications": {
-    "titre": {
-      "fr": "Certifications",
-      "en": "Certifications"
-    },
-    "liste": [
-      {
-        "fr": "SQL, 2 certificats, OpenClassrooms",
-        "en": "SQL, 2 certificates, OpenClassrooms"
-      },
-      {
-        "fr": "Python, OpenClassrooms",
-        "en": "Python, OpenClassrooms"
-      },
-      {
-        "fr": "dbt Cloud, OpenClassrooms",
-        "en": "dbt Cloud, OpenClassrooms"
-      },
-      {
-        "fr": "Design Thinking",
-        "en": "Design Thinking"
-      },
-      {
-        "fr": "Guide d'usage de l'IA, ChapsVision",
-        "en": "AI usage guide, ChapsVision"
-      }
-    ],
-    "source": "PROMPT.md, contenu validé et linkedin.txt"
+  {
+   "quand": {
+    "fr": "2026 à 2028",
+    "en": "2026 to 2028"
+   },
+   "debut": "2026-10",
+   "quoi": {
+    "fr": "Formation Data Engineer, en alternance",
+    "en": "Data Engineer training, work-study"
+   },
+   "ou": "Simplon Île-de-France x Wild Code School",
+   "nature": {
+    "fr": "18 mois, RNCP40167, niveau 7",
+    "en": "18 months, RNCP40167, level 7 (master)"
+   },
+   "detail": {
+    "fr": "Titre préparé : expert en ingénierie de données massives et intelligence artificielle. Au programme : Java, Scala, Hadoop, TensorFlow, Keras, machine learning, DataOps, gouvernance des données, RGPD.",
+    "en": "Diploma: expert in big data engineering and artificial intelligence. On the programme: Java, Scala, Hadoop, TensorFlow, Keras, machine learning, DataOps, data governance, GDPR."
+   },
+   "source": "consignes de Stéphane, CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt",
+   "detaille": [
+    "data"
+   ]
+  },
+  {
+   "quand": {
+    "fr": "Depuis juillet 2025",
+    "en": "Since July 2025"
+   },
+   "debut": "2025-07",
+   "quoi": {
+    "fr": "Designer et développeur, en transition vers la data",
+    "en": "Designer and developer, moving towards data"
+   },
+   "ou": "Shimui",
+   "nature": {
+    "fr": "Freelance",
+    "en": "Freelance"
+   },
+   "detail": {
+    "fr": "Cartes de visite, catalogues et sites e-commerce pour des entreprises de beauté. En parallèle, je me forme à SQL, Python et dbt, puis je construis le pipeline YouTube.",
+    "en": "Business cards, catalogues and online shops for beauty companies. At the same time, I study SQL, Python and dbt, then I build the YouTube pipeline."
+   },
+   "source": "consignes de Stéphane, linkedin.txt, expérience Shimui",
+   "detaille": [
+    "data"
+   ]
+  },
+  {
+   "quand": {
+    "fr": "Janvier à juin 2025",
+    "en": "January to June 2025"
+   },
+   "debut": "2025-01",
+   "quoi": {
+    "fr": "Lead Game Designer",
+    "en": "Lead Game Designer"
+   },
+   "ou": "Shadow Studio",
+   "nature": {
+    "fr": "Stage de 5 mois",
+    "en": "5-month internship"
+   },
+   "detail": {
+    "fr": "Le serveur Minecraft SHADOWAXE : systèmes de jeu, navigation, niveaux et tests.",
+    "en": "The SHADOWAXE Minecraft server: game systems, navigation, levels and tests."
+   },
+   "lien": "shadowaxe",
+   "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt",
+   "detaille": [
+    "jeu"
+   ]
+  },
+  {
+   "quand": {
+    "fr": "2023",
+    "en": "2023"
+   },
+   "debut": "2023",
+   "quoi": {
+    "fr": "QA Tester",
+    "en": "QA Tester"
+   },
+   "ou": "PopScreen Games",
+   "nature": {
+    "fr": "Stage de 6 mois",
+    "en": "6-month internship"
+   },
+   "detail": {
+    "fr": "Plans de test, non-régression et rapports de bugs sur Wacky Battles.",
+    "en": "Test plans, non-regression and bug reports on Wacky Battles."
+   },
+   "lien": "wacky-battles",
+   "source": "CV_Murca_Stephane_DataEngineer.pdf",
+   "detaille": [
+    "jeu"
+   ]
+  },
+  {
+   "quand": {
+    "fr": "2020 à 2025",
+    "en": "2020 to 2025"
+   },
+   "debut": "2020",
+   "quoi": {
+    "fr": "Bachelor puis Mastère Game Design",
+    "en": "Bachelor's then master's degree in Game Design"
+   },
+   "ou": "IIM Digital School",
+   "nature": {
+    "fr": "Formation",
+    "en": "Training"
+   },
+   "source": "CV_Murca_Stephane_DataEngineer.pdf et linkedin.txt",
+   "detaille": [
+    "jeu"
+   ],
+   "detail": {
+    "fr": "Game, level, narrative et UI/UX design, sur Unity et Unreal Engine. Projets en équipe jusqu'à 14 personnes.",
+    "en": "Game, level, narrative and UI/UX design, with Unity and Unreal Engine. Team projects of up to 14 people."
+   }
+  },
+  {
+   "quand": {
+    "fr": "Avant 2020",
+    "en": "Before 2020"
+   },
+   "debut": "2019",
+   "quoi": {
+    "fr": "Bac S, spécialité mathématiques",
+    "en": "Science diploma, maths major"
+   },
+   "ou": "",
+   "nature": {
+    "fr": "Lycée",
+    "en": "High school"
+   },
+   "source": "consignes de Stéphane, ",
+   "detaille": []
   }
+ ],
+ "courtes": {
+  "fr": "Expériences courtes : assistant-comptable chez Mutuelle Médicis, professeur particulier de mathématiques, jardinier.",
+  "en": "Short jobs: accounting assistant at Mutuelle Médicis, private maths tutor, gardener.",
+  "source": "PROMPT.md, contenu validé et linkedin-competences.txt"
+ },
+ "certifications": {
+  "titre": {
+   "fr": "Certifications",
+   "en": "Certifications"
+  },
+  "liste": [
+   {
+    "fr": "SQL, 2 certificats, OpenClassrooms",
+    "en": "SQL, 2 certificates, OpenClassrooms"
+   },
+   {
+    "fr": "Python, OpenClassrooms",
+    "en": "Python, OpenClassrooms"
+   },
+   {
+    "fr": "dbt Cloud, OpenClassrooms",
+    "en": "dbt Cloud, OpenClassrooms"
+   },
+   {
+    "fr": "Design Thinking",
+    "en": "Design Thinking"
+   },
+   {
+    "fr": "Guide d'usage de l'IA, ChapsVision",
+    "en": "AI usage guide, ChapsVision"
+   }
+  ],
+  "source": "PROMPT.md, contenu validé et linkedin.txt"
+ }
 }
