@@ -48,7 +48,7 @@ async function aller(u, { retour, depuis } = {}) {
   const vue = bord && depuis?.querySelector('.vue'); if (vue) { $$('[data-banniere]').forEach(b => b.style.viewTransitionName = 'none'); vue.style.viewTransitionName = 'banniere'; }
   const img = bord && $('img', bord); if (img) { const i = new Image(); i.sizes = img.sizes; i.srcset = img.srcset; i.src = img.src; await Promise.race([i.decode().catch(() => {}), new Promise(r => setTimeout(r, 200))]); }
   let carte; const change = () => {
-    neuf.querySelectorAll('script').forEach(s => s.remove()); ancien.replaceWith(d.adoptNode(neuf)); chemin = new URL(u, location).pathname; d.title = page.title; racine.lang = page.documentElement.lang; d.body.dataset.onglet = la; d.body.className = page.body.className;
+    neuf.querySelectorAll('script').forEach(s => s.remove()); range(); ancien.replaceWith(d.adoptNode(neuf)); $$('video', ancien).forEach(libere); chemin = new URL(u, location).pathname; d.title = page.title; racine.lang = page.documentElement.lang; d.body.dataset.onglet = la; d.body.className = page.body.className;
     const A = $$('.barre a'), B = $$('.barre a', page); A.forEach((a, k) => { for (const t of ['href', 'aria-current', 'hreflang', 'lang', 'aria-label']) B[k].hasAttribute(t) ? a.setAttribute(t, B[k].getAttribute(t)) : a.removeAttribute(t); if (a.className === 'langue') a.textContent = B[k].textContent; else a.firstElementChild.textContent = B[k].textContent; });
     $('.loupe').replaceWith(d.adoptNode($('.loupe', page))); $('.saut').textContent = $('.saut', page).textContent; const c = $('link[rel=canonical]'), c2 = $('link[rel=canonical]', page); if (c && c2) c.href = c2.href;
     const cible = hache && d.getElementById(decodeURIComponent(hache.slice(1))); if (retour) scrollTo({ top: history.state?.y || 0, behavior: 'instant' }); else if (cible) cible.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' });
@@ -63,10 +63,14 @@ history.scrollRestoration = 'manual'; addEventListener('popstate', () => { if (l
 let attente; addEventListener('scroll', () => { clearTimeout(attente); attente = setTimeout(() => history.replaceState({ y: scrollY }, ''), 160); }, { passive: true });
 for (const e of ['pointerover', 'focusin', 'touchstart']) d.addEventListener(e, v => { const a = interne(v.target.closest?.('a[href]')); if (a && a.pathname !== location.pathname) prendre(a.href).catch(() => {}); }, { passive: true });
 
+// Un seul lecteur ouvert : le précédent redevient son image et libère sa connexion
+let lecteur; const libere = v => { v.pause(); v.removeAttribute('src'); v.load(); };
+const range = () => { if (!lecteur) return; const { v, a } = lecteur; lecteur = null; a.dataset.reprise = v.ended ? 0 : v.currentTime; v.replaceWith(a); libere(v); };
+
 // Un seul écouteur pour tous les clics
 d.addEventListener('click', e => {
   const a = e.target.closest('a[href],button'); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const D = a.dataset;
-  if ('video' in D) { e.preventDefault(); const v = d.createElement('video'); Object.assign(v, { controls: true, playsInline: true, autoplay: true, src: D.av1 && v.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably' ? D.av1 : a.href, poster: $('img', a).currentSrc }); v.setAttribute('aria-label', a.getAttribute('aria-label').split(':').slice(1).join(':').trim()); a.replaceWith(v); v.focus(); return; }
+  if ('video' in D) { e.preventDefault(); range(); const v = d.createElement('video'); Object.assign(v, { controls: true, playsInline: true, autoplay: true, src: D.av1 && v.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably' ? D.av1 : a.href, poster: $('img', a).currentSrc }); v.setAttribute('aria-label', a.getAttribute('aria-label').split(':').slice(1).join(':').trim()); if (+D.reprise) v.currentTime = +D.reprise; a.replaceWith(v); lecteur = { v, a }; v.focus({ preventScroll: true }); return; }
   if ('doc' in D) { e.preventDefault(); const f = d.createElement('iframe'); Object.assign(f, { src: a.href, title: a.closest('figure').querySelector('figcaption').textContent, allowFullscreen: true }); f.style.backgroundImage = `url(${$('img', a).currentSrc})`; if ('tableur' in D) f.className = 'tab'; a.replaceWith(f); f.focus(); return; }
   if ('zoom' in D) { e.preventDefault(); loupe.ouvre(a); return; }
   if ('pause' in D) { scene.pause = !scene.pause; bouton(a, scene.pause); scene.etat(); return; }
@@ -74,7 +78,6 @@ d.addEventListener('click', e => {
   if (a.closest('.loupe')) { D.sens ? loupe.montre(loupe.k + +D.sens) : loupe.ferme(); return; }
   const l = interne(a); if (l && l.pathname !== location.pathname) { e.preventDefault(); aller(l.href, { depuis: a }); }
 });
-d.addEventListener('play', e => { if (e.target.controls) $$('video').forEach(v => { if (v !== e.target && v.controls) v.pause(); }); }, true);
 
 // Agrandissement : flèches, Échap, glissement du doigt
 const loupe = { L: [], k: 0, ouvre(a) { this.L = $$('[data-zoom]'); this.de = a; $('.loupe').showModal(); this.montre(this.L.indexOf(a)); }, ferme() { $('.loupe').close(); }, montre(k) { const n = this.L.length; this.k = (k + n) % n; const a = this.L[this.k], i = $('img', a), b = $('.loupe'), g = $('img', b); g.src = i.currentSrc || i.src; g.src = a.href; g.alt = i.alt; $('p', b).textContent = i.alt; $('.compte', b).textContent = `${this.k + 1} / ${n}`; this.de = a; $$('[data-sens]', b).forEach(q => q.hidden = n < 2); } };
