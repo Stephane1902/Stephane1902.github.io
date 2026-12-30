@@ -328,3 +328,21 @@ dialog[open] { opacity: 1; }
 
 /* Sans mouvement */
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+
+/* Imprimé ou enregistré en PDF : tout est là, en texte sombre sur papier blanc */
+@media print {
+  :root { --texte: var(--bloc); --doux: var(--trait); --section: 56px; --partie: 40px; }
+  *, ::before, ::after { background: none !important; transition: none !important; }
+  .attend { opacity: 1; transform: none; }
+  .fond, .saut, .ouvre, .langue, .legende, .remonter, .pause, .lire, .ouvrir, .aide, .voile .titre { display: none !important; }
+  .entete { position: static; border: 0; }
+  .banniere .colonne { min-height: 0; padding-top: 24px; }
+  .banniere .cv { width: 400px; }
+  .grand-cv > img, .feuille { width: 420px; }
+  .tete { padding-top: 0; }
+  .fil, .parts td::after, .barres li::after { border-bottom: 2px solid var(--trait); }
+  .code pre { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pied { padding-block: 32px 0; }
+  h2 { break-after: avoid; }
+  .carte, .media, .trois > div, .liste li, .grand-cv, .section:has(#contact) { break-inside: avoid; }
+}
