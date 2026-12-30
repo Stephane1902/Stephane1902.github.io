@@ -1,213 +1,193 @@
 {
- "source": "Libellés d'interface, sans information sur Stéphane",
- "textes": {
-  "aller_contenu": {
-   "fr": "Aller au contenu",
-   "en": "Skip to content"
-  },
-  "onglets": {
-   "fr": "Onglets du portfolio",
-   "en": "Portfolio tabs"
-  },
-  "langue": {
-   "fr": "EN",
-   "en": "FR"
-  },
-  "langue_aide": {
-   "fr": "Read this page in English",
-   "en": "Lire cette page en français"
-  },
-  "cv": {
-   "fr": "Mon CV",
-   "en": "My CV"
-  },
-  "contacter": {
-   "fr": "Me contacter",
-   "en": "Contact me"
-  },
-  "telecharger": {
-   "fr": "Télécharger mon CV",
-   "en": "Download my CV"
-  },
-  "cv_note": {
-   "fr": "PDF, 1 page",
-   "en": "PDF, 1 page, in French"
-  },
-  "voir_cv": {
-   "fr": "Ouvrir le PDF",
-   "en": "Open the PDF"
-  },
-  "projets_data": {
-   "fr": "Mes projets",
-   "en": "My projects"
-  },
-  "projets_jeu": {
-   "fr": "Mes projets",
-   "en": "My projects"
-  },
-  "projets_autres": {
-   "fr": "Mes créations",
-   "en": "My work"
-  },
-  "parcours": {
-   "fr": "Mon parcours",
-   "en": "My career"
-  },
-  "competences": {
-   "fr": "Mes compétences",
-   "en": "My skills"
-  },
-  "hobbies": {
-   "fr": "Mes hobbies",
-   "en": "My hobbies"
-  },
-  "contact": {
-   "fr": "Contact",
-   "en": "Contact"
-  },
-  "aussi": {
-   "fr": "Aussi",
-   "en": "Also"
-  },
-  "certifications": {
-   "fr": "Certifications",
-   "en": "Certifications"
-  },
-  "mail": {
-   "fr": "E-mail",
-   "en": "Email"
-  },
-  "telephone": {
-   "fr": "Téléphone",
-   "en": "Phone"
-  },
-  "voir_projet": {
-   "fr": "Voir le projet",
-   "en": "See the project"
-  },
-  "probleme": {
-   "fr": "Le problème",
-   "en": "The problem"
-  },
-  "fait": {
-   "fr": "Ce que j'ai fait",
-   "en": "What I did"
-  },
-  "resultat": {
-   "fr": "Le résultat",
-   "en": "The result"
-  },
-  "annee": {
-   "fr": "Année",
-   "en": "Year"
-  },
-  "duree": {
-   "fr": "Durée",
-   "en": "Duration"
-  },
-  "outils": {
-   "fr": "Outils",
-   "en": "Tools"
-  },
-  "equipe": {
-   "fr": "Équipe",
-   "en": "Team"
-  },
-  "role": {
-   "fr": "Mon rôle",
-   "en": "My role"
-  },
-  "genre": {
-   "fr": "Genre",
-   "en": "Genre"
-  },
-  "studio": {
-   "fr": "Studio",
-   "en": "Studio"
-  },
-  "jeu": {
-   "fr": "Jeu",
-   "en": "Game"
-  },
-  "cadre": {
-   "fr": "Cadre",
-   "en": "Context"
-  },
-  "galerie": {
-   "fr": "Galerie",
-   "en": "Gallery"
-  },
-  "liens": {
-   "fr": "Liens",
-   "en": "Links"
-  },
-  "precedent": {
-   "fr": "Projet précédent",
-   "en": "Previous project"
-  },
-  "suivant": {
-   "fr": "Projet suivant",
-   "en": "Next project"
-  },
-  "retour_data": {
-   "fr": "Tous mes projets",
-   "en": "All my projects"
-  },
-  "lire": {
-   "fr": "Lire la vidéo",
-   "en": "Play the video"
-  },
-  "ouvrir_doc": {
-   "fr": "Ouvrir le document ici",
-   "en": "Open the document here"
-  },
-  "agrandir": {
-   "fr": "Agrandir",
-   "en": "Enlarge"
-  },
-  "fermer": {
-   "fr": "Fermer",
-   "en": "Close"
-  },
-  "image_prec": {
-   "fr": "Image précédente",
-   "en": "Previous picture"
-  },
-  "image_suiv": {
-   "fr": "Image suivante",
-   "en": "Next picture"
-  },
-  "pause": {
-   "fr": "Mettre l'animation en pause",
-   "en": "Pause the animation"
-  },
-  "reprendre": {
-   "fr": "Relancer l'animation",
-   "en": "Play the animation"
-  },
-  "traduction": {
-   "fr": "Traduction",
-   "en": "Translation"
-  },
-  "outil_code": {
-   "fr": "Voir le fichier",
-   "en": "See the file"
-  },
-  "perdu": {
-   "fr": "Cette page n'existe pas.",
-   "en": "This page does not exist."
-  },
-  "perdu_aide": {
-   "fr": "Choisissez un onglet pour reprendre votre visite.",
-   "en": "Pick a tab to continue your visit."
-  },
-  "partage_alt": {
-   "fr": "Stéphane Murça",
-   "en": "Stéphane Murça"
-  },
-  "depuis_code": {
-   "fr": "Le code de ce site",
-   "en": "The code of this site"
+  "source": "Libellés d'interface, sans information sur Stéphane",
+  "textes": {
+    "aller_contenu": {
+      "fr": "Aller au contenu",
+      "en": "Skip to content"
+    },
+    "langue": {
+      "fr": "EN",
+      "en": "FR"
+    },
+    "langue_aide": {
+      "fr": "Read this page in English",
+      "en": "Lire cette page en français"
+    },
+    "cv": {
+      "fr": "Mon CV",
+      "en": "My CV"
+    },
+    "contacter": {
+      "fr": "Me contacter",
+      "en": "Contact me"
+    },
+    "telecharger": {
+      "fr": "Télécharger mon CV",
+      "en": "Download my CV"
+    },
+    "projets_data": {
+      "fr": "Mes projets",
+      "en": "My projects"
+    },
+    "projets_jeu": {
+      "fr": "Mes projets",
+      "en": "My projects"
+    },
+    "projets_autres": {
+      "fr": "Mes créations",
+      "en": "My work"
+    },
+    "parcours": {
+      "fr": "Mon parcours",
+      "en": "My career"
+    },
+    "contact": {
+      "fr": "Contact",
+      "en": "Contact"
+    },
+    "certifications": {
+      "fr": "Certifications",
+      "en": "Certifications"
+    },
+    "telephone": {
+      "fr": "Téléphone",
+      "en": "Phone"
+    },
+    "voir_projet": {
+      "fr": "Voir le projet",
+      "en": "See the project"
+    },
+    "probleme": {
+      "fr": "Le problème",
+      "en": "The problem"
+    },
+    "fait": {
+      "fr": "Ce que j'ai fait",
+      "en": "What I did"
+    },
+    "resultat": {
+      "fr": "Le résultat",
+      "en": "The result"
+    },
+    "outils": {
+      "fr": "Outils",
+      "en": "Tools"
+    },
+    "role": {
+      "fr": "Mon rôle",
+      "en": "My role"
+    },
+    "cadre": {
+      "fr": "Cadre",
+      "en": "Context"
+    },
+    "galerie": {
+      "fr": "Galerie",
+      "en": "Gallery"
+    },
+    "liens": {
+      "fr": "Liens",
+      "en": "Links"
+    },
+    "lire": {
+      "fr": "Lire la vidéo",
+      "en": "Play the video"
+    },
+    "ouvrir_doc": {
+      "fr": "Ouvrir le document ici",
+      "en": "Open the document here"
+    },
+    "toucher": {
+      "fr": "Touchez une image pour l'agrandir.",
+      "en": "Tap an image to enlarge it."
+    },
+    "agrandir": {
+      "fr": "Agrandir",
+      "en": "Enlarge"
+    },
+    "fermer": {
+      "fr": "Fermer",
+      "en": "Close"
+    },
+    "image_prec": {
+      "fr": "Image précédente",
+      "en": "Previous picture"
+    },
+    "image_suiv": {
+      "fr": "Image suivante",
+      "en": "Next picture"
+    },
+    "pause": {
+      "fr": "Mettre l'animation en pause",
+      "en": "Pause the animation"
+    },
+    "reprendre": {
+      "fr": "Relancer l'animation",
+      "en": "Play the animation"
+    },
+    "traduction": {
+      "fr": "Traduction",
+      "en": "Translation"
+    },
+    "outil_code": {
+      "fr": "Voir le fichier",
+      "en": "See the file"
+    },
+    "perdu": {
+      "fr": "Cette page n'existe pas.",
+      "en": "This page does not exist."
+    },
+    "perdu_aide": {
+      "fr": "Choisissez une page dans le menu pour reprendre votre visite.",
+      "en": "Pick a page in the menu to continue your visit."
+    },
+    "menu": {
+      "fr": "Menu",
+      "en": "Menu"
+    },
+    "langue_nom": {
+      "fr": "English",
+      "en": "Français"
+    },
+    "accueil": {
+      "fr": "accueil",
+      "en": "home page"
+    },
+    "nouvel_onglet": {
+      "fr": "nouvel onglet",
+      "en": "new tab"
+    },
+    "competences_hobbies": {
+      "fr": "Mes compétences et hobbies",
+      "en": "My skills and hobbies"
+    },
+    "mes_cv": {
+      "fr": "Mes CV",
+      "en": "My CVs"
+    },
+    "retour_data": {
+      "fr": "Tous mes projets",
+      "en": "All my projects"
+    },
+    "retour_jeu": {
+      "fr": "Tous mes projets",
+      "en": "All my projects"
+    },
+    "retour_autres": {
+      "fr": "Toutes mes créations",
+      "en": "All my work"
+    },
+    "voir_aussi": {
+      "fr": "À voir aussi",
+      "en": "You may also like"
+    },
+    "remonter": {
+      "fr": "Remonter en haut de la page",
+      "en": "Back to the top of the page"
+    },
+    "pied": {
+      "fr": "Bas de page",
+      "en": "Footer"
+    }
   }
- }
 }

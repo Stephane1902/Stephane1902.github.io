@@ -10,8 +10,9 @@
       },
       "annee": "2026",
       "intitule": {
-        "fr": "Pipeline de données sur AWS",
-        "en": "Data pipeline on AWS"
+        "fr": "Data Engineer [ YouTube Trending ]",
+        "en": "Data Engineer [ YouTube Trending ]",
+        "source": "PROMPT-V3.md, section 5"
       },
       "fiche": [
         {
@@ -21,10 +22,24 @@
           "source": "CV_Murca_Stephane_DataEngineer.pdf"
         },
         {
+          "cle": "outils",
+          "fr": "AWS & PySpark",
+          "en": "AWS & PySpark",
+          "source": "PROMPT-V3.md, section 5"
+        },
+        {
+          "cle": "genre",
+          "fr": "Pipeline",
+          "en": "Pipeline",
+          "source": "PROMPT-V3.md, section 5"
+        },
+        {
           "cle": "equipe",
           "fr": "Seul, avec un tutoriel",
           "en": "Alone, with a tutorial"
-        },
+        }
+      ],
+      "details": [
         {
           "cle": "outils",
           "fr": "Lambda, S3, Glue (PySpark), Step Functions, Athena, SNS, IAM, CloudWatch",
@@ -409,15 +424,30 @@
       },
       "annee": "2026",
       "intitule": {
-        "fr": "Python, Docker et SQLite",
-        "en": "Python, Docker and SQLite"
+        "fr": "Data Engineer [ Analyse des ventes ]",
+        "en": "Data Engineer [ Sales analysis ]",
+        "source": "PROMPT-V3.md, section 5"
       },
       "fiche": [
+        {
+          "cle": "outils",
+          "fr": "Docker & SQLite",
+          "en": "Docker & SQLite",
+          "source": "PROMPT-V3.md, section 5"
+        },
+        {
+          "cle": "genre",
+          "fr": "Pipeline",
+          "en": "Pipeline",
+          "source": "PROMPT-V3.md, section 5"
+        },
         {
           "cle": "equipe",
           "fr": "Seul",
           "en": "Alone"
-        },
+        }
+      ],
+      "details": [
         {
           "cle": "outils",
           "fr": "Python, pandas, SQL, SQLite, Docker, Docker Compose",
@@ -666,15 +696,30 @@
       },
       "annee": "2026",
       "intitule": {
-        "fr": "Python et interface web",
-        "en": "Python and web interface"
+        "fr": "Développeur Python [ Jeu du pendu ]",
+        "en": "Python Developer [ Hangman game ]",
+        "source": "PROMPT-V3.md, section 5"
       },
       "fiche": [
+        {
+          "cle": "outils",
+          "fr": "Python & Eel",
+          "en": "Python & Eel",
+          "source": "PROMPT-V3.md, section 5"
+        },
+        {
+          "cle": "genre",
+          "fr": "Jeu",
+          "en": "Game",
+          "source": "PROMPT-V3.md, section 5"
+        },
         {
           "cle": "equipe",
           "fr": "En duo",
           "en": "Team of two"
-        },
+        }
+      ],
+      "details": [
         {
           "cle": "outils",
           "fr": "Python, Eel, HTML, CSS, JavaScript",

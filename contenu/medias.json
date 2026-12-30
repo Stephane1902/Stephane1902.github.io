@@ -1,717 +1,797 @@
 {
- "source": "Descriptions écrites en regardant chaque fichier original",
- "alt": {
-  "amv": {
-   "fr": "Tunnel et voie ferrée vus à travers un objectif, sous le titre « Video Editor | AMV »",
-   "en": "Tunnel and railway seen through a lens, under the title “Video Editor | AMV”"
-  },
-  "amv-pingouin-attente": {
-   "fr": "Un pingouin animé sur Photoshop",
-   "en": "A penguin animated in Photoshop"
-  },
-  "amv-zom100-attente": {
-   "fr": "Mon AMV sur ZOM 100",
-   "en": "My ZOM 100 AMV"
-  },
-  "banderole-attente": {
-   "fr": "Extraits de mes jeux : plateformes, VR, horreur, mobile",
-   "en": "Clips from my games: platforms, VR, horror, mobile"
-  },
-  "clean-history": {
-   "fr": "Villa romaine de Clean History : colonnes, étendards rouges et bassin au centre",
-   "en": "Roman villa from Clean History: columns, red banners and a central pool"
-  },
-  "clean-history-affiche": {
-   "fr": "Affiche de Clean History : un Romain en toge devant un trône, mention « Selected at Laval Virtual »",
-   "en": "Clean History poster: a Roman in a toga in front of a throne, with the words “Selected at Laval Virtual”"
-  },
-  "clean-history-ancien-attente": {
-   "fr": "Clean History, l'ancien concept",
-   "en": "Clean History, the old concept"
-  },
-  "clean-history-doc-apercu": {
-   "fr": "Première page du Game Overview de Clean History",
-   "en": "First page of the Clean History Game Overview"
-  },
-  "clean-history-doc-cb": {
-   "fr": "Première page du Creative Brief « La physique goofy »",
-   "en": "First page of the “La physique goofy” Creative Brief"
-  },
-  "clean-history-doc-rcp": {
-   "fr": "Tableau RCP de Clean History : l'expérience de jeu, puis les conditions de temps et d'espace",
-   "en": "Clean History RCP sheet: the game experience, then the time and space conditions"
-  },
-  "clean-history-gameplay-attente": {
-   "fr": "Clean History, le nouveau gameplay",
-   "en": "Clean History, the new gameplay"
-  },
-  "clean-history-last-shift-attente": {
-   "fr": "Clean History: The Last Shift, gameplay",
-   "en": "Clean History: The Last Shift, gameplay"
-  },
-  "clean-history-lieu-1": {
-   "fr": "Niveau de Clean History : hall de la villa, avec ses étendards rouges",
-   "en": "Clean History level: villa hall, with its red banners"
-  },
-  "clean-history-lieu-2": {
-   "fr": "Niveau de Clean History : jardin intérieur et sa fontaine",
-   "en": "Clean History level: inner garden and its fountain"
-  },
-  "clean-history-lieu-3": {
-   "fr": "Niveau de Clean History : cour avec fontaine, statue et olivier",
-   "en": "Clean History level: courtyard with fountain, statue and olive tree"
-  },
-  "clean-history-lieu-4": {
-   "fr": "Niveau de Clean History : salle du bassin et ses banquettes",
-   "en": "Clean History level: pool room and its couches"
-  },
-  "clean-history-lieu-5": {
-   "fr": "Niveau de Clean History : salle rouge avec un lustre et des statues",
-   "en": "Clean History level: red room with a chandelier and statues"
-  },
-  "clean-history-lieu-6": {
-   "fr": "Niveau de Clean History : hémicycle de marbre et ses gradins",
-   "en": "Clean History level: marble hemicycle and its steps"
-  },
-  "clean-history-lieu-7": {
-   "fr": "Niveau de Clean History : entrée de la villa, sous les poutres",
-   "en": "Clean History level: villa entrance, under the beams"
-  },
-  "clean-history-one-page": {
-   "fr": "Concept en une page de Clean History : pitch, piliers, mécaniques et objectifs",
-   "en": "One page concept of Clean History: pitch, pillars, mechanics and goals"
-  },
-  "cod-bo3-carte": {
-   "fr": "Un joueur vise un couloir de ma carte sous-marine",
-   "en": "A player aims down a corridor of my underwater map"
-  },
-  "cod-bo3-doc": {
-   "fr": "Première page du document « Underwater, Unknown 2070 »",
-   "en": "First page of the “Underwater, Unknown 2070” document"
-  },
-  "cod-bo3-partie-attente": {
-   "fr": "Partie sur ma carte sous-marine",
-   "en": "Match on my underwater map"
-  },
-  "cod-bo3-tir-attente": {
-   "fr": "Échange de tirs sur ma carte",
-   "en": "Shoot-out on my map"
-  },
-  "control-1": {
-   "fr": "Étude de Control annotée : le premier hall, les lignes qui guident le regard",
-   "en": "Annotated study of Control: the first hall, the lines that guide the eye"
-  },
-  "control-2": {
-   "fr": "Étude de Control annotée : une porte fermée que l'on croit ouverte",
-   "en": "Annotated study of Control: a closed door that looks open"
-  },
-  "control-3": {
-   "fr": "Étude de Control annotée : le parcours d'apprentissage : sauter, grimper, combattre",
-   "en": "Annotated study of Control: the learning path: jump, climb, fight"
-  },
-  "control-4": {
-   "fr": "Étude de Control annotée : une arène, ses abris et ses points d'apparition",
-   "en": "Annotated study of Control: an arena, its covers and its spawn points"
-  },
-  "control-5": {
-   "fr": "Étude de Control annotée : le rouge annonce le danger",
-   "en": "Annotated study of Control: red announces danger"
-  },
-  "control-6": {
-   "fr": "Étude de Control annotée : l'entrée dans l'arène",
-   "en": "Annotated study of Control: the way into the arena"
-  },
-  "control-7": {
-   "fr": "Étude de Control annotée : un personnage flottant, difficile à comprendre",
-   "en": "Annotated study of Control: a floating character, hard to understand"
-  },
-  "control-8": {
-   "fr": "Étude de Control annotée : les chemins autour d'un adversaire",
-   "en": "Annotated study of Control: the paths around an opponent"
-  },
-  "control-9": {
-   "fr": "Étude de Control annotée : une nouvelle capacité, au bon moment",
-   "en": "Annotated study of Control: a new ability, at the right moment"
-  },
-  "criptic": {
-   "fr": "Titre CRYPTIC en blanc, un homme et sa lampe torche, devant une crypte en ruine",
-   "en": "CRYPTIC title in white, a man and his flashlight, in front of a ruined crypt"
-  },
-  "criptic-boucle-1-attente": {
-   "fr": "CriptIc : la fuite dans la crypte",
-   "en": "CriptIc: running through the crypt"
-  },
-  "criptic-boucle-2-attente": {
-   "fr": "CriptIc : la lampe torche dans le noir",
-   "en": "CriptIc: the flashlight in the dark"
-  },
-  "criptic-boucle-3-attente": {
-   "fr": "CriptIc : la lampe repousse le monstre",
-   "en": "CriptIc: the flashlight pushes the monster back"
-  },
-  "criptic-doc-apercu": {
-   "fr": "Première page du Game Overview de CriptIc",
-   "en": "First page of the CriptIc Game Overview"
-  },
-  "criptic-jeu-1": {
-   "fr": "CriptIc en jeu : bureau éclairé par la lampe torche",
-   "en": "CriptIc in game: desk lit by the flashlight"
-  },
-  "criptic-jeu-2": {
-   "fr": "CriptIc en jeu : énigme gravée sur un mur",
-   "en": "CriptIc in game: riddle carved on a wall"
-  },
-  "criptic-jeu-3": {
-   "fr": "CriptIc en jeu : le monstre surpris par la lampe",
-   "en": "CriptIc in game: the monster caught by the flashlight"
-  },
-  "criptic-jeu-4": {
-   "fr": "CriptIc en jeu : le monstre dans un couloir",
-   "en": "CriptIc in game: the monster in a corridor"
-  },
-  "criptic-jeu-5": {
-   "fr": "CriptIc en jeu : énigme des dalles rouges et vertes",
-   "en": "CriptIc in game: red and green tile riddle"
-  },
-  "criptic-jeu-6": {
-   "fr": "CriptIc en jeu : couloir en ruine",
-   "en": "CriptIc in game: ruined corridor"
-  },
-  "criptic-monstre": {
-   "fr": "Le monstre de CriptIc, un œil jaune sur une peau craquelée",
-   "en": "The CriptIc monster, a yellow eye on cracked skin"
-  },
-  "criptic-note-1": {
-   "fr": "Note manuscrite trouvée dans la crypte, 1 sur 5",
-   "en": "Handwritten note found in the crypt, 1 of 5"
-  },
-  "criptic-note-2": {
-   "fr": "Note manuscrite trouvée dans la crypte, 2 sur 5",
-   "en": "Handwritten note found in the crypt, 2 of 5"
-  },
-  "criptic-note-3": {
-   "fr": "Note manuscrite trouvée dans la crypte, 3 sur 5",
-   "en": "Handwritten note found in the crypt, 3 of 5"
-  },
-  "criptic-note-4": {
-   "fr": "Note manuscrite trouvée dans la crypte, 4 sur 5",
-   "en": "Handwritten note found in the crypt, 4 of 5"
-  },
-  "criptic-note-5": {
-   "fr": "Note manuscrite trouvée dans la crypte, 5 sur 5",
-   "en": "Handwritten note found in the crypt, 5 of 5"
-  },
-  "criptic-partie-attente": {
-   "fr": "Une partie de CriptIc",
-   "en": "A game of CriptIc"
-  },
-  "criptic-plan": {
-   "fr": "Plan de la crypte : des couloirs blancs autour de la salle des énigmes, en vert",
-   "en": "Map of the crypt: white corridors around the riddle room, in green"
-  },
-  "cv-data-engineer": {
-   "fr": "Première page du CV de Stéphane Murça, Data Engineer",
-   "en": "First page of the CV of Stéphane Murça, Data Engineer"
-  },
-  "emergence": {
-   "fr": "Panneau de bois « The Emergence VR » sur fond de tuyaux, mention « Selected at Laval Virtual »",
-   "en": "Wooden sign “The Emergence VR” in front of pipes, with the words “Selected at Laval Virtual”"
-  },
-  "emergence-bande-annonce-attente": {
-   "fr": "Bande-annonce de The Emergence VR",
-   "en": "The Emergence VR trailer"
-  },
-  "emergence-explications-attente": {
-   "fr": "The Emergence VR, le jeu expliqué",
-   "en": "The Emergence VR, the game explained"
-  },
-  "emergence-one-page": {
-   "fr": "Concept en une page de The Emergence VR",
-   "en": "One page concept of The Emergence VR"
-  },
-  "far-cry-boucle-attente": {
-   "fr": "Approche discrète dans la forêt, l'arc à la main",
-   "en": "Quiet approach through the forest, bow in hand"
-  },
-  "far-cry-partie-attente": {
-   "fr": "Partie sur mon niveau de Far Cry 5",
-   "en": "Game on my Far Cry 5 level"
-  },
-  "hades-asphodel-attente": {
-   "fr": "Construction du niveau Asphodel, étape par étape",
-   "en": "Building the Asphodel level, step by step"
-  },
-  "hades-carte": {
-   "fr": "Le personnage traverse le niveau en monde ouvert",
-   "en": "The character walks through the open world level"
-  },
-  "hades-doc": {
-   "fr": "Première page du document « Zagreus Ascension »",
-   "en": "First page of the “Zagreus Ascension” document"
-  },
-  "hades-parcours-attente": {
-   "fr": "Parcours du block out Hadès en monde ouvert",
-   "en": "Walkthrough of the Hades open world block out"
-  },
-  "medic": {
-   "fr": "Titre rouge MEDIC! au-dessus d'un petit soldat médecin masqué, des silhouettes aux yeux rouges derrière lui",
-   "en": "Red MEDIC! title above a small masked army doctor, with red-eyed figures behind him"
-  },
-  "medic-affiche": {
-   "fr": "Affiche de MEDIC!",
-   "en": "MEDIC! poster"
-  },
-  "medic-bande-annonce-attente": {
-   "fr": "Bande-annonce de MEDIC!",
-   "en": "MEDIC! trailer"
-  },
-  "medic-doc-apercu": {
-   "fr": "Première page du Game Overview de MEDIC!",
-   "en": "First page of the MEDIC! Game Overview"
-  },
-  "medic-ecran-01": {
-   "fr": "Capture de MEDIC!, 1 sur 25",
-   "en": "MEDIC! screenshot, 1 of 25"
-  },
-  "medic-ecran-02": {
-   "fr": "Capture de MEDIC!, 2 sur 25",
-   "en": "MEDIC! screenshot, 2 of 25"
-  },
-  "medic-ecran-03": {
-   "fr": "Capture de MEDIC!, 3 sur 25",
-   "en": "MEDIC! screenshot, 3 of 25"
-  },
-  "medic-ecran-04": {
-   "fr": "Capture de MEDIC!, 4 sur 25",
-   "en": "MEDIC! screenshot, 4 of 25"
-  },
-  "medic-ecran-05": {
-   "fr": "Capture de MEDIC!, 5 sur 25",
-   "en": "MEDIC! screenshot, 5 of 25"
-  },
-  "medic-ecran-06": {
-   "fr": "Capture de MEDIC!, 6 sur 25",
-   "en": "MEDIC! screenshot, 6 of 25"
-  },
-  "medic-ecran-07": {
-   "fr": "Capture de MEDIC!, 7 sur 25",
-   "en": "MEDIC! screenshot, 7 of 25"
-  },
-  "medic-ecran-08": {
-   "fr": "Capture de MEDIC!, 8 sur 25",
-   "en": "MEDIC! screenshot, 8 of 25"
-  },
-  "medic-ecran-09": {
-   "fr": "Capture de MEDIC!, 9 sur 25",
-   "en": "MEDIC! screenshot, 9 of 25"
-  },
-  "medic-ecran-10": {
-   "fr": "Capture de MEDIC!, 10 sur 25",
-   "en": "MEDIC! screenshot, 10 of 25"
-  },
-  "medic-ecran-11": {
-   "fr": "Capture de MEDIC!, 11 sur 25",
-   "en": "MEDIC! screenshot, 11 of 25"
-  },
-  "medic-ecran-12": {
-   "fr": "Capture de MEDIC!, 12 sur 25",
-   "en": "MEDIC! screenshot, 12 of 25"
-  },
-  "medic-ecran-13": {
-   "fr": "Capture de MEDIC!, 13 sur 25",
-   "en": "MEDIC! screenshot, 13 of 25"
-  },
-  "medic-ecran-14": {
-   "fr": "Capture de MEDIC!, 14 sur 25",
-   "en": "MEDIC! screenshot, 14 of 25"
-  },
-  "medic-ecran-15": {
-   "fr": "Capture de MEDIC!, 15 sur 25",
-   "en": "MEDIC! screenshot, 15 of 25"
-  },
-  "medic-ecran-16": {
-   "fr": "Capture de MEDIC!, 16 sur 25",
-   "en": "MEDIC! screenshot, 16 of 25"
-  },
-  "medic-ecran-17": {
-   "fr": "Capture de MEDIC!, 17 sur 25",
-   "en": "MEDIC! screenshot, 17 of 25"
-  },
-  "medic-ecran-18": {
-   "fr": "Capture de MEDIC!, 18 sur 25",
-   "en": "MEDIC! screenshot, 18 of 25"
-  },
-  "medic-ecran-19": {
-   "fr": "Capture de MEDIC!, 19 sur 25",
-   "en": "MEDIC! screenshot, 19 of 25"
-  },
-  "medic-ecran-20": {
-   "fr": "Capture de MEDIC!, 20 sur 25",
-   "en": "MEDIC! screenshot, 20 of 25"
-  },
-  "medic-ecran-21": {
-   "fr": "Capture de MEDIC!, 21 sur 25",
-   "en": "MEDIC! screenshot, 21 of 25"
-  },
-  "medic-ecran-22": {
-   "fr": "Capture de MEDIC!, 22 sur 25",
-   "en": "MEDIC! screenshot, 22 of 25"
-  },
-  "medic-ecran-23": {
-   "fr": "Capture de MEDIC!, 23 sur 25",
-   "en": "MEDIC! screenshot, 23 of 25"
-  },
-  "medic-ecran-24": {
-   "fr": "Capture de MEDIC!, 24 sur 25",
-   "en": "MEDIC! screenshot, 24 of 25"
-  },
-  "medic-ecran-25": {
-   "fr": "Capture de MEDIC!, 25 sur 25",
-   "en": "MEDIC! screenshot, 25 of 25"
-  },
-  "medic-tutoriel-attente": {
-   "fr": "Les premiers niveaux de MEDIC!",
-   "en": "The first levels of MEDIC!"
-  },
-  "one-page": {
-   "fr": "Livre bleu à dorures, sous le titre « One Page Concept »",
-   "en": "Blue book with gold details, under the title “One Page Concept”"
-  },
-  "one-page-black-myth-wukong": {
-   "fr": "Mon analyse de Black Myth: Wukong en une page",
-   "en": "My one page analysis of Black Myth: Wukong"
-  },
-  "one-page-clair-obscur": {
-   "fr": "Mon analyse de Clair Obscur: Expedition 33 en une page",
-   "en": "My one page analysis of Clair Obscur: Expedition 33"
-  },
-  "one-page-cyberpunk-2077": {
-   "fr": "Mon analyse de Cyberpunk 2077 en une page",
-   "en": "My one page analysis of Cyberpunk 2077"
-  },
-  "one-page-dead-by-daylight": {
-   "fr": "Mon analyse de Dead by Daylight en une page",
-   "en": "My one page analysis of Dead by Daylight"
-  },
-  "one-page-elden-ring": {
-   "fr": "Mon analyse de Elden Ring en une page",
-   "en": "My one page analysis of Elden Ring"
-  },
-  "one-page-god-of-war-3": {
-   "fr": "Mon analyse de God of War III en une page",
-   "en": "My one page analysis of God of War III"
-  },
-  "one-page-gta": {
-   "fr": "Mon analyse de Grand Theft Auto en une page",
-   "en": "My one page analysis of Grand Theft Auto"
-  },
-  "one-page-hades": {
-   "fr": "Mon analyse de Hades en une page",
-   "en": "My one page analysis of Hades"
-  },
-  "one-page-outlast": {
-   "fr": "Mon analyse de Outlast en une page",
-   "en": "My one page analysis of Outlast"
-  },
-  "one-page-overland": {
-   "fr": "Mon analyse de Overland en une page",
-   "en": "My one page analysis of Overland"
-  },
-  "one-page-phasmophobia": {
-   "fr": "Mon analyse de Phasmophobia en une page",
-   "en": "My one page analysis of Phasmophobia"
-  },
-  "one-page-prototype-2": {
-   "fr": "Mon analyse de Prototype 2 en une page",
-   "en": "My one page analysis of Prototype 2"
-  },
-  "one-page-sekiro": {
-   "fr": "Mon analyse de Sekiro en une page",
-   "en": "My one page analysis of Sekiro"
-  },
-  "one-page-sifu": {
-   "fr": "Mon analyse de Sifu en une page",
-   "en": "My one page analysis of Sifu"
-  },
-  "one-page-terra-nil": {
-   "fr": "Mon analyse de Terra Nil en une page",
-   "en": "My one page analysis of Terra Nil"
-  },
-  "one-page-tick-tock-2": {
-   "fr": "Mon analyse de Tick Tock: A Tale for Two en une page",
-   "en": "My one page analysis of Tick Tock: A Tale for Two"
-  },
-  "pendu-partie": {
-   "fr": "Une partie du jeu du pendu : la potence à gauche, le mot caché et le clavier AZERTY à droite",
-   "en": "A hangman game: the gallows on the left, the hidden word and the AZERTY keyboard on the right"
-  },
-  "portal-2-chambre": {
-   "fr": "La salle de test vue de haut, dans l'éditeur de Portal 2",
-   "en": "The test room from above, in the Portal 2 editor"
-  },
-  "portal-2-partie-attente": {
-   "fr": "Résolution de ma salle de Portal 2",
-   "en": "Solving my Portal 2 room"
-  },
-  "portal-2-salle-attente": {
-   "fr": "La salle qui tourne dans l'éditeur",
-   "en": "The room turning in the editor"
-  },
-  "portrait": {
-   "fr": "Portrait de Stéphane Murça",
-   "en": "Portrait of Stéphane Murça"
-  },
-  "renards-doc-1": {
-   "fr": "Document FOXKYU, page « couverture »",
-   "en": "FOXKYU document, “cover” page"
-  },
-  "renards-doc-2": {
-   "fr": "Document FOXKYU, page « fiche du jeu »",
-   "en": "FOXKYU document, “game details” page"
-  },
-  "renards-doc-3": {
-   "fr": "Document FOXKYU, page « les 3C »",
-   "en": "FOXKYU document, “the 3C” page"
-  },
-  "renards-doc-4": {
-   "fr": "Document FOXKYU, page « USP »",
-   "en": "FOXKYU document, “USP” page"
-  },
-  "renards-doc-5": {
-   "fr": "Document FOXKYU, page « concept »",
-   "en": "FOXKYU document, “concept” page"
-  },
-  "renards-doc-6": {
-   "fr": "Document FOXKYU, page « boucle de gameplay »",
-   "en": "FOXKYU document, “gameplay loop” page"
-  },
-  "renards-duel": {
-   "fr": "Deux renards face à face, un ballon de volley entre eux",
-   "en": "Two foxes face to face, a volleyball between them"
-  },
-  "renards-prototype-attente": {
-   "fr": "Le prototype Unity : le terrain, le filet et le ballon",
-   "en": "The Unity prototype: the field, the net and the ball"
-  },
-  "renards-smash": {
-   "fr": "Un renard smashe au-dessus du filet, la trajectoire est tracée en bleu",
-   "en": "A fox smashes over the net, the path is drawn in blue"
-  },
-  "renards-visee": {
-   "fr": "Un renard frappe le ballon avec sa queue et vise un point au sol",
-   "en": "A fox hits the ball with its tail and aims at a spot on the ground"
-  },
-  "shadowaxe": {
-   "fr": "Visuel du serveur SHADOWAXE : une île flottante dans la brume, sous le titre du projet",
-   "en": "SHADOWAXE server artwork: a floating island in the mist, under the project title"
-  },
-  "shadowaxe-aventure": {
-   "fr": "Plan de l'aventure 1 : une île désertique vue du dessus, avec ses chemins et ses repères",
-   "en": "Map of adventure 1: a desert island seen from above, with its paths and landmarks"
-  },
-  "shadowaxe-carte": {
-   "fr": "Les cultures de la serre, sur une île du SkyBlock SHADOWAXE",
-   "en": "The crops in the greenhouse, on a SHADOWAXE SkyBlock island"
-  },
-  "shadowaxe-code": {
-   "fr": "Fichier YAML ouvert dans l'éditeur : le comportement d'un mob, ligne par ligne",
-   "en": "YAML file open in the editor: the behaviour of a mob, line by line"
-  },
-  "shadowaxe-coffre-attente": {
-   "fr": "Ouverture d'un coffre de quête, puis ses récompenses",
-   "en": "Opening a quest chest, then its rewards"
-  },
-  "shadowaxe-cycle": {
-   "fr": "Menu des quêtes quotidiennes de SHADOWAXE, avec ses coffres de récompense",
-   "en": "SHADOWAXE daily quests menu, with its reward chests"
-  },
-  "shadowaxe-doc-niveau": {
-   "fr": "Première page du document « LD - 1st Adventure »",
-   "en": "First page of the “LD - 1st Adventure” document"
-  },
-  "shadowaxe-figma": {
-   "fr": "Vue du fichier Figma : tous les menus du serveur, des quêtes à la boutique",
-   "en": "View of the Figma file: all the server menus, from quests to shop"
-  },
-  "shadowaxe-interface-attente": {
-   "fr": "Les nouveaux menus de SHADOWAXE en jeu",
-   "en": "The new SHADOWAXE menus in game"
-  },
-  "shadowaxe-mobs-1-attente": {
-   "fr": "Animation d'un mob de SHADOWAXE dans Blockbench, 1 sur 2",
-   "en": "Animating a SHADOWAXE mob in Blockbench, 1 of 2"
-  },
-  "shadowaxe-mobs-2-attente": {
-   "fr": "Animation des mobs de SHADOWAXE dans Blockbench, 2 sur 2",
-   "en": "Animating SHADOWAXE mobs in Blockbench, 2 of 2"
-  },
-  "shadowaxe-presentation-attente": {
-   "fr": "Présentation du serveur SHADOWAXE",
-   "en": "Presentation of the SHADOWAXE server"
-  },
-  "shadowaxe-schema": {
-   "fr": "Schéma du SkyBlock : agriculture, chasse, mine et pêche alimentent un même cycle de pièces et d'expérience",
-   "en": "SkyBlock diagram: farming, hunting, mining and fishing feed the same loop of coins and experience"
-  },
-  "speat-fighter": {
-   "fr": "Titre rose de Sp'eat Fighter entouré de quatre personnages en gelée colorée",
-   "en": "Pink Sp'eat Fighter title with four colourful jelly characters around it"
-  },
-  "speat-fighter-affiche": {
-   "fr": "Affiche de Sp'eat Fighter",
-   "en": "Sp'eat Fighter poster"
-  },
-  "speat-fighter-bande-annonce-attente": {
-   "fr": "Bande-annonce de Sp'eat Fighter",
-   "en": "Sp'eat Fighter trailer"
-  },
-  "speat-fighter-carte-1": {
-   "fr": "Arène orange de Sp'eat Fighter, vue entière",
-   "en": "Orange Sp'eat Fighter arena, full view"
-  },
-  "speat-fighter-carte-2": {
-   "fr": "Arène bleue de Sp'eat Fighter, vue entière",
-   "en": "Blue Sp'eat Fighter arena, full view"
-  },
-  "speat-fighter-carte-3": {
-   "fr": "Arène violette de Sp'eat Fighter, vue entière",
-   "en": "Purple Sp'eat Fighter arena, full view"
-  },
-  "speat-fighter-carte-4": {
-   "fr": "Arène verte de Sp'eat Fighter, vue entière",
-   "en": "Green Sp'eat Fighter arena, full view"
-  },
-  "speat-fighter-charge-attente": {
-   "fr": "Une charge qui détruit les blocs",
-   "en": "A dash that breaks the blocks"
-  },
-  "speat-fighter-doc-apercu": {
-   "fr": "Première page du Game Overview de Sp'eat Fighter",
-   "en": "First page of the Sp'eat Fighter Game Overview"
-  },
-  "speat-fighter-doc-mouvement": {
-   "fr": "Première page du Creative Brief sur le déplacement",
-   "en": "First page of the movement Creative Brief"
-  },
-  "speat-fighter-doc-rgd": {
-   "fr": "Tableau RGD de Sp'eat Fighter : gameplay, mécaniques, compétences, touches et buts",
-   "en": "Sp'eat Fighter RGD sheet: gameplay, mechanics, skills, inputs and goals"
-  },
-  "speat-fighter-doc-tir": {
-   "fr": "Première page du Creative Brief sur le tir",
-   "en": "First page of the shot Creative Brief"
-  },
-  "speat-fighter-manger-attente": {
-   "fr": "La gelée mange un bloc",
-   "en": "The jelly eats a block"
-  },
-  "speat-fighter-rebond-attente": {
-   "fr": "Un tir qui rebondit",
-   "en": "A bouncing shot"
-  },
-  "speat-fighter-tirer-attente": {
-   "fr": "La gelée tire",
-   "en": "The jelly shoots"
-  },
-  "sunseth": {
-   "fr": "Bannière de SunSeth : le soleil, la lune et le titre du jeu",
-   "en": "SunSeth banner: the sun, the moon and the game title"
-  },
-  "sunseth-affiche": {
-   "fr": "Affiche de SunSeth : Râ debout sur sa barque, devant une voile blanche",
-   "en": "SunSeth poster: Râ standing on his boat, in front of a white sail"
-  },
-  "sunseth-concept": {
-   "fr": "Recherche graphique pour l'Égypte de SunSeth",
-   "en": "Concept art for the Egypt of SunSeth"
-  },
-  "sunseth-doc-apercu": {
-   "fr": "Première page du Game Overview de SunSeth",
-   "en": "First page of the SunSeth Game Overview"
-  },
-  "sunseth-ihm": {
-   "fr": "Interface de jeu de SunSeth",
-   "en": "SunSeth game interface"
-  },
-  "sunseth-jour": {
-   "fr": "Niveau de jour de SunSeth",
-   "en": "SunSeth day level"
-  },
-  "sunseth-manette-attente": {
-   "fr": "La manette de SunSeth, en plâtre et en sable",
-   "en": "The SunSeth controller, made of plaster and sand"
-  },
-  "sunseth-nuit": {
-   "fr": "Niveau de nuit de SunSeth",
-   "en": "SunSeth night level"
-  },
-  "sunseth-partie-attente": {
-   "fr": "Une partie de SunSeth",
-   "en": "A game of SunSeth"
-  },
-  "sunseth-presentation-attente": {
-   "fr": "SunSeth joué avec sa manette",
-   "en": "SunSeth played with its controller"
-  },
-  "tests": {
-   "fr": "Organigramme du gameplay de Stardew Valley, tracé en blanc sur noir",
-   "en": "Flowchart of the Stardew Valley gameplay, drawn in white on black"
-  },
-  "tests-carte": {
-   "fr": "Dos de carte bleu nuit et or, pour le concept de jeu de cartes",
-   "en": "Midnight blue and gold card back, for the card game concept"
-  },
-  "tests-cube": {
-   "fr": "Cube violet bordé de vert, avatar du concept Geometric Battles",
-   "en": "Purple cube with a green border, avatar of the Geometric Battles concept"
-  },
-  "tests-doc-cartes": {
-   "fr": "Première page du document « Geometric Battles »",
-   "en": "First page of the “Geometric Battles” document"
-  },
-  "tests-doc-donjon": {
-   "fr": "Première page du document « LD of the Hyrule Castle Dungeon »",
-   "en": "First page of the “LD of the Hyrule Castle Dungeon” document"
-  },
-  "tests-reponses-1": {
-   "fr": "Réponses écrites au test du jour 3, page 1",
-   "en": "Written answers to the day 3 test, page 1"
-  },
-  "tests-reponses-2": {
-   "fr": "Réponses écrites au test du jour 3, page 2",
-   "en": "Written answers to the day 3 test, page 2"
-  },
-  "tests-trooper": {
-   "fr": "Soldat en armure en pixel art, ennemi du donjon",
-   "en": "Pixel art soldier in armour, an enemy of the dungeon"
-  },
-  "ventes-architecture": {
-   "fr": "Schéma du projet : 3 fichiers CSV, un conteneur Python, un volume partagé et un conteneur SQLite, réunis par Docker Compose",
-   "en": "Project diagram: 3 CSV files, a Python container, a shared volume and a SQLite container, run by Docker Compose"
-  },
-  "ventes-modele": {
-   "fr": "Modèle de données de ventes.db : les tables magasins, produits, ventes et resultats_analyses, avec leurs clés",
-   "en": "Data model of ventes.db: the magasins, produits, ventes and resultats_analyses tables, with their keys"
-  },
-  "wacky-battles": {
-   "fr": "Visuel de Wacky Battles : une mêlée de héros et de monstres de dessin animé",
-   "en": "Wacky Battles artwork: a brawl of cartoon heroes and monsters"
-  },
-  "wacky-battles-bande-annonce-attente": {
-   "fr": "Bande-annonce de Wacky Battles",
-   "en": "Wacky Battles trailer"
-  },
-  "wacky-battles-maquette": {
-   "fr": "Montage de visuels de Wacky Battles et de PopScreen Games",
-   "en": "Collage of Wacky Battles and PopScreen Games artwork"
-  },
-  "wacky-battles-one-page": {
-   "fr": "Concept en une page de Wacky Battles : pitch, piliers, mécaniques et mini-jeux",
-   "en": "One page concept of Wacky Battles: pitch, pillars, mechanics and mini-games"
-  },
-  "youtube-architecture": {
-   "fr": "Schéma du pipeline YouTube Trending : l'API YouTube, puis les couches Bronze, Silver et Gold sur AWS, un contrôle qualité et des requêtes Athena",
-   "en": "YouTube Trending pipeline diagram: the YouTube API, then the Bronze, Silver and Gold layers on AWS, a quality check and Athena queries"
+  "source": "Descriptions écrites en regardant chaque fichier original",
+  "alt": {
+    "amv": {
+      "fr": "Tunnel et voie ferrée vus à travers un objectif, sous le titre « Video Editor | AMV »",
+      "en": "Tunnel and railway seen through a lens, under the title “Video Editor | AMV”"
+    },
+    "amv-pingouin-attente": {
+      "fr": "Un pingouin animé sur Photoshop",
+      "en": "A penguin animated in Photoshop"
+    },
+    "amv-zom100-attente": {
+      "fr": "Mon AMV sur ZOM 100",
+      "en": "My ZOM 100 AMV"
+    },
+    "clean-history": {
+      "fr": "Villa romaine de Clean History : colonnes, étendards rouges et bassin au centre",
+      "en": "Roman villa from Clean History: columns, red banners and a central pool"
+    },
+    "clean-history-affiche": {
+      "fr": "Affiche de Clean History : un Romain en toge devant un trône, mention « Selected at Laval Virtual »",
+      "en": "Clean History poster: a Roman in a toga in front of a throne, with the words “Selected at Laval Virtual”"
+    },
+    "clean-history-ancien-attente": {
+      "fr": "Clean History, l'ancien concept",
+      "en": "Clean History, the old concept"
+    },
+    "clean-history-doc-apercu": {
+      "fr": "Première page du Game Overview de Clean History",
+      "en": "First page of the Clean History Game Overview"
+    },
+    "clean-history-doc-cb": {
+      "fr": "Première page du Creative Brief « La physique goofy »",
+      "en": "First page of the “La physique goofy” Creative Brief"
+    },
+    "clean-history-doc-rcp": {
+      "fr": "Tableau RCP de Clean History : l'expérience de jeu, puis les conditions de temps et d'espace",
+      "en": "Clean History RCP sheet: the game experience, then the time and space conditions"
+    },
+    "clean-history-gameplay-attente": {
+      "fr": "Clean History, le nouveau gameplay",
+      "en": "Clean History, the new gameplay"
+    },
+    "clean-history-last-shift-attente": {
+      "fr": "Clean History : The Last Shift, gameplay",
+      "en": "Clean History: The Last Shift, gameplay"
+    },
+    "clean-history-lieu-1": {
+      "fr": "Niveau de Clean History : hall de la villa, avec ses étendards rouges",
+      "en": "Clean History level: villa hall, with its red banners"
+    },
+    "clean-history-lieu-10": {
+      "fr": "Clean History en jeu : le seau, le balai et la scène à nettoyer, à l'entrée de la villa",
+      "en": "Clean History in game: the bucket, the mop and the scene to clean, at the villa entrance"
+    },
+    "clean-history-lieu-2": {
+      "fr": "Niveau de Clean History : jardin intérieur et sa fontaine",
+      "en": "Clean History level: inner garden and its fountain"
+    },
+    "clean-history-lieu-3": {
+      "fr": "Niveau de Clean History : cour avec fontaine, statue et olivier",
+      "en": "Clean History level: courtyard with fountain, statue and olive tree"
+    },
+    "clean-history-lieu-4": {
+      "fr": "Niveau de Clean History : salle du bassin et ses banquettes",
+      "en": "Clean History level: pool room and its couches"
+    },
+    "clean-history-lieu-5": {
+      "fr": "Niveau de Clean History : salle rouge avec un lustre et des statues",
+      "en": "Clean History level: red room with a chandelier and statues"
+    },
+    "clean-history-lieu-6": {
+      "fr": "Niveau de Clean History : hémicycle de marbre et ses gradins",
+      "en": "Clean History level: marble hemicycle and its steps"
+    },
+    "clean-history-lieu-7": {
+      "fr": "Niveau de Clean History : entrée de la villa, sous les poutres",
+      "en": "Clean History level: villa entrance, under the beams"
+    },
+    "clean-history-lieu-8": {
+      "fr": "Niveau de Clean History : coupole de verre, statues et braseros",
+      "en": "Clean History level: glass dome, statues and braziers"
+    },
+    "clean-history-lieu-9": {
+      "fr": "Clean History en jeu : la pelle creuse la terre du jardin",
+      "en": "Clean History in game: the shovel digs the garden soil"
+    },
+    "clean-history-one-page": {
+      "fr": "Concept en une page de Clean History : pitch, piliers, mécaniques et objectifs",
+      "en": "One page concept of Clean History: pitch, pillars, mechanics and goals"
+    },
+    "cod-bo3-carte": {
+      "fr": "Un joueur vise un couloir de ma carte sous-marine",
+      "en": "A player aims down a corridor of my underwater map"
+    },
+    "cod-bo3-doc": {
+      "fr": "Première page du document « Underwater, Unknown 2070 »",
+      "en": "First page of the “Underwater, Unknown 2070” document"
+    },
+    "cod-bo3-partie-attente": {
+      "fr": "Partie sur ma carte sous-marine",
+      "en": "Match on my underwater map"
+    },
+    "cod-bo3-tir-attente": {
+      "fr": "Échange de tirs sur ma carte",
+      "en": "Shoot-out on my map"
+    },
+    "control-1": {
+      "fr": "Étude de Control annotée : le premier hall, les lignes qui guident le regard",
+      "en": "Annotated study of Control: the first hall, the lines that guide the eye"
+    },
+    "control-2": {
+      "fr": "Étude de Control annotée : une porte fermée que l'on croit ouverte",
+      "en": "Annotated study of Control: a closed door that looks open"
+    },
+    "control-3": {
+      "fr": "Étude de Control annotée : le parcours d'apprentissage : sauter, grimper, combattre",
+      "en": "Annotated study of Control: the learning path: jump, climb, fight"
+    },
+    "control-4": {
+      "fr": "Étude de Control annotée : une arène, ses abris et ses points d'apparition",
+      "en": "Annotated study of Control: an arena, its covers and its spawn points"
+    },
+    "control-5": {
+      "fr": "Étude de Control annotée : le rouge annonce le danger",
+      "en": "Annotated study of Control: red announces danger"
+    },
+    "control-6": {
+      "fr": "Étude de Control annotée : l'entrée dans l'arène",
+      "en": "Annotated study of Control: the way into the arena"
+    },
+    "control-7": {
+      "fr": "Étude de Control annotée : un personnage flottant, difficile à comprendre",
+      "en": "Annotated study of Control: a floating character, hard to understand"
+    },
+    "control-8": {
+      "fr": "Étude de Control annotée : les chemins autour d'un adversaire",
+      "en": "Annotated study of Control: the paths around an opponent"
+    },
+    "control-9": {
+      "fr": "Étude de Control annotée : une nouvelle capacité, au bon moment",
+      "en": "Annotated study of Control: a new ability, at the right moment"
+    },
+    "criptic": {
+      "fr": "Titre CRYPTIC en blanc, un homme et sa lampe torche, devant une crypte en ruine",
+      "en": "CRYPTIC title in white, a man and his flashlight, in front of a ruined crypt"
+    },
+    "criptic-boucle-1-attente": {
+      "fr": "CriptIc : la fuite dans la crypte",
+      "en": "CriptIc: running through the crypt"
+    },
+    "criptic-boucle-2-attente": {
+      "fr": "CriptIc : la lampe torche dans le noir",
+      "en": "CriptIc: the flashlight in the dark"
+    },
+    "criptic-boucle-3-attente": {
+      "fr": "CriptIc : la lampe repousse le monstre",
+      "en": "CriptIc: the flashlight pushes the monster back"
+    },
+    "criptic-doc-apercu": {
+      "fr": "Première page du Game Overview de CriptIc",
+      "en": "First page of the CriptIc Game Overview"
+    },
+    "criptic-jeu-1": {
+      "fr": "CriptIc en jeu : bureau éclairé par la lampe torche",
+      "en": "CriptIc in game: desk lit by the flashlight"
+    },
+    "criptic-jeu-10": {
+      "fr": "CriptIc en jeu : une trappe ouverte dans le sol, une torche au fond",
+      "en": "CriptIc in game: an open hatch in the floor, a torch at the back"
+    },
+    "criptic-jeu-11": {
+      "fr": "CriptIc en jeu : la lampe éclaire le sol de la crypte",
+      "en": "CriptIc in game: the flashlight lights the floor of the crypt"
+    },
+    "criptic-jeu-12": {
+      "fr": "CriptIc en jeu : une dalle ronde au sol, devant une table de pierre",
+      "en": "CriptIc in game: a round slab on the floor, in front of a stone table"
+    },
+    "criptic-jeu-2": {
+      "fr": "CriptIc en jeu : énigme gravée sur un mur",
+      "en": "CriptIc in game: riddle carved on a wall"
+    },
+    "criptic-jeu-3": {
+      "fr": "CriptIc en jeu : le monstre surpris par la lampe",
+      "en": "CriptIc in game: the monster caught by the flashlight"
+    },
+    "criptic-jeu-4": {
+      "fr": "CriptIc en jeu : le monstre dans un couloir",
+      "en": "CriptIc in game: the monster in a corridor"
+    },
+    "criptic-jeu-5": {
+      "fr": "CriptIc en jeu : énigme des dalles rouges et vertes",
+      "en": "CriptIc in game: red and green tile riddle"
+    },
+    "criptic-jeu-6": {
+      "fr": "CriptIc en jeu : couloir en ruine",
+      "en": "CriptIc in game: ruined corridor"
+    },
+    "criptic-jeu-7": {
+      "fr": "CriptIc en jeu : le monstre face à la lampe, au bout du couloir",
+      "en": "CriptIc in game: the monster facing the flashlight, at the end of the corridor"
+    },
+    "criptic-jeu-8": {
+      "fr": "CriptIc en jeu : un signe jaune lumineux sur un mur",
+      "en": "CriptIc in game: a bright yellow sign on a wall"
+    },
+    "criptic-jeu-9": {
+      "fr": "CriptIc en jeu : un signe rouge lumineux au-dessus d'un tas d'os",
+      "en": "CriptIc in game: a bright red sign above a pile of bones"
+    },
+    "criptic-monstre": {
+      "fr": "Le monstre de CriptIc, un œil jaune sur une peau craquelée",
+      "en": "The CriptIc monster, a yellow eye on cracked skin"
+    },
+    "criptic-note-1": {
+      "fr": "Note manuscrite trouvée dans la crypte, 1 sur 5",
+      "en": "Handwritten note found in the crypt, 1 of 5"
+    },
+    "criptic-note-2": {
+      "fr": "Note manuscrite trouvée dans la crypte, 2 sur 5",
+      "en": "Handwritten note found in the crypt, 2 of 5"
+    },
+    "criptic-note-3": {
+      "fr": "Note manuscrite trouvée dans la crypte, 3 sur 5",
+      "en": "Handwritten note found in the crypt, 3 of 5"
+    },
+    "criptic-note-4": {
+      "fr": "Note manuscrite trouvée dans la crypte, 4 sur 5",
+      "en": "Handwritten note found in the crypt, 4 of 5"
+    },
+    "criptic-note-5": {
+      "fr": "Note manuscrite trouvée dans la crypte, 5 sur 5",
+      "en": "Handwritten note found in the crypt, 5 of 5"
+    },
+    "criptic-partie-attente": {
+      "fr": "Une partie de CriptIc",
+      "en": "A game of CriptIc"
+    },
+    "criptic-plan": {
+      "fr": "Plan de la crypte : des couloirs blancs autour de la salle des énigmes, en vert",
+      "en": "Map of the crypt: white corridors around the riddle room, in green"
+    },
+    "cv-banniere-data": {
+      "fr": "Bannière illustrée « DATA ENGINEER »",
+      "en": "Illustrated banner “DATA ENGINEER”"
+    },
+    "cv-banniere-jeu": {
+      "fr": "Bannière illustrée « Game Design »",
+      "en": "Illustrated banner “Game Design”"
+    },
+    "cv-data-engineer": {
+      "fr": "CV de Stéphane Murça, Data Engineer, une page",
+      "en": "CV of Stéphane Murça, Data Engineer, one page, in French"
+    },
+    "cv-game-designer": {
+      "fr": "CV de Stéphane Murça, Game/Level Designer, une page",
+      "en": "CV of Stéphane Murça, Game/Level Designer, one page, in French"
+    },
+    "emergence": {
+      "fr": "Panneau de bois « The Emergence VR » sur fond de tuyaux, mention « Selected at Laval Virtual »",
+      "en": "Wooden sign “The Emergence VR” in front of pipes, with the words “Selected at Laval Virtual”"
+    },
+    "emergence-bande-annonce-attente": {
+      "fr": "Bande-annonce de The Emergence VR",
+      "en": "The Emergence VR trailer"
+    },
+    "emergence-explications-attente": {
+      "fr": "The Emergence VR, le jeu expliqué",
+      "en": "The Emergence VR, the game explained"
+    },
+    "emergence-one-page": {
+      "fr": "Concept en une page de The Emergence VR",
+      "en": "One page concept of The Emergence VR"
+    },
+    "far-cry-boucle-attente": {
+      "fr": "Approche discrète dans la forêt, l'arc à la main",
+      "en": "Quiet approach through the forest, bow in hand"
+    },
+    "far-cry-couverture": {
+      "fr": "Partie sur mon niveau de Far Cry 5",
+      "en": "Game on my Far Cry 5 level"
+    },
+    "far-cry-partie-attente": {
+      "fr": "Partie sur mon niveau de Far Cry 5",
+      "en": "Game on my Far Cry 5 level"
+    },
+    "foxkyu-couverture": {
+      "fr": "Document FOXKYU, page « couverture »",
+      "en": "FOXKYU document, “cover” page"
+    },
+    "hades-asphodel-attente": {
+      "fr": "Construction du niveau Asphodel, étape par étape",
+      "en": "Building the Asphodel level, step by step"
+    },
+    "hades-carte": {
+      "fr": "Le personnage traverse le niveau en monde ouvert",
+      "en": "The character walks through the open world level"
+    },
+    "hades-doc": {
+      "fr": "Première page du document « Zagreus Ascension »",
+      "en": "First page of the “Zagreus Ascension” document"
+    },
+    "hades-parcours-attente": {
+      "fr": "Parcours du block out Hadès en monde ouvert",
+      "en": "Walkthrough of the Hades open world block out"
+    },
+    "medic": {
+      "fr": "Titre rouge MEDIC! au-dessus d'un petit soldat médecin masqué, des silhouettes aux yeux rouges derrière lui",
+      "en": "Red MEDIC! title above a small masked army doctor, with red-eyed figures behind him"
+    },
+    "medic-affiche": {
+      "fr": "Affiche de MEDIC!",
+      "en": "MEDIC! poster"
+    },
+    "medic-bande-annonce-attente": {
+      "fr": "Bande-annonce de MEDIC!",
+      "en": "MEDIC! trailer"
+    },
+    "medic-doc-apercu": {
+      "fr": "Première page du Game Overview de MEDIC!",
+      "en": "First page of the MEDIC! Game Overview"
+    },
+    "medic-ecran-01": {
+      "fr": "Capture de MEDIC!, 1 sur 25",
+      "en": "MEDIC! screenshot, 1 of 25"
+    },
+    "medic-ecran-02": {
+      "fr": "Capture de MEDIC!, 2 sur 25",
+      "en": "MEDIC! screenshot, 2 of 25"
+    },
+    "medic-ecran-03": {
+      "fr": "Capture de MEDIC!, 3 sur 25",
+      "en": "MEDIC! screenshot, 3 of 25"
+    },
+    "medic-ecran-04": {
+      "fr": "Capture de MEDIC!, 4 sur 25",
+      "en": "MEDIC! screenshot, 4 of 25"
+    },
+    "medic-ecran-05": {
+      "fr": "Capture de MEDIC!, 5 sur 25",
+      "en": "MEDIC! screenshot, 5 of 25"
+    },
+    "medic-ecran-06": {
+      "fr": "Capture de MEDIC!, 6 sur 25",
+      "en": "MEDIC! screenshot, 6 of 25"
+    },
+    "medic-ecran-07": {
+      "fr": "Capture de MEDIC!, 7 sur 25",
+      "en": "MEDIC! screenshot, 7 of 25"
+    },
+    "medic-ecran-08": {
+      "fr": "Capture de MEDIC!, 8 sur 25",
+      "en": "MEDIC! screenshot, 8 of 25"
+    },
+    "medic-ecran-09": {
+      "fr": "Capture de MEDIC!, 9 sur 25",
+      "en": "MEDIC! screenshot, 9 of 25"
+    },
+    "medic-ecran-10": {
+      "fr": "Capture de MEDIC!, 10 sur 25",
+      "en": "MEDIC! screenshot, 10 of 25"
+    },
+    "medic-ecran-11": {
+      "fr": "Capture de MEDIC!, 11 sur 25",
+      "en": "MEDIC! screenshot, 11 of 25"
+    },
+    "medic-ecran-12": {
+      "fr": "Capture de MEDIC!, 12 sur 25",
+      "en": "MEDIC! screenshot, 12 of 25"
+    },
+    "medic-ecran-13": {
+      "fr": "Capture de MEDIC!, 13 sur 25",
+      "en": "MEDIC! screenshot, 13 of 25"
+    },
+    "medic-ecran-14": {
+      "fr": "Capture de MEDIC!, 14 sur 25",
+      "en": "MEDIC! screenshot, 14 of 25"
+    },
+    "medic-ecran-15": {
+      "fr": "Capture de MEDIC!, 15 sur 25",
+      "en": "MEDIC! screenshot, 15 of 25"
+    },
+    "medic-ecran-16": {
+      "fr": "Capture de MEDIC!, 16 sur 25",
+      "en": "MEDIC! screenshot, 16 of 25"
+    },
+    "medic-ecran-17": {
+      "fr": "Capture de MEDIC!, 17 sur 25",
+      "en": "MEDIC! screenshot, 17 of 25"
+    },
+    "medic-ecran-18": {
+      "fr": "Capture de MEDIC!, 18 sur 25",
+      "en": "MEDIC! screenshot, 18 of 25"
+    },
+    "medic-ecran-19": {
+      "fr": "Capture de MEDIC!, 19 sur 25",
+      "en": "MEDIC! screenshot, 19 of 25"
+    },
+    "medic-ecran-20": {
+      "fr": "Capture de MEDIC!, 20 sur 25",
+      "en": "MEDIC! screenshot, 20 of 25"
+    },
+    "medic-ecran-21": {
+      "fr": "Capture de MEDIC!, 21 sur 25",
+      "en": "MEDIC! screenshot, 21 of 25"
+    },
+    "medic-ecran-22": {
+      "fr": "Capture de MEDIC!, 22 sur 25",
+      "en": "MEDIC! screenshot, 22 of 25"
+    },
+    "medic-ecran-23": {
+      "fr": "Capture de MEDIC!, 23 sur 25",
+      "en": "MEDIC! screenshot, 23 of 25"
+    },
+    "medic-ecran-24": {
+      "fr": "Capture de MEDIC!, 24 sur 25",
+      "en": "MEDIC! screenshot, 24 of 25"
+    },
+    "medic-ecran-25": {
+      "fr": "Capture de MEDIC!, 25 sur 25",
+      "en": "MEDIC! screenshot, 25 of 25"
+    },
+    "medic-niveaux": {
+      "fr": "Trois niveaux de MEDIC! côte à côte, vus du dessus",
+      "en": "Three MEDIC! levels side by side, seen from above"
+    },
+    "medic-tutoriel-attente": {
+      "fr": "Les premiers niveaux de MEDIC!",
+      "en": "The first levels of MEDIC!"
+    },
+    "one-page": {
+      "fr": "Livre bleu à dorures, sous le titre « One Page Concept »",
+      "en": "Blue book with gold details, under the title “One Page Concept”"
+    },
+    "one-page-black-myth-wukong": {
+      "fr": "Mon analyse de Black Myth: Wukong en une page",
+      "en": "My one page analysis of Black Myth: Wukong"
+    },
+    "one-page-clair-obscur": {
+      "fr": "Mon analyse de Clair Obscur: Expedition 33 en une page",
+      "en": "My one page analysis of Clair Obscur: Expedition 33"
+    },
+    "one-page-cyberpunk-2077": {
+      "fr": "Mon analyse de Cyberpunk 2077 en une page",
+      "en": "My one page analysis of Cyberpunk 2077"
+    },
+    "one-page-dead-by-daylight": {
+      "fr": "Mon analyse de Dead by Daylight en une page",
+      "en": "My one page analysis of Dead by Daylight"
+    },
+    "one-page-elden-ring": {
+      "fr": "Mon analyse de Elden Ring en une page",
+      "en": "My one page analysis of Elden Ring"
+    },
+    "one-page-god-of-war-3": {
+      "fr": "Mon analyse de God of War III en une page",
+      "en": "My one page analysis of God of War III"
+    },
+    "one-page-gta": {
+      "fr": "Mon analyse de Grand Theft Auto en une page",
+      "en": "My one page analysis of Grand Theft Auto"
+    },
+    "one-page-hades": {
+      "fr": "Mon analyse de Hades en une page",
+      "en": "My one page analysis of Hades"
+    },
+    "one-page-outlast": {
+      "fr": "Mon analyse de Outlast en une page",
+      "en": "My one page analysis of Outlast"
+    },
+    "one-page-overland": {
+      "fr": "Mon analyse de Overland en une page",
+      "en": "My one page analysis of Overland"
+    },
+    "one-page-phasmophobia": {
+      "fr": "Mon analyse de Phasmophobia en une page",
+      "en": "My one page analysis of Phasmophobia"
+    },
+    "one-page-prototype-2": {
+      "fr": "Mon analyse de Prototype 2 en une page",
+      "en": "My one page analysis of Prototype 2"
+    },
+    "one-page-sekiro": {
+      "fr": "Mon analyse de Sekiro en une page",
+      "en": "My one page analysis of Sekiro"
+    },
+    "one-page-sifu": {
+      "fr": "Mon analyse de Sifu en une page",
+      "en": "My one page analysis of Sifu"
+    },
+    "one-page-terra-nil": {
+      "fr": "Mon analyse de Terra Nil en une page",
+      "en": "My one page analysis of Terra Nil"
+    },
+    "one-page-tick-tock-2": {
+      "fr": "Mon analyse de Tick Tock: A Tale for Two en une page",
+      "en": "My one page analysis of Tick Tock: A Tale for Two"
+    },
+    "pendu-partie": {
+      "fr": "Une partie du jeu du pendu : la potence à gauche, le mot caché et le clavier AZERTY à droite",
+      "en": "A hangman game: the gallows on the left, the hidden word and the AZERTY keyboard on the right"
+    },
+    "portal-2-chambre": {
+      "fr": "La salle de test vue de haut, dans l'éditeur de Portal 2",
+      "en": "The test room from above, in the Portal 2 editor"
+    },
+    "portal-2-partie-attente": {
+      "fr": "Résolution de ma salle de Portal 2",
+      "en": "Solving my Portal 2 room"
+    },
+    "portal-2-salle-attente": {
+      "fr": "La salle qui tourne dans l'éditeur",
+      "en": "The room turning in the editor"
+    },
+    "portrait": {
+      "fr": "Portrait de Stéphane Murça",
+      "en": "Portrait of Stéphane Murça"
+    },
+    "renards-doc-1": {
+      "fr": "Document FOXKYU, page « couverture »",
+      "en": "FOXKYU document, “cover” page"
+    },
+    "renards-doc-2": {
+      "fr": "Document FOXKYU, page « fiche du jeu »",
+      "en": "FOXKYU document, “game details” page"
+    },
+    "renards-doc-3": {
+      "fr": "Document FOXKYU, page « les 3C »",
+      "en": "FOXKYU document, “the 3C” page"
+    },
+    "renards-doc-4": {
+      "fr": "Document FOXKYU, page « USP »",
+      "en": "FOXKYU document, “USP” page"
+    },
+    "renards-doc-5": {
+      "fr": "Document FOXKYU, page « concept »",
+      "en": "FOXKYU document, “concept” page"
+    },
+    "renards-doc-6": {
+      "fr": "Document FOXKYU, page « boucle de gameplay »",
+      "en": "FOXKYU document, “gameplay loop” page"
+    },
+    "renards-duel": {
+      "fr": "Deux renards face à face, un ballon de volley entre eux",
+      "en": "Two foxes face to face, a volleyball between them"
+    },
+    "renards-prototype-attente": {
+      "fr": "Le prototype Unity : le terrain, le filet et le ballon",
+      "en": "The Unity prototype: the field, the net and the ball"
+    },
+    "renards-smash": {
+      "fr": "Un renard smashe au-dessus du filet, la trajectoire est tracée en bleu",
+      "en": "A fox smashes over the net, the path is drawn in blue"
+    },
+    "renards-visee": {
+      "fr": "Un renard frappe le ballon avec sa queue et vise un point au sol",
+      "en": "A fox hits the ball with its tail and aims at a spot on the ground"
+    },
+    "shadowaxe": {
+      "fr": "Visuel du serveur SHADOWAXE : une île flottante dans la brume, sous le titre du projet",
+      "en": "SHADOWAXE server artwork: a floating island in the mist, under the project title"
+    },
+    "shadowaxe-aventure": {
+      "fr": "Plan de l'aventure 1 : une île désertique vue du dessus, avec ses chemins et ses repères",
+      "en": "Map of adventure 1: a desert island seen from above, with its paths and landmarks"
+    },
+    "shadowaxe-carte": {
+      "fr": "Les cultures de la serre, sur une île du SkyBlock SHADOWAXE",
+      "en": "The crops in the greenhouse, on a SHADOWAXE SkyBlock island"
+    },
+    "shadowaxe-code": {
+      "fr": "Fichier YAML ouvert dans l'éditeur : le comportement d'un mob, ligne par ligne",
+      "en": "YAML file open in the editor: the behaviour of a mob, line by line"
+    },
+    "shadowaxe-coffre-attente": {
+      "fr": "Ouverture d'un coffre de quête, puis ses récompenses",
+      "en": "Opening a quest chest, then its rewards"
+    },
+    "shadowaxe-cycle": {
+      "fr": "Menu des quêtes quotidiennes de SHADOWAXE, avec ses coffres de récompense",
+      "en": "SHADOWAXE daily quests menu, with its reward chests"
+    },
+    "shadowaxe-doc-niveau": {
+      "fr": "Première page du document « LD - 1st Adventure »",
+      "en": "First page of the “LD - 1st Adventure” document"
+    },
+    "shadowaxe-figma": {
+      "fr": "Vue du fichier Figma : tous les menus du serveur, des quêtes à la boutique",
+      "en": "View of the Figma file: all the server menus, from quests to shop"
+    },
+    "shadowaxe-interface-attente": {
+      "fr": "Les nouveaux menus de SHADOWAXE en jeu",
+      "en": "The new SHADOWAXE menus in game"
+    },
+    "shadowaxe-mobs-1-attente": {
+      "fr": "Animation d'un mob de SHADOWAXE dans Blockbench, 1 sur 2",
+      "en": "Animating a SHADOWAXE mob in Blockbench, 1 of 2"
+    },
+    "shadowaxe-mobs-2-attente": {
+      "fr": "Animation des mobs de SHADOWAXE dans Blockbench, 2 sur 2",
+      "en": "Animating SHADOWAXE mobs in Blockbench, 2 of 2"
+    },
+    "shadowaxe-presentation-attente": {
+      "fr": "Présentation du serveur SHADOWAXE",
+      "en": "Presentation of the SHADOWAXE server"
+    },
+    "shadowaxe-schema": {
+      "fr": "Schéma du SkyBlock : agriculture, chasse, mine et pêche alimentent un même cycle de pièces et d'expérience",
+      "en": "SkyBlock diagram: farming, hunting, mining and fishing feed the same loop of coins and experience"
+    },
+    "speat-fighter": {
+      "fr": "Titre rose de Sp'eat Fighter entouré de quatre personnages en gelée colorée",
+      "en": "Pink Sp'eat Fighter title with four colourful jelly characters around it"
+    },
+    "speat-fighter-affiche": {
+      "fr": "Affiche de Sp'eat Fighter",
+      "en": "Sp'eat Fighter poster"
+    },
+    "speat-fighter-bande-annonce-attente": {
+      "fr": "Bande-annonce de Sp'eat Fighter",
+      "en": "Sp'eat Fighter trailer"
+    },
+    "speat-fighter-carte-1": {
+      "fr": "Arène orange de Sp'eat Fighter, vue entière",
+      "en": "Orange Sp'eat Fighter arena, full view"
+    },
+    "speat-fighter-carte-2": {
+      "fr": "Arène bleue de Sp'eat Fighter, vue entière",
+      "en": "Blue Sp'eat Fighter arena, full view"
+    },
+    "speat-fighter-carte-3": {
+      "fr": "Arène violette de Sp'eat Fighter, vue entière",
+      "en": "Purple Sp'eat Fighter arena, full view"
+    },
+    "speat-fighter-carte-4": {
+      "fr": "Arène verte de Sp'eat Fighter, vue entière",
+      "en": "Green Sp'eat Fighter arena, full view"
+    },
+    "speat-fighter-charge-attente": {
+      "fr": "Une charge qui détruit les blocs",
+      "en": "A dash that breaks the blocks"
+    },
+    "speat-fighter-couverture": {
+      "fr": "Couverture de Sp'eat Fighter : deux duos de gelées face à face, autour du mot « VS »",
+      "en": "Sp'eat Fighter cover: two pairs of jellies face to face, around the word “VS”"
+    },
+    "speat-fighter-deplacement-attente": {
+      "fr": "Les gelées se déplacent dans l'arène bleue",
+      "en": "The jellies move around the blue arena"
+    },
+    "speat-fighter-doc-apercu": {
+      "fr": "Première page du Game Overview de Sp'eat Fighter",
+      "en": "First page of the Sp'eat Fighter Game Overview"
+    },
+    "speat-fighter-doc-mouvement": {
+      "fr": "Première page du Creative Brief sur le déplacement",
+      "en": "First page of the movement Creative Brief"
+    },
+    "speat-fighter-doc-rgd": {
+      "fr": "Tableau RGD de Sp'eat Fighter : gameplay, mécaniques, compétences, touches et buts",
+      "en": "Sp'eat Fighter RGD sheet: gameplay, mechanics, skills, inputs and goals"
+    },
+    "speat-fighter-doc-tir": {
+      "fr": "Première page du Creative Brief sur le tir",
+      "en": "First page of the shot Creative Brief"
+    },
+    "speat-fighter-manger-attente": {
+      "fr": "La gelée mange un bloc",
+      "en": "The jelly eats a block"
+    },
+    "speat-fighter-rebond-attente": {
+      "fr": "Un tir qui rebondit",
+      "en": "A bouncing shot"
+    },
+    "speat-fighter-riposte-attente": {
+      "fr": "La gelée recrache ce qu'elle a mangé",
+      "en": "The jelly spits back what it ate"
+    },
+    "speat-fighter-riposte-proche-attente": {
+      "fr": "La gelée riposte, tout près de son adversaire",
+      "en": "The jelly hits back, close to its opponent"
+    },
+    "speat-fighter-tirer-attente": {
+      "fr": "La gelée tire",
+      "en": "The jelly shoots"
+    },
+    "speat-fighter-traversee-attente": {
+      "fr": "Les gelées se fraient un chemin en mangeant les blocs",
+      "en": "The jellies eat their way through the blocks"
+    },
+    "sunseth": {
+      "fr": "Titre de SunSeth, le duel éternel : le soleil et la lune, sur fond de hiéroglyphes",
+      "en": "SunSeth title, the eternal duel: the sun and the moon, in front of hieroglyphs"
+    },
+    "sunseth-affiche": {
+      "fr": "Affiche de SunSeth : Râ debout sur sa barque, devant une voile blanche",
+      "en": "SunSeth poster: Râ standing on his boat, in front of a white sail"
+    },
+    "sunseth-concept": {
+      "fr": "Recherche graphique pour l'Égypte de SunSeth",
+      "en": "Concept art for the Egypt of SunSeth"
+    },
+    "sunseth-doc-apercu": {
+      "fr": "Première page du Game Overview de SunSeth",
+      "en": "First page of the SunSeth Game Overview"
+    },
+    "sunseth-ihm": {
+      "fr": "Interface de jeu de SunSeth",
+      "en": "SunSeth game interface"
+    },
+    "sunseth-jour": {
+      "fr": "Niveau de jour de SunSeth",
+      "en": "SunSeth day level"
+    },
+    "sunseth-manette-attente": {
+      "fr": "La manette de SunSeth, en plâtre et en sable",
+      "en": "The SunSeth controller, made of plaster and sand"
+    },
+    "sunseth-nuit": {
+      "fr": "Niveau de nuit de SunSeth",
+      "en": "SunSeth night level"
+    },
+    "sunseth-partie-attente": {
+      "fr": "Une partie de SunSeth",
+      "en": "A game of SunSeth"
+    },
+    "sunseth-presentation-attente": {
+      "fr": "SunSeth joué avec sa manette",
+      "en": "SunSeth played with its controller"
+    },
+    "tests": {
+      "fr": "Organigramme du gameplay de Stardew Valley, tracé en blanc sur noir",
+      "en": "Flowchart of the Stardew Valley gameplay, drawn in white on black"
+    },
+    "tests-carte": {
+      "fr": "Dos de carte bleu nuit et or, pour le concept de jeu de cartes",
+      "en": "Midnight blue and gold card back, for the card game concept"
+    },
+    "tests-couverture": {
+      "fr": "Organigramme du gameplay de Stardew Valley, tracé en blanc sur noir",
+      "en": "Flowchart of the Stardew Valley gameplay, drawn in white on black"
+    },
+    "tests-cube": {
+      "fr": "Cube violet bordé de vert, avatar du concept Geometric Battles",
+      "en": "Purple cube with a green border, avatar of the Geometric Battles concept"
+    },
+    "tests-doc-cartes": {
+      "fr": "Première page du document « Geometric Battles »",
+      "en": "First page of the “Geometric Battles” document"
+    },
+    "tests-doc-donjon": {
+      "fr": "Première page du document « LD of the Hyrule Castle Dungeon »",
+      "en": "First page of the “LD of the Hyrule Castle Dungeon” document"
+    },
+    "tests-reponses-1": {
+      "fr": "Réponses écrites au test du jour 3, page 1",
+      "en": "Written answers to the day 3 test, page 1"
+    },
+    "tests-reponses-2": {
+      "fr": "Réponses écrites au test du jour 3, page 2",
+      "en": "Written answers to the day 3 test, page 2"
+    },
+    "tests-trooper": {
+      "fr": "Soldat en armure en pixel art, ennemi du donjon",
+      "en": "Pixel art soldier in armour, an enemy of the dungeon"
+    },
+    "ventes-architecture": {
+      "fr": "Schéma du projet : 3 fichiers CSV, un conteneur Python, un volume partagé et un conteneur SQLite, réunis par Docker Compose",
+      "en": "Project diagram: 3 CSV files, a Python container, a shared volume and a SQLite container, run by Docker Compose"
+    },
+    "ventes-modele": {
+      "fr": "Modèle de données de ventes.db : les tables magasins, produits, ventes et resultats_analyses, avec leurs clés",
+      "en": "Data model of ventes.db: the magasins, produits, ventes and resultats_analyses tables, with their keys"
+    },
+    "wacky-battles": {
+      "fr": "Visuel de Wacky Battles : une mêlée de héros et de monstres de dessin animé",
+      "en": "Wacky Battles artwork: a brawl of cartoon heroes and monsters"
+    },
+    "wacky-battles-bande-annonce-attente": {
+      "fr": "Bande-annonce de Wacky Battles",
+      "en": "Wacky Battles trailer"
+    },
+    "wacky-battles-maquette": {
+      "fr": "Montage de visuels de Wacky Battles et de PopScreen Games",
+      "en": "Collage of Wacky Battles and PopScreen Games artwork"
+    },
+    "wacky-battles-one-page": {
+      "fr": "Concept en une page de Wacky Battles : pitch, piliers, mécaniques et mini-jeux",
+      "en": "One page concept of Wacky Battles: pitch, pillars, mechanics and mini-games"
+    },
+    "youtube-architecture": {
+      "fr": "Schéma du pipeline YouTube Trending : l'API YouTube, puis les couches Bronze, Silver et Gold sur AWS, un contrôle qualité et des requêtes Athena",
+      "en": "YouTube Trending pipeline diagram: the YouTube API, then the Bronze, Silver and Gold layers on AWS, a quality check and Athena queries"
+    }
   }
- }
 }

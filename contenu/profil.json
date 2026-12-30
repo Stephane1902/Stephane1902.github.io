@@ -5,6 +5,11 @@
     "famille": "Murça",
     "source": "CV_Murca_Stephane_DataEngineer.pdf"
   },
+  "disponible": {
+    "fr": "mars 2028",
+    "en": "March 2028",
+    "source": "PROMPT-V3.md, section 1"
+  },
   "photo": {
     "fichier": "portrait",
     "alt": {
@@ -23,20 +28,39 @@
     "linkedin": "https://www.linkedin.com/in/mstephane/",
     "github": "https://github.com/Stephane1902",
     "source": "CV_Murca_Stephane_DataEngineer.pdf",
-    "itch": "https://stephane-murca.itch.io"
-  },
-  "lieu": {
-    "fr": "Île-de-France, présentiel ou à distance",
-    "en": "Paris area, on site or remote",
-    "source": "linkedin.txt"
+    "itch": "https://stephane-murca.itch.io",
+    "phrase": {
+      "fr": "Un poste à partir de {date}, un projet ou une question ? Écrivez-moi.",
+      "en": "A job from {date}, a project or a question? Write to me.",
+      "source": "PROMPT-V3.md, section 6"
+    }
   },
   "cv": {
-    "fichier": "CV_Murca_Stephane_DataEngineer.pdf",
-    "source": "CV_Murca_Stephane_DataEngineer.pdf"
+    "data": {
+      "fichier": "CV_Murca_Stephane_DataEngineer.pdf",
+      "image": "cv-data-engineer",
+      "banniere": "cv-banniere-data",
+      "nom": {
+        "fr": "Data Engineer",
+        "en": "Data Engineer"
+      },
+      "source": "CV_Murca_Stephane_DataEngineer.pdf"
+    },
+    "jeu": {
+      "fichier": "CV_Murca_Stephane_GameDesigner.pdf",
+      "image": "cv-game-designer",
+      "banniere": "cv-banniere-jeu",
+      "nom": {
+        "fr": "Game/Level Designer",
+        "en": "Game/Level Designer"
+      },
+      "source": "CV_Murca_Stephane_GameDesigner.pdf"
+    }
   },
   "onglets": {
     "data": {
       "adresse": "",
+      "cv": "data",
       "nom": {
         "fr": "Data Engineer",
         "en": "Data Engineer"
@@ -52,118 +76,27 @@
         }
       ],
       "recherche": {
-        "fr": "Recherche un **CDD/CDI** en tant que **Data Engineer**, en formation chez **Simplon**. Disponible à la fin de mon alternance.",
-        "en": "Looking for a **fixed-term or permanent contract** as a **Data Engineer**, in training at **Simplon**. Available after my work-study.",
-        "source": "CV_Murca_Stephane_DataEngineer.pdf, et Stéphane le 29/12/2026 pour la disponibilité"
-      },
-      "titre": {
-        "fr": "Stéphane Murça, Data Engineer",
-        "en": "Stéphane Murça, Data Engineer"
-      },
-      "description": {
-        "fr": "Stéphane Murça, Data Engineer en formation chez Simplon. Pipelines AWS, Python, SQL, Docker. Recherche un CDD ou un CDI.",
-        "en": "Stéphane Murça, Data Engineer in training at Simplon. AWS pipelines, Python, SQL, Docker. Looking for a fixed-term or permanent contract."
+        "fr": "Recherche un **CDD/CDI** en tant que **Data Engineer**, en formation chez **Simplon**. Disponible à partir de **{date}**.",
+        "en": "Looking for a **fixed-term or permanent contract** as a **Data Engineer**, in training at **Simplon**. Available from **{date}**.",
+        "source": "PROMPT-V3.md, section 5"
       },
       "phrase": {
         "fr": "Je pars de données en désordre et j'en fais des tables fiables, avec Python, SQL et AWS.",
         "en": "I start from messy data and turn it into reliable tables, with Python, SQL and AWS.",
         "source": "Projets YouTube Trending et Analyse des ventes, README"
       },
-      "preuves": [
-        {
-          "mot": {
-            "fr": "ChapsVision",
-            "en": "ChapsVision"
-          },
-          "fr": "QA Engineer en alternance, depuis octobre 2026",
-          "en": "QA Engineer, work-study, since October 2026",
-          "source": "linkedin.txt, expérience ChapsVision"
-        },
-        {
-          "mot": {
-            "fr": "152 980 lignes",
-            "en": "152,980 rows"
-          },
-          "fr": "de données YouTube nettoyées",
-          "en": "of YouTube data cleaned",
-          "source": "site/outils/youtube-gold.mjs, lignes gardées sur 158 098"
-        },
-        {
-          "mot": {
-            "fr": "5 contrôles",
-            "en": "5 checks"
-          },
-          "fr": "de qualité avant de livrer ces données",
-          "en": "on quality before this data is delivered",
-          "source": "dq_lambda.py du dépôt YouTube Trending"
-        }
-      ],
-      "vedettes": [
-        "youtube",
-        "pme"
-      ],
-      "cv": {
-        "source": "CV_Murca_Stephane_DataEngineer.pdf",
-        "titre": {
-          "fr": "Mon CV",
-          "en": "My CV"
-        },
-        "lignes": [
-          {
-            "t": {
-              "fr": "Formation",
-              "en": "Training"
-            },
-            "x": {
-              "fr": "Data Engineer chez Simplon et Wild Code School, 2026 à 2028",
-              "en": "Data Engineer at Simplon and Wild Code School, 2026 to 2028"
-            }
-          },
-          {
-            "t": {
-              "fr": "Poste actuel",
-              "en": "Current job"
-            },
-            "x": {
-              "fr": "QA Engineer en alternance chez ChapsVision, depuis octobre 2026",
-              "en": "QA Engineer, work-study contract at ChapsVision, since October 2026"
-            }
-          },
-          {
-            "t": {
-              "fr": "Outils",
-              "en": "Tools"
-            },
-            "x": {
-              "fr": "Python, SQL, PySpark, AWS, Docker, dbt, Snowflake",
-              "en": "Python, SQL, PySpark, AWS, Docker, dbt, Snowflake"
-            }
-          },
-          {
-            "t": {
-              "fr": "Avant la data",
-              "en": "Before data"
-            },
-            "x": {
-              "fr": "5 ans de Game Design à l'IIM et 2 stages en studio",
-              "en": "5 years of Game Design at IIM and 2 studio internships"
-            }
-          },
-          {
-            "t": {
-              "fr": "Langues",
-              "en": "Languages"
-            },
-            "x": {
-              "fr": "Français natif, anglais B2, portugais B1, espagnol A2",
-              "en": "French native, English B2, Portuguese B1, Spanish A2"
-            }
-          }
-        ]
+      "titre": {
+        "fr": "Stéphane Murça, Data Engineer, à partir de {date}",
+        "en": "Stéphane Murça, Data Engineer, from {date}"
+      },
+      "description": {
+        "fr": "Stéphane Murça recherche un CDD ou un CDI de Data Engineer à partir de {date}. En formation chez Simplon. Pipelines AWS, Python, SQL, Docker.",
+        "en": "Stéphane Murça is looking for a fixed-term or permanent contract as a Data Engineer from {date}. In training at Simplon. AWS pipelines, Python, SQL, Docker."
       }
     },
     "jeu": {
       "adresse": "game-designer/",
+      "cv": "jeu",
       "nom": {
         "fr": "Game Designer",
         "en": "Game Designer"
@@ -179,124 +112,28 @@
         }
       ],
       "recherche": {
-        "fr": "Ouvert aux opportunités en **Game Design**",
-        "en": "Open to **Game Design** opportunities",
-        "source": "PROMPT-V2.md"
-      },
-      "titre": {
-        "fr": "Stéphane Murça, Game Designer",
-        "en": "Stéphane Murça, Game Designer"
-      },
-      "description": {
-        "fr": "Stéphane Murça, Game Designer. 13 projets : jeux VR, serveur Minecraft, niveaux Unreal et Unity. Deux jeux sélectionnés à Laval Virtual.",
-        "en": "Stéphane Murça, Game Designer. 13 projects: VR games, Minecraft server, Unreal and Unity levels. Two games selected at Laval Virtual."
+        "fr": "Recherche un **CDD/CDI** en tant que **Game/Level Designer**. Disponible à partir de **{date}**.",
+        "en": "Looking for a **fixed-term or permanent contract** as a **Game/Level Designer**. Available from **{date}**.",
+        "source": "PROMPT-V3.md, section 5"
       },
       "phrase": {
         "fr": "Je conçois des systèmes de jeu clairs, puis je les teste avec les joueurs.",
         "en": "I design clear game systems, then I test them with players.",
         "source": "Textes SHADOWAXE et Clean History"
       },
-      "preuves": [
-        {
-          "mot": {
-            "fr": "Laval Virtual",
-            "en": "Laval Virtual"
-          },
-          "fr": "2 jeux VR sélectionnés, dont Clean History",
-          "en": "2 VR games selected, one is Clean History",
-          "source": "Affiches de Clean History et de The Emergence VR"
-        },
-        {
-          "mot": {
-            "fr": "Shadow Studio",
-            "en": "Shadow Studio"
-          },
-          "fr": "Lead Game Designer, stage de 5 mois",
-          "en": "Lead Game Designer, 5-month internship",
-          "source": "CV_Murca_Stephane_DataEngineer.pdf"
-        },
-        {
-          "mot": {
-            "fr": "PopScreen Games",
-            "en": "PopScreen Games"
-          },
-          "fr": "QA Tester, stage de 6 mois",
-          "en": "QA Tester, 6-month internship",
-          "source": "CV_Murca_Stephane_DataEngineer.pdf"
-        }
-      ],
-      "vedettes": [
-        "shadowaxe",
-        "clean-history"
-      ],
-      "banderole": "banderole",
-      "cv": {
-        "source": "CV_Murca_Stephane_DataEngineer.pdf",
-        "titre": {
-          "fr": "Mon CV en bref",
-          "en": "My CV in short"
-        },
-        "lignes": [
-          {
-            "t": {
-              "fr": "Formation",
-              "en": "Training"
-            },
-            "x": {
-              "fr": "Bachelor puis Mastère Game Design à l'IIM Digital School, 2020 à 2025",
-              "en": "Bachelor's then master's degree in Game Design at IIM Digital School, 2020 to 2025"
-            }
-          },
-          {
-            "t": {
-              "fr": "2025",
-              "en": "2025"
-            },
-            "x": {
-              "fr": "Lead Game Designer chez Shadow Studio, stage de 5 mois",
-              "en": "Lead Game Designer at Shadow Studio, 5-month internship"
-            }
-          },
-          {
-            "t": {
-              "fr": "2023",
-              "en": "2023"
-            },
-            "x": {
-              "fr": "QA Tester chez PopScreen Games, stage de 6 mois",
-              "en": "QA Tester at PopScreen Games, 6-month internship"
-            }
-          },
-          {
-            "t": {
-              "fr": "Moteurs",
-              "en": "Engines"
-            },
-            "x": {
-              "fr": "Unreal Engine, Unity, Blockbench, et Figma pour les interfaces",
-              "en": "Unreal Engine, Unity, Blockbench, and Figma for interfaces"
-            }
-          },
-          {
-            "t": {
-              "fr": "Langues",
-              "en": "Languages"
-            },
-            "x": {
-              "fr": "Français natif, anglais B2, portugais B1, espagnol A2",
-              "en": "French native, English B2, Portuguese B1, Spanish A2"
-            }
-          }
-        ]
+      "titre": {
+        "fr": "Stéphane Murça, Game/Level Designer, à partir de {date}",
+        "en": "Stéphane Murça, Game/Level Designer, from {date}"
       },
-      "legende": {
-        "fr": "Mes projets en vidéo",
-        "en": "My projects on video",
-        "source": "CinematicBanner.mp4, banderole de Stéphane"
+      "description": {
+        "fr": "Stéphane Murça recherche un CDD ou un CDI de Game/Level Designer à partir de {date}. Jeux VR, serveur Minecraft, niveaux Unreal et Unity. Deux jeux sélectionnés à Laval Virtual.",
+        "en": "Stéphane Murça is looking for a fixed-term or permanent contract as a Game/Level Designer from {date}. VR games, Minecraft server, Unreal and Unity levels. Two games selected at Laval Virtual."
       }
     },
     "autres": {
       "adresse": "others/",
+      "cv": "data",
+      "sans_cv": true,
       "nom": {
         "fr": "Others",
         "en": "Others"
@@ -312,56 +149,43 @@
         }
       ],
       "recherche": {
-        "fr": "Recherche un **CDD/CDI** en tant que **Data Engineer**, en formation chez **Simplon**. Disponible à la fin de mon alternance.",
-        "en": "Looking for a **fixed-term or permanent contract** as a **Data Engineer**, in training at **Simplon**. Available after my work-study.",
-        "source": "CV_Murca_Stephane_DataEngineer.pdf, et Stéphane le 29/12/2026 pour la disponibilité"
-      },
-      "titre": {
-        "fr": "Stéphane Murça, autres créations",
-        "en": "Stéphane Murça, other work"
-      },
-      "description": {
-        "fr": "Montage vidéo, analyses de jeux en une page et prototype Unity : les autres créations de Stéphane Murça.",
-        "en": "Video editing, one-page game analyses and a Unity prototype: other work by Stéphane Murça."
+        "fr": "Recherche un **CDD/CDI** en tant que **Data Engineer**, en formation chez **Simplon**. Disponible à partir de **{date}**.",
+        "en": "Looking for a **fixed-term or permanent contract** as a **Data Engineer**, in training at **Simplon**. Available from **{date}**.",
+        "source": "PROMPT-V3.md, section 5"
       },
       "phrase": {
         "fr": "Montage vidéo, analyses de jeux et prototypes : ce que je crée à côté.",
         "en": "Video editing, game analyses and prototypes: what I create on the side.",
         "source": "linkedin.txt"
       },
-      "preuves": [
-        {
-          "mot": {
-            "fr": "16 jeux",
-            "en": "16 games"
-          },
-          "fr": "analysés en une page chacun",
-          "en": "analysed on one page each",
-          "source": "linkedin.txt"
-        },
-        {
-          "mot": {
-            "fr": "Unity 6",
-            "en": "Unity 6"
-          },
-          "fr": "un prototype de volley entre deux renards",
-          "en": "a volleyball prototype with two foxes",
-          "source": "linkedin.txt"
-        },
-        {
-          "mot": {
-            "fr": "Premiere Pro",
-            "en": "Premiere Pro"
-          },
-          "fr": "pour les vidéos de tous mes projets",
-          "en": "for the videos of all my projects",
-          "source": "Ancien portfolio, page AMV"
-        }
-      ],
-      "vedettes": [
-        "foxkyu",
-        "one-page"
-      ]
+      "titre": {
+        "fr": "Stéphane Murça, autres créations, à partir de {date}",
+        "en": "Stéphane Murça, other work, from {date}"
+      },
+      "description": {
+        "fr": "Montage vidéo, analyses de jeux en une page et prototype Unity : les autres créations de Stéphane Murça, disponible à partir de {date}.",
+        "en": "Video editing, one-page game analyses and a Unity prototype: other work by Stéphane Murça, available from {date}."
+      }
+    },
+    "cv": {
+      "adresse": "cv/",
+      "nom": {
+        "fr": "CV",
+        "en": "CV"
+      },
+      "recherche": {
+        "fr": "Recherche un **CDD/CDI** en tant que **Data Engineer** ou **Game/Level Designer**. Disponible à partir de **{date}**.",
+        "en": "Looking for a **fixed-term or permanent contract** as a **Data Engineer** or **Game/Level Designer**. Available from **{date}**.",
+        "source": "PROMPT-V3.md, section 5"
+      },
+      "titre": {
+        "fr": "CV de Stéphane Murça, disponible à partir de {date}",
+        "en": "CV of Stéphane Murça, available from {date}"
+      },
+      "description": {
+        "fr": "Les 2 CV de Stéphane Murça en PDF : Data Engineer et Game/Level Designer. Disponible à partir de {date}.",
+        "en": "The 2 CVs of Stéphane Murça in PDF: Data Engineer and Game/Level Designer. Available from {date}."
+      }
     }
   },
   "hobbies": {
